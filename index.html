@@ -64,7 +64,7 @@ const Q=[
  {s:'Negocio'},
  {id:'regimen',t:'¿En qué régimen tributario está el negocio?',h:'Sale en tu Ficha RUC o te lo puede decir tu contador.',type:'radio',o:['Nuevo RUS (NRUS)','Régimen Especial (RER)','Régimen MYPE Tributario (RMT)','Régimen General','No sé']},
  {id:'usuarios',t:'¿Para quién será la página? ¿Quiénes la van a usar?',h:'Marca todos los que apliquen.',type:'check',o:['Mesera / mozo','Cocina','Caja','Dueño / administrador'],x:'Otro (escríbelo)'},
- {id:'trabajadores',t:'¿Cuántos trabajadores tiene y qué hace cada uno?',type:'group',f:[{id:'num',type:'num',ph:'Cantidad'},{id:'roles',type:'area',ph:'Ej.: 2 meseras, 1 cocinera, 1 ayudante, yo en caja'}]},
+ {id:'trabajadores',t:'¿Cuántos trabajadores tiene y qué hace cada uno?',type:'group',f:[{id:'num',type:'num',ph:'Cantidad',k:'Cantidad'},{id:'roles',type:'area',ph:'Ej.: 2 meseras, 1 cocinera, 1 ayudante, yo en caja',k:'Roles'}]},
  {id:'flujo',t:'¿Cómo es el paso a paso desde que llega un cliente hasta que se va?',h:'Cuéntalo con tus palabras: quién lo recibe, cómo pide, cómo llega el pedido a cocina, cómo se cobra…',type:'area',big:1},
  {s:'Ventas y pagos'},
  {id:'pagos',t:'¿Qué métodos de pago aceptas?',type:'check',o:['Efectivo','Yape','Plin','Tarjeta','Transferencia'],x:'Otro'},
@@ -79,7 +79,7 @@ const Q=[
  {id:'stock',t:'¿Quieres llevar stock de los productos extra a la venta?',h:'Por ejemplo gaseosas, cervezas, agua.',type:'radio',o:['Sí','No'],x:'¿Qué productos?'},
  {s:'Equipos'},
  {id:'dispositivos',t:'¿Qué dispositivos tienen en el local?',type:'check',o:['Celulares','Tablet','Computadora de escritorio','Laptop'],x:'¿Cuántos de cada uno?'},
- {id:'impresora',t:'¿Qué impresora tienen?',type:'group',f:[{id:'tiene',type:'radio',o:['Tengo impresora','No tengo','Pienso comprar una']},{id:'marca',type:'text',ph:'Marca'},{id:'modelo',type:'text',ph:'Modelo'},{id:'conexion',type:'check',o:['USB','Bluetooth','Wi-Fi / red','No sé'],lbl:'Conexión'},{id:'tipo',type:'radio',o:['De tickets (térmica) 80 mm','De tickets (térmica) 58 mm','Normal (hojas)','No sé'],lbl:'Tipo'}]},
+ {id:'impresora',t:'¿Qué impresora tienen?',type:'group',f:[{id:'tiene',type:'radio',k:'Impresora',o:['Tengo impresora','No tengo','Pienso comprar una']},{id:'marca',type:'text',ph:'Marca'},{id:'modelo',type:'text',ph:'Modelo'},{id:'conexion',type:'check',o:['USB','Bluetooth','Wi-Fi / red','No sé'],lbl:'Conexión'},{id:'tipo',type:'radio',o:['De tickets (térmica) 80 mm','De tickets (térmica) 58 mm','Normal (hojas)','No sé'],lbl:'Tipo'}]},
  {s:'Para terminar'},
  {id:'extra',t:'¿Algo más que quieras que tenga el sistema o que te moleste de cómo trabajas hoy?',type:'area'}
 ];
@@ -117,7 +117,7 @@ function doneScreen(){document.getElementById('app').innerHTML='<div class="done
 // Arma la lista de preguntas y respuestas en el mismo orden del formulario.
 function payload(){const o=collect();let i=0;return Q.filter(q=>q.id).map(q=>{i++;
  const parts=[];
- if(q.type==='group')q.f.forEach(s=>{const v=o[q.id+'.'+s.id];if(v)parts.push((s.lbl||s.ph||'')+(s.lbl||s.ph?': ':'')+v.join(', '))});
+ if(q.type==='group')q.f.forEach(s=>{const v=o[q.id+'.'+s.id];const l=s.k||s.lbl||s.ph||'';if(v)parts.push((l?l+': ':'')+v.join(', '))});
  else if(o[q.id])parts.push(o[q.id].join(', '));
  if(o[q.id+'.detalle'])parts.push((q.type==='check'?'Otro / detalle: ':'Detalle: ')+o[q.id+'.detalle'][0]);
  return {n:i,q:q.t,a:parts.join('\n')}})}
