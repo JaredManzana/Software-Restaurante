@@ -20,7 +20,8 @@ input,textarea{caret-color:var(--ac)}
 .marca{display:inline-block;margin:0 0 32px;border-radius:4px;opacity:.9;transition:opacity .2s cubic-bezier(.16,1,.3,1)}
 .marca:hover{opacity:1}
 .marca:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
-.marca img{height:32px;width:auto;display:block}
+.marca img{height:56px;width:auto;display:block}
+@media(min-width:600px){.marca img{height:64px}}
 .marca .osc{display:none}
 @media(prefers-color-scheme:dark){.marca .cla{display:none}.marca .osc{display:block}}
 h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
