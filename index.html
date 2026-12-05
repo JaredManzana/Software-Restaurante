@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cuestionario · Software para tu restaurante</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--tx:#1d1f23;--mu:#6b6f76;--br:#e2ded5;--ac:#c2410c;--ac2:#fff4ed;--ok:#15803d;--er:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#141517;--card:#1e2023;--tx:#ecebe6;--mu:#9a9ea5;--br:#33363b;--ac:#fb923c;--ac2:#2a1d14;--ok:#4ade80;--er:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px}
+.intro{color:var(--mu);margin:0 0 22px}
+.prog{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0 12px}
+.prog div{height:6px;background:var(--br);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.prog span{font-size:13px;color:var(--mu)}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin:28px 0 10px}
+.q{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:16px 16px 18px;margin-bottom:12px}
+.q>label,.q>.t{display:block;font-weight:600;margin-bottom:10px}
+.q .n{color:var(--ac);margin-right:6px}
+.hint{display:block;font-weight:400;color:var(--mu);font-size:14px;margin-top:2px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{display:flex;align-items:center;gap:8px;border:1px solid var(--br);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px;user-select:none}
+.ops input{accent-color:var(--ac);width:18px;height:18px;margin:0}
+.ops label:has(input:checked){border-color:var(--ac);background:var(--ac2)}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--br);border-radius:10px;padding:11px 12px}
+textarea{min-height:96px;resize:vertical}
+.ops+input,.ops+textarea,input+textarea{margin-top:10px}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.send{margin-top:24px;background:var(--card);border:1px solid var(--br);border-radius:14px;padding:18px}
+button{font:inherit;font-weight:700;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:14px 20px;width:100%;min-height:50px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-size:15px}
+.msg.err{color:var(--er)}
+.done{text-align:center;padding:60px 16px}
+.done b{display:block;font-size:48px}
+.mu{color:var(--mu);font-size:14px}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>Cuestionario para tu software de restaurante</h1>
+<p class="intro">Con estas respuestas vamos a diseñar el sistema a la medida de cómo trabajas. No hay respuestas incorrectas: si no sabes algo, ponlo así. Lo que escribes se guarda en este dispositivo hasta que lo envíes.</p>
+<div class="prog"><div><i id="bar"></i></div><span id="cnt"></span></div>
+<form id="f" novalidate></form>
+<div class="send">
+<p class="mu" style="margin-top:0">Solo se puede enviar <b>una vez</b>. Revisa tus respuestas antes de enviar.</p>
+<div id="codeBox" hidden><label class="mu">Código de acceso (te lo envió tu desarrollador)<input type="text" id="code" autocomplete="off"></label><br><br></div>
+<button id="btn" type="button">Enviar respuestas</button>
+<div id="msg" class="msg" role="status"></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+// Cada pregunta: id, texto, tipo (radio | check | text | area | num | group), opciones y si lleva detalle.
+const Q=[
+ {s:'Sobre ti'},
+ {id:'nombre',t:'Tu nombre y el nombre del restaurante',type:'text'},
+ {s:'Negocio'},
+ {id:'regimen',t:'¿En qué régimen tributario está el negocio?',h:'Sale en tu Ficha RUC o te lo puede decir tu contador.',type:'radio',o:['Nuevo RUS (NRUS)','Régimen Especial (RER)','Régimen MYPE Tributario (RMT)','Régimen General','No sé']},
+ {id:'usuarios',t:'¿Para quién será la página? ¿Quiénes la van a usar?',h:'Marca todos los que apliquen.',type:'check',o:['Mesera / mozo','Cocina','Caja','Dueño / administrador'],x:'Otro (escríbelo)'},
+ {id:'trabajadores',t:'¿Cuántos trabajadores tiene y qué hace cada uno?',type:'group',f:[{id:'num',type:'num',ph:'Cantidad'},{id:'roles',type:'area',ph:'Ej.: 2 meseras, 1 cocinera, 1 ayudante, yo en caja'}]},
+ {id:'flujo',t:'¿Cómo es el paso a paso desde que llega un cliente hasta que se va?',h:'Cuéntalo con tus palabras: quién lo recibe, cómo pide, cómo llega el pedido a cocina, cómo se cobra…',type:'area',big:1},
+ {s:'Ventas y pagos'},
+ {id:'pagos',t:'¿Qué métodos de pago aceptas?',type:'check',o:['Efectivo','Yape','Plin','Tarjeta','Transferencia'],x:'Otro'},
+ {id:'promos',t:'¿Hay descuentos, promociones o cobro por táper?',type:'radio',o:['Sí','No'],x:'¿Cuáles? ¿Cuánto cobras por táper?'},
+ {id:'fiado',t:'¿Los clientes pueden pedir fiado?',type:'radio',o:['Sí','No','A veces, solo a conocidos'],x:'Detalles (opcional)'},
+ {s:'Pedidos'},
+ {id:'delivery',t:'¿Tienes delivery? Si tienes, ¿cómo funciona?',type:'radio',o:['No tengo delivery','Delivery propio','Por apps (Rappi, PedidosYa…)','Propio y por apps'],x:'¿Cómo funciona? ¿Quién reparte, cobra delivery, hasta dónde llega?',xa:1},
+ {id:'whatsapp',t:'¿Recibes pedidos por WhatsApp?',type:'radio',o:['Sí, seguido','A veces','No'],x:'Detalles (opcional)'},
+ {s:'Facturación y control'},
+ {id:'facturacion',t:'¿Necesitas emitir comprobantes electrónicos?',type:'radio',o:['Boletas y facturas','Solo boletas','No necesito','No sé'],x:'¿Cómo los emites hoy? (talonario, SUNAT, otro sistema)'},
+ {id:'gastos',t:'¿Quieres registrar también los gastos, o solo los ingresos?',type:'radio',o:['Solo ingresos (ventas)','Ingresos y gastos']},
+ {id:'stock',t:'¿Quieres llevar stock de los productos extra a la venta?',h:'Por ejemplo gaseosas, cervezas, agua.',type:'radio',o:['Sí','No'],x:'¿Qué productos?'},
+ {s:'Equipos'},
+ {id:'dispositivos',t:'¿Qué dispositivos tienen en el local?',type:'check',o:['Celulares','Tablet','Computadora de escritorio','Laptop'],x:'¿Cuántos de cada uno?'},
+ {id:'impresora',t:'¿Qué impresora tienen?',type:'group',f:[{id:'tiene',type:'radio',o:['Tengo impresora','No tengo','Pienso comprar una']},{id:'marca',type:'text',ph:'Marca'},{id:'modelo',type:'text',ph:'Modelo'},{id:'conexion',type:'check',o:['USB','Bluetooth','Wi-Fi / red','No sé'],lbl:'Conexión'},{id:'tipo',type:'radio',o:['De tickets (térmica) 80 mm','De tickets (térmica) 58 mm','Normal (hojas)','No sé'],lbl:'Tipo'}]},
+ {s:'Para terminar'},
+ {id:'extra',t:'¿Algo más que quieras que tenga el sistema o que te moleste de cómo trabajas hoy?',type:'area'}
+];
+const KEY='cuestionario-restaurante';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let n=0;
+function field(id,d){
+ if(d.type==='radio'||d.type==='check'){const tp=d.type==='radio'?'radio':'checkbox';
+  return (d.lbl?`<div class="mu" style="margin:10px 0 6px">${d.lbl}</div>`:'')+`<div class="ops">${d.o.map(o=>`<label><input type="${tp}" name="${id}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`}
+ if(d.type==='area')return `<textarea name="${id}" placeholder="${esc(d.ph||'')}" ${d.big?'style="min-height:150px"':''}></textarea>`;
+ if(d.type==='num')return `<input type="number" min="0" inputmode="numeric" name="${id}" placeholder="${esc(d.ph||'')}">`;
+ return `<input type="text" name="${id}" placeholder="${esc(d.ph||'')}">`}
+const $f=document.getElementById('f');
+$f.innerHTML=Q.map(q=>{
+ if(q.s)return `<h2>${q.s}</h2>`;n++;
+ const head=`<span class="t"><span class="n">${n}.</span>${esc(q.t)}${q.h?`<span class="hint">${esc(q.h)}</span>`:''}</span>`;
+ let body;
+ if(q.type==='group')body=q.f.map(s=>field(q.id+'.'+s.id,s)).join('<div style="height:8px"></div>');
+ else body=field(q.id,q);
+ if(q.x)body+=q.xa?`<textarea name="${q.id}.detalle" placeholder="${esc(q.x)}"></textarea>`:`<input type="text" name="${q.id}.detalle" placeholder="${esc(q.x)}">`;
+ return `<div class="q" data-q="${q.id}">${head}${body}</div>`}).join('');
+const total=n;
+function collect(){const fd=new FormData($f),o={};for(const[k,v]of fd.entries()){if(!String(v).trim())continue;(o[k]=o[k]||[]).push(String(v).trim())}return o}
+function answered(o){return Q.filter(q=>q.id&&Object.keys(o).some(k=>k===q.id||k.startsWith(q.id+'.'))).length}
+function upd(){const o=collect(),a=answered(o);document.getElementById('bar').style.width=a/total*100+'%';document.getElementById('cnt').textContent=a+' de '+total+' respondidas';try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+// Restaurar borrador
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const[k,vs]of Object.entries(o))document.getElementsByName(k).forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=vs.includes(el.value);else el.value=vs[0]})}catch(e){}
+$f.addEventListener('input',upd);$f.addEventListener('change',upd);upd();
+
+const params=new URLSearchParams(location.search);
+const code=params.get('c');
+if(!code)document.getElementById('codeBox').hidden=false;
+if(localStorage.getItem(KEY+'-enviado'))doneScreen();
+function doneScreen(){document.getElementById('app').innerHTML='<div class="done"><b>✅</b><h1>¡Respuestas enviadas!</h1><p class="intro">Muchas gracias. Ya me llegaron tus respuestas; te contactaré para la siguiente etapa.</p></div>'}
+// Arma la lista de preguntas y respuestas en el mismo orden del formulario.
+function payload(){const o=collect();let i=0;return Q.filter(q=>q.id).map(q=>{i++;
+ const parts=[];
+ if(q.type==='group')q.f.forEach(s=>{const v=o[q.id+'.'+s.id];if(v)parts.push((s.lbl||s.ph||'')+(s.lbl||s.ph?': ':'')+v.join(', '))});
+ else if(o[q.id])parts.push(o[q.id].join(', '));
+ if(o[q.id+'.detalle'])parts.push((q.type==='check'?'Otro / detalle: ':'Detalle: ')+o[q.id+'.detalle'][0]);
+ return {n:i,q:q.t,a:parts.join('\n')}})}
+document.getElementById('btn').onclick=async()=>{
+ const b=document.getElementById('btn'),m=document.getElementById('msg');m.className='msg';
+ const c=code||document.getElementById('code').value.trim();
+ if(!c){m.className='msg err';m.textContent='Falta el código de acceso.';return}
+ const p=payload(),vacias=p.filter(x=>!x.a).length;
+ if(vacias&&!confirm(`Tienes ${vacias} pregunta(s) sin responder. ¿Enviar de todas formas? Después ya no se podrá cambiar.`))return;
+ if(!vacias&&!confirm('¿Enviar tus respuestas? Después ya no se podrán cambiar.'))return;
+ if(!window.ENVIO_URL){m.className='msg err';m.textContent='El formulario todavía no está conectado. Avísale a tu desarrollador.';return}
+ b.disabled=true;b.textContent='Enviando…';
+ try{const r=await fetch(window.ENVIO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:c,respuestas:p})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok){localStorage.setItem(KEY+'-enviado','1');doneScreen();return}
+  m.className='msg err';m.textContent=j.error||('No se pudo enviar (error '+r.status+'). Intenta de nuevo.')}
+ catch(e){m.className='msg err';m.textContent='No hay conexión. Tus respuestas siguen guardadas; intenta de nuevo.'}
+ b.disabled=false;b.textContent='Enviar respuestas'};
+</script>
+</body>
+</html>
