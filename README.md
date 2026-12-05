@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="marca/logo-oscuro.svg">
-    <img src="marca/logo-claro.svg" alt="Jared Manzana" height="90">
+    <img src="marca/logo-claro.svg" alt="Jared Manzana" height="64">
   </picture>
 </p>
 
