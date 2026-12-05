@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="marca/logo-oscuro.svg">
+    <img src="marca/logo-claro.svg" alt="Jared Manzana" height="90">
+  </picture>
+</p>
+
 # Software Restaurante
 
 Proyecto temporal: cuestionario para la reunión virtual con el cliente, antes de definir el alcance del sistema de administración del restaurante.
