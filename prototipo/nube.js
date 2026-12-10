@@ -247,5 +247,5 @@ function conectarNube() {
   document.head.insertAdjacentHTML('beforeend', '<style>[data-a="reset"]{display:none!important}</style>');
 
   pantallaEntrada();
-  if (db) ocupado('Abriendo el sistema…', () => arrancar(false)); else { cargando(); fallo(); }
+  if (db) ocupado('Abriendo el sistema…', () => arrancar(false)); else { cargando(); toast('Este navegador no deja conectar. Recarga o abre la página en Chrome.', 'err'); }
 }

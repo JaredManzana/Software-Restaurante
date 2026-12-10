@@ -794,6 +794,29 @@ details.p-det summary{cursor:pointer;font-weight:650}
 /* El croquis entra completo en la pantalla del ordenador */
 @media (min-width:901px){.floor-wrap .floor .plano{max-height:max(380px,calc(100dvh - 245px))}}
 .acc-foot .plano{width:78px;border-radius:8px}
+.nav{background:linear-gradient(180deg,#127F8C 0%,#0C6072 30%,#09465A 65%,#073547 100%);color:#D7EEEC;isolation:isolate}
+[data-theme=dark] .nav{background:linear-gradient(180deg,#10365A 0%,#0A2442 35%,#06162D 70%,#050F22 100%)}
+.nav-mar{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.nav-mar .rayos{position:absolute;inset:-5% -30% 30%;background:repeating-linear-gradient(104deg,transparent 0 34px,rgba(190,255,245,.11) 44px 58px,transparent 70px 96px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);animation:rayos 9s ease-in-out infinite alternate}
+[data-theme=dark] .nav-mar .rayos{opacity:.45}
+@keyframes rayos{from{transform:translateX(-18px)}to{transform:translateX(22px)}}
+.burbuja{position:absolute;bottom:-14px;border-radius:50%;border:1.5px solid rgba(220,255,250,.55);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),rgba(255,255,255,.06) 45%);animation:burbuja linear infinite}
+@keyframes burbuja{0%{translate:0 0;opacity:0}10%{opacity:.9}50%{translate:9px -50vh}90%{opacity:.6}100%{translate:-4px -103vh;opacity:0}}
+.pez{position:absolute;left:0;opacity:.62;animation:pez linear infinite}
+.pez svg,.medusa svg{display:block;width:100%}
+@keyframes pez{0%{translate:270px 0}25%{translate:190px -9px}50%{translate:110px 5px}75%{translate:35px -7px}100%{translate:-60px 0}}
+.pez.vuelve{animation-name:pez-vuelve}
+.pez.vuelve svg{scale:-1 1}
+@keyframes pez-vuelve{0%{translate:-60px 0}50%{translate:105px -10px}100%{translate:270px 0}}
+.medusa{position:absolute;opacity:.7;filter:drop-shadow(0 0 7px rgba(160,230,255,.75));animation:medusa ease-in-out infinite}
+@keyframes medusa{50%{translate:6px -22px;scale:.94 1.06}}
+.nav-scene{height:150px}
+.alga{transform-box:fill-box;transform-origin:50% 100%;animation:alga 4s ease-in-out infinite alternate}
+@keyframes alga{from{rotate:-6deg}to{rotate:7deg}}
+.nav .grp-btn{background:rgba(255,255,255,.09);color:#D7EEEC;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.nav .grp-btn:hover{background:rgba(255,255,255,.16)}
+.nav .biz small{color:#BDEBE4}
+@media (max-height:620px){.nav-scene{height:90px}}
 .ojo{position:relative;display:block}
 .ojo .in{width:100%;padding-right:52px}
 .ojo button{position:absolute;right:4px;top:50%;translate:0 -50%;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:10px;background:none;color:var(--muted)}
@@ -1106,14 +1129,30 @@ function skyDay(cx, cy, r) {
 // Barra lateral: orilla con la sombrilla y la pelota de día; fogata, luna y luces de noche
 function navScene() {
   const n = isDark();
-  return `<svg class="nav-scene" viewBox="0 0 248 128" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    ${n ? skyNight(1, .8, [206, 30, 13]) + garland(-4, 6, 252, 2, 10, 9, true) : skyDay(208, 32, 11) + `<g style="color:#BFD6D6">${at('gull', 44, 30)}${at('gull', 70, 20, .8)}</g>`}
-    <path d="M0 70q20.7-10 41.3 0t41.4 0 41.3 0 41.3 0 41.4 0 41.3 0V128H0z" fill="${n ? '#0F2A2E' : '#174B53'}"/>
-    <path class="sea" d="M-41 82q20.7-9 41.3 0t41.4 0 41.3 0 41.3 0 41.4 0 41.3 0 41.3 0V128H-41z" fill="${n ? '#12403F' : '#14918B'}" opacity=".9"/>
-    <path d="M0 100q40-9 90-4t96-3 62 2V128H0z" fill="${n ? '#2B2A20' : '#F0D29C'}"/>
-    ${n ? at('log', 36, 116, .9, -8) + at('fire', 70, 112, .95) + at('log', 108, 117, .9, 10) + at('sandal', 160, 116, .8, 20)
-        : at('umb', 58, 70, 1.15, -8) + at('towel', 104, 112, 1, -5) + at('ball', 152, 108, 1.05) + at('sandal', 196, 116, .8, 20)}
+  const alga = (x, h, c, d) => `<path class="alga" style="animation-delay:-${d}s" d="M${x} 150c-12-${h * .3} 12-${h * .5} 0-${h * .75}s4-${h * .2} 2-${h * .25}c10 ${h * .2}-2 ${h * .3} 6 ${h * .5}s-4 ${h * .35} 0 ${h * .5}z" fill="${c}"/>`;
+  const coral = (x, y, e, c) => `<g transform="translate(${x} ${y}) scale(${e})" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"><path d="M0 0V-34M0-12q-16-2-16-20M0-20q15-2 15-18M-16-24q-8 0-9-9"/></g>`;
+  return `<svg class="nav-scene" viewBox="0 0 248 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    ${alga(18, 104, n ? '#17675F' : '#2FB39A', 0)}${alga(34, 70, n ? '#1D7C6B' : '#57CDA8', 1.4)}${alga(218, 118, n ? '#17675F' : '#2FB39A', .7)}${alga(234, 78, n ? '#1D7C6B' : '#57CDA8', 2.1)}
+    ${coral(62, 134, 1.05, n ? '#B4567F' : '#FF7A59')}${coral(180, 138, .8, n ? '#7A64C0' : '#FFB347')}
+    <path d="M0 128q34-13 76-5t92-4 80 3V150H0z" fill="${n ? '#4A4636' : '#EFD29B'}"/>
+    <path d="M0 141q50-8 112-2t136-5V150H0z" fill="${n ? '#37342A' : '#DDBB7F'}"/>
+    <path d="M122 126l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="${n ? '#D9708F' : '#F26B3A'}"/>
+    <path d="M88 138a11 11 0 0 1 22 0z" fill="${n ? '#8E86A8' : '#FFE3EA'}"/><path d="M99 128v10M92 131l4 7M106 131l-4 7" stroke="${n ? '#5F587A' : '#E79AAE'}" stroke-width="1.2"/>
+    <ellipse cx="158" cy="136" rx="14" ry="8" fill="${n ? '#26333A' : '#8FA6A5'}"/>
   </svg>`;
+}
+// Peces, burbujas y medusas. El retraso sale del reloj para que no «salten» al repintar.
+function navMar() {
+  const n = isDark(), t = Date.now() / 1000;
+  const va = (dur, desfase) => `animation-duration:${dur}s;animation-delay:-${((t + desfase) % dur).toFixed(2)}s`;
+  const pez = (c, y, w, dur, des, vuelve) => `<span class="pez${vuelve ? ' vuelve' : ''}" style="top:${y}%;width:${w}px;${va(dur, des)}"><svg viewBox="0 0 40 24"><path d="M26 12L39 2q-4 10 0 20z" fill="${c}"/><ellipse cx="17" cy="12" rx="15" ry="9" fill="${c}"/><path d="M17 4q6 8 0 16" fill="none" stroke="#fff" stroke-width="2.5" opacity=".55"/><circle cx="8" cy="10" r="2.2" fill="#08242E"/></svg></span>`;
+  const medusa = (c, x, y, w, dur, des) => `<span class="medusa" style="left:${x}%;top:${y}%;width:${w}px;${va(dur, des)}"><svg viewBox="0 0 30 44"><path d="M2 17a13 13 0 0 1 26 0q-6 4-13 1-7 3-13-1z" fill="${c}"/><g fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" opacity=".75"><path d="M7 19q-4 8 1 14t-1 9M15 19q4 9-1 15t2 8M23 19q-3 8 2 13t-2 9"/></g></svg></span>`;
+  const burbujas = [[14,9,11,0],[30,5,14,5],[52,7,9,2],[68,4,13,8],[83,10,16,3],[91,5,10,6],[42,4,17,11],[8,6,12,7]]
+    .map(([x, d, dur, des]) => `<i class="burbuja" style="left:${x}%;width:${d}px;height:${d}px;${va(dur, des)}"></i>`).join('');
+  return `<div class="nav-mar" aria-hidden="true"><b class="rayos"></b>${burbujas}
+    ${n ? medusa('#FF9EC4', 68, 52, 34, 7, 0) + medusa('#7FE7F0', 12, 67, 24, 9, 3) + pez('#5D8BD6', 44, 26, 26, 4) + pez('#9B7FE0', 74, 20, 32, 17, true)
+        : pez('#FF8A5B', 48, 34, 19, 2) + pez('#FFD166', 62, 25, 25, 13, true) + pez('#7FE0D0', 71, 19, 16, 7) + pez('#FF9EB5', 39, 17, 29, 21, true)}
+  </div>`;
 }
 function loginScene() {
   const n = isDark();
@@ -2063,6 +2102,8 @@ function cargando(txt) {
   if (!d.open) d.showModal();
 }
 function toast(msg, kind = '', action = null) {
+  // Suena solo como respuesta a algo que tocaste; los avisos de pedidos tienen su campanita
+  if (Date.now() - ultimoToque < 4000) setTimeout(() => sonar(kind === 'err' ? 'error' : /cobrada/.test(msg) ? 'dinero' : 'exito'), 90);
   [...$('#toasts').children].forEach(x => { if (x.dataset.msg === msg) x.remove(); });
   const t = document.createElement('div'); t.dataset.msg = msg;
   t.className = 'toast ' + kind; t.setAttribute('role', kind === 'err' ? 'alert' : 'status');
@@ -2071,6 +2112,29 @@ function toast(msg, kind = '', action = null) {
   $('#toasts').appendChild(t); setTimeout(() => t.remove(), action ? 7000 : 3800);
 }
 let actx = null;
+// Sonidos de los botones, hechos aquí mismo (sin archivos). Cada nota: [desde, hasta, cuándo, cuánto dura]
+const SONIDOS = {
+  toque:[[520,720,0,.07]], pestana:[[420,980,0,.11]], abrir:[[330,520,0,.09],[520,780,.06,.09]], cerrar:[[560,330,0,.11]],
+  sumar:[[620,930,0,.08]], quitar:[[480,300,0,.09]], exito:[[523,523,0,.1],[659,659,.08,.1],[784,784,.16,.2]],
+  dinero:[[988,988,0,.08],[1319,1319,.08,.32],[1976,1976,.1,.22]], error:[[240,190,0,.12],[200,150,.13,.18]],
+};
+const conSonido = () => localStorage.getItem('pos-sonido') !== 'no';
+let ultimoToque = 0;
+function sonar(nombre) {
+  if (!conSonido()) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    for (const [de, a, cuando, dura] of SONIDOS[nombre]) {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + cuando;
+      o.type = nombre === 'error' ? 'triangle' : 'sine';
+      o.frequency.setValueAtTime(de, t); o.frequency.exponentialRampToValueAtTime(a, t + dura);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.13, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dura);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dura + .02);
+    }
+  } catch (e) {}
+}
+const SONIDO_DE = {tab:'pestana', jump:'pestana', ctab:'pestana', per:'pestana', more:'abrir', perfil:'abrir', mesa:'abrir', grupo:'abrir', pedir:'abrir', cobrar:'abrir', close:'cerrar', claveNo:'cerrar', logout:'cerrar', del:'quitar', imgDel:'quitar', logoDel:'quitar'};
 function chime(times = 1) {
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
@@ -2264,7 +2328,11 @@ const A = {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   if (actx?.state === 'suspended') actx.resume();
-  const f = A[b.dataset.a]; if (f) { e.preventDefault(); f(b.dataset, b, e); }
+  const f = A[b.dataset.a]; if (!f) return;
+  e.preventDefault(); ultimoToque = Date.now();
+  const menos = b.dataset.d < 0 || /menos|quitar/i.test(b.getAttribute('aria-label') || '');
+  sonar(menos ? 'quitar' : /uno más|agregar|sumar/i.test(b.getAttribute('aria-label') || '') ? 'sumar' : SONIDO_DE[b.dataset.a] || 'toque');
+  f(b.dataset, b, e);
 });
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-a]')) { e.preventDefault(); A[e.target.dataset.a]?.(e.target.dataset, e.target, e); }
@@ -2384,6 +2452,7 @@ function vNav() {
   const R = ROLES[ui.role], all = tabsOf(ui.role), rest = all.filter(t => !R.mob.includes(t));
   const mob = R.mob.map(tabBtn).join('') + (rest.length ? `<button class="tab${rest.includes(curTab()) ? ' on' : ''}" data-a="more">${ic('more')}<span>Más</span>${rest.some(t => badge(t)) ? '<b class="bdg" aria-label="Hay pendientes">!</b>' : ''}</button>` : '');
   return `<nav class="nav" aria-label="Secciones">
+    ${navMar()}
     <div class="biz">${bizMark()}<div><span>${esc(S.settings.nombre)}</span><small>${R.l} · ${esc(yo().nombre)}</small></div></div>
     <div class="tabs desk-tabs">${navGroups()}</div>
     <div class="tabs mob-tabs">${mob}</div>
@@ -2408,6 +2477,7 @@ function vPerfil() {
     <div class="perfil-top">${avatar(u, 'xl')}<div><b>${esc(u.nombre)}</b><br><span class="muted">${ROLES[u.rol].l} · @${esc(u.usuario)}</span></div>
       <label class="btn sm">${ic('camera')}Cambiar foto<input type="file" accept="image/*" class="sr" data-foto-perfil="1"></label></div>
     <div class="p-row"><span>Modo oscuro</span><label class="sw"><input type="checkbox" data-tema="1" ${isDark() ? 'checked' : ''} aria-label="Modo oscuro"></label></div>
+    <div class="p-row"><span>Sonidos de los botones</span><label class="sw"><input type="checkbox" data-sonido="1" ${conSonido() ? 'checked' : ''} aria-label="Sonidos de los botones"></label></div>
     <details class="p-det" open><summary>Mi día de trabajo</summary><div class="p-stats">${stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
       ${movs.length ? feed(movs.slice(0, 8), false) : '<p class="hint">Todavía no hay movimientos hoy.</p>'}</details>
     <details class="p-det"><summary>Cambiar contraseña</summary><div style="margin-top:10px"><label class="fld"><span>Contraseña actual</span><span class="ojo"><input class="in" type="password" id="p-old" autocomplete="current-password"><button type="button" data-a="ojo" aria-label="Mostrar contraseña">${ic('eye')}</button></span></label><label class="fld"><span>Nueva contraseña</span><span class="ojo"><input class="in" type="password" id="p-new" autocomplete="new-password"><button type="button" data-a="ojo" aria-label="Mostrar contraseña">${ic('eye')}</button></span></label><button class="btn" data-a="cambiarClave">Guardar contraseña</button></div></details>
@@ -2586,6 +2656,7 @@ Object.assign(A, {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.tema) A.theme();
+  if (t.dataset.sonido) { localStorage.setItem('pos-sonido', t.checked ? 'si' : 'no'); sonar('exito'); }
   if (t.dataset.rol) { t.blur(); A.cambiarRol({u:t.dataset.rol, rol:t.value}); }
   if (t.dataset.movDia && t.value) { ui.movDia = t.value; render(); }
   if (t.dataset.fotoPerfil && t.files[0]) resizeImg(t.files[0], 240, url => { yo().foto = url; logMov('ajuste', 'Cambió su foto de perfil'); save(); render(); renderDlg(); toast('Foto actualizada'); });
@@ -2606,8 +2677,18 @@ addEventListener('scroll', () => tip.style.display = 'none', {passive:true});
 
 render();
 </script>
-<script>if (!new URLSearchParams(location.search).has('demo')) cargando('Abriendo el sistema…');</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="nube.js"></script>
+<script>
+// La librería de Supabase se pide a dos servidores, con límite de tiempo, para que un navegador
+// que bloquee uno no deje la página cargando para siempre.
+if (!new URLSearchParams(location.search).has('demo')) cargando('Abriendo el sistema…');
+(function pedir(fuentes) {
+  const ponScript = (src, listo, falla) => document.body.appendChild(Object.assign(document.createElement('script'), {src, onload:listo, onerror:falla}));
+  if (window.supabase || !fuentes.length) return ponScript('nube.js', null, () => { cargando(); toast('No se pudo cargar. Recarga la página.', 'err'); });
+  let hecho = false;
+  const sigue = () => { if (hecho) return; hecho = true; clearTimeout(limite); pedir(fuentes.slice(1)); };
+  const limite = setTimeout(sigue, 7000);
+  ponScript(fuentes[0], sigue, sigue);
+})(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'https://unpkg.com/@supabase/supabase-js@2']);
+</script>
 </body>
 </html>
