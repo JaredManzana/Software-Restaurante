@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" rx="112" fill="#46425e"/><g transform="translate(56 76)"><path d="M156 82c-17-15 15-27 0-46M200 74c-20-19 19-35 0-62M244 82c-17-15 15-27 0-46" fill="none" stroke="#ffb0a3" stroke-width="15" stroke-linecap="round"/>
+<path d="M88 205H62Q46 205 46 224T62 243H88M312 205H338Q354 205 354 224T338 243H312" fill="none" stroke="#ffeecc" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="176" y="92" width="48" height="26" rx="13" fill="#ffeecc"/>
+<rect x="188" y="108" width="24" height="18" fill="#ffeecc"/>
+<path d="M90 160C98 132 143 120 200 120S302 132 310 160Z" fill="#ff6973"/>
+<path d="M126 145C142 137 159 133 177 132" fill="none" stroke="#ffeecc" stroke-width="8" stroke-linecap="round"/>
+<clipPath id="cpd"><path d="M88 180H312V280Q312 330 262 330H138Q88 330 88 280Z"/></clipPath>
+<g clip-path="url(#cpd)">
+<rect x="80" y="170" width="240" height="170" fill="#00b9be"/>
+<path d="M56 256q24-20 48 0t48 0t48 0t48 0t48 0t48 0V345H56Z" fill="#15788c"/>
+<path d="M56 256q24-20 48 0t48 0t48 0t48 0t48 0t48 0" fill="none" stroke="#ffeecc" stroke-width="10"/>
+<path d="M80 294q24-18 48 0t48 0t48 0t48 0t48 0t48 0" fill="none" stroke="#ffeecc" stroke-width="8" stroke-linecap="round"/>
+</g>
+<rect x="74" y="156" width="252" height="25" rx="12.5" fill="#ffeecc"/></g></svg>

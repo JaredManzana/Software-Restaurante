@@ -6,8 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F3A41">
 <title>Prototipo · Sistema del restaurante</title>
-<link rel="icon" href="../favicon.ico" sizes="32x32">
-<link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="logo/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
@@ -1053,6 +1054,17 @@ html:not([data-theme=dark]) .nav-mar .rayos{background:repeating-linear-gradient
 #app{position:relative;z-index:1}
 .main .ph p,.topbar .hoy{color:var(--ink2)}
 
+/* ===== Logo Oh La La ===== */
+.sunside{align-items:center;text-align:center}
+.sunside .name{margin-inline:auto;max-width:28ch}
+.sunside .oh-entrada{position:relative;display:block;width:min(380px,82%);height:auto;max-height:42dvh}
+.biz.oh{flex-direction:column;gap:8px;padding:0 4px 14px;text-align:center}
+.biz.oh picture{display:block;width:100%;padding:10px 14px;border-radius:18px;background:#ffeecc;box-shadow:0 8px 20px -12px rgba(0,0,0,.55)}
+.biz.oh img{display:block;width:100%;height:auto;max-height:104px;margin:0 auto}
+.oh-top{width:40px;height:40px;border-radius:11px;object-fit:cover;flex:none}
+.topbar .oh-top+.hoy{margin-right:auto}
+.logo-box img[src^="logo/"]{padding:8px;background:#ffeecc}
+.pr-biz img.oh-pr{width:auto;height:23mm;object-fit:contain;border-radius:0}
 /* Entrada sobre la playa */
 .login{background:none}
 .sunside,[data-theme=dark] .sunside{background:none}
@@ -1065,7 +1077,8 @@ html:not([data-theme=dark]) .nav-mar .rayos{background:repeating-linear-gradient
 @media (max-width:860px){
   .sunside{padding:26px 22px 6px;gap:16px;align-items:center;text-align:center}
   .sunside .name{margin-inline:auto}
-  .sunside .logo-ph i,.sunside .logo{width:84px;height:84px}
+  .sunside .logo{width:84px;height:84px}
+  .sunside .oh-entrada{width:min(250px,72%)}
   .roles-side{margin:14px 0 150px;padding:22px 18px}
   .plano .halo{stroke-width:16}
   #fondo .pl-astro{top:2%;right:3%;width:84px}
@@ -1073,6 +1086,37 @@ html:not([data-theme=dark]) .nav-mar .rayos{background:repeating-linear-gradient
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
   .plano .halo{animation:halo 1.6s ease-in-out infinite!important}}
+/* ===== Entrada: una sola tarjeta (marca + cuenta) ===== */
+.login{position:relative;display:grid;grid-template-columns:minmax(0,400px) minmax(0,440px);justify-content:center;align-content:center;min-height:100dvh;padding:72px 20px}
+.login .sunside{align-items:center;justify-content:center;text-align:center;gap:26px;min-height:0;padding:36px 28px;overflow:visible;background:#ffeecc;border-radius:28px 0 0 28px;box-shadow:none}
+[data-theme=dark] .login .sunside{background:#46425e}
+.login .sunside .oh-entrada{width:min(290px,100%)}
+.login .sunside .body{padding:0}
+.login .sunside .hi{font-size:46px;line-height:1;color:#c93643;text-shadow:none}
+.login .sunside .name{margin:10px auto 0;font-size:18px;color:#46425e;text-shadow:none}
+.login .sunside .date{margin-top:4px;font-size:14px;color:#15788c!important}
+.login .sunside b{text-shadow:none}
+[data-theme=dark] .login .sunside .hi{color:#ffb0a3;text-shadow:none}
+[data-theme=dark] .login .sunside .name,[data-theme=dark] .login .sunside b{color:#ffeecc;text-shadow:none}
+[data-theme=dark] .login .sunside .date{color:#8fe3e5!important}
+.login .roles-side{width:auto;max-width:none;margin:0;align-self:stretch;justify-self:stretch;justify-content:center;padding:34px 36px;background:var(--paper);border:0;border-radius:0 28px 28px 0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.login .roles-side h1{font-size:25px}
+.login .login-top{position:absolute;top:18px;right:18px;margin:0}
+.login .marca{align-self:center;margin-top:22px}
+@media (max-width:860px){
+  .login{grid-template-columns:minmax(0,430px);align-content:start;padding:14px 14px 120px}
+  .login .sunside{gap:10px;padding:22px 20px 18px;border-radius:26px 26px 0 0}
+  .login .sunside .oh-entrada{width:min(196px,62%)}
+  .login .sunside .hi{font-size:30px}
+  .login .sunside .name{display:none}
+  .login .sunside .date{margin-top:2px;font-size:13px}
+  .login .roles-side{padding:20px 20px 22px;border-radius:0 0 26px 26px}
+  .login .roles-side h1{font-size:20px;text-align:center;margin-bottom:14px}
+  .login .roles-side .intro{display:none}
+  .login .login-top{top:24px;right:24px}
+  .login .login-top .btn{width:40px;height:40px;min-height:40px;padding:0;gap:0;justify-content:center;font-size:0;border-radius:50%}
+  .login .marca{margin-top:18px}
+}
 </style>
 </head>
 <body>
@@ -1252,7 +1296,8 @@ function resizeImg(file, max, cb) {
   img.onerror = () => { URL.revokeObjectURL(url); toast('No se pudo leer esa imagen.', 'err'); };
   img.src = url;
 }
-const bizMark = () => S.settings.logo ? `<img class="logo" src="${S.settings.logo}" alt="Logo">` : '<span class="logo-ph"><i></i><small>LOGO</small></span>';
+// Solo para un logo subido en Ajustes; sin él se usa el de Oh La La (carpeta logo/)
+const bizMark = () => `<img class="logo" src="${S.settings.logo}" alt="Logo">`;
 function rucCheck(r) {
   r = String(r || '').trim(); if (!r) return null;
   if (!/^\d{11}$/.test(r)) return 'Debe tener 11 números.';
@@ -1286,7 +1331,7 @@ function seed() {
   const now = Date.now(), m = 60000;
   const S = {
     v:2, seq:107,
-    settings:{nombre:'Restaurante', taper:1, delivery:3, precioMenu:12, precioSegundo:10, usarMenus:false, autoPrint:true, mitad:'copia'},
+    settings:{nombre:'Oh La La', taper:1, delivery:3, precioMenu:12, precioSegundo:10, usarMenus:false, autoPrint:true, mitad:'copia'},
     menu:{
       entradas:[{id:'e1', n:'Papa a la huancaína', ok:true},{id:'e2', n:'Sopa de la casa', ok:true},{id:'e3', n:'Ensalada fresca', ok:true},{id:'e4', n:'Tequeños', ok:false}],
       segundos:[{id:'s1', n:'Ají de gallina', ok:true},{id:'s2', n:'Seco de res con frejoles', ok:true},{id:'s3', n:'Pescado frito con arroz', ok:true},{id:'s4', n:'Tallarín saltado', ok:false}],
@@ -1920,7 +1965,7 @@ function reporteHTML(t) {
     return tabla([['Producto'], ['Cant.', 1], ['Importe', 1]], e.map(([n, v]) => `<tr><td>${esc(n)}<div class="rep-bar" style="--w:${v.q / max * 100}%"></div></td><td class="r">${v.q}</td><td class="r">${money(v.t)}</td></tr>`),
       `<tfoot><tr><td>Total</td><td class="r">${e.reduce((a, x) => a + x[1].q, 0)}</td><td class="r">${money(e.reduce((a, x) => a + x[1].t, 0))}</td></tr></tfoot>`); };
   const k = (l, v) => `<div><small>${l}</small><b>${v}</b></div>`;
-  return `<div class="rep"><div class="pr-head"><div class="pr-biz">${logoImpreso()}<div><b style="font-size:17pt">${esc(s.nombre)}</b><small>${s.ruc ? 'RUC ' + esc(s.ruc) + '<br>' : ''}Apertura: ${fechaHora(t.abre)}<br>${t.cierra ? 'Cierre: ' + fechaHora(t.cierra) : 'Caja aún abierta (avance)'}</small></div></div><div class="pr-badge"><small>Reporte del día</small><b>${new Date(t.abre).toLocaleDateString('es-PE', {day:'numeric', month:'short'})}</b></div></div>
+  return `<div class="rep"><div class="pr-head"><div class="pr-biz">${logoImpreso()}<div>${nombreImpreso('font-size:17pt')}<small>${s.ruc ? 'RUC ' + esc(s.ruc) + '<br>' : ''}Apertura: ${fechaHora(t.abre)}<br>${t.cierra ? 'Cierre: ' + fechaHora(t.cierra) : 'Caja aún abierta (avance)'}</small></div></div><div class="pr-badge"><small>Reporte del día</small><b>${new Date(t.abre).toLocaleDateString('es-PE', {day:'numeric', month:'short'})}</b></div></div>
     <div class="rep-k">${k('Total cobrado', money(D.total))}${k('Cuentas cobradas', D.pagos.length)}${k('Promedio por cuenta', money(D.pagos.length ? D.total / D.pagos.length : 0))}${k('Pedidos atendidos', D.orders.length)}</div>
     <div class="rep-2"><div><h2>Efectivo en caja</h2><table><tbody>${fila('Fondo inicial', money(t.fondo))}${fila('Cobros en efectivo', money(D.by.efectivo.t))}${fila('<b>Debe haber</b>', `<b>${money(D.esperado)}</b>`)}${t.cierra ? fila('Contado al cerrar', money(t.contado)) + fila('<b>Resultado</b>', `<b>${difTxt(t.contado - D.esperado)}</b>`) : ''}${D.tapers ? fila('Cobrado por tápers', money(D.tapers)) : ''}${D.envios ? fila('Cobrado por delivery', money(D.envios)) : ''}${pend ? fila('Quedó por cobrar', money(pend)) : ''}</tbody></table></div>
       <div><h2>Formas de pago</h2>${tabla([['Forma'], ['Cobros', 1], ['Monto', 1]], Object.keys(MET).map(k => `<tr><td>${MET[k]}</td><td class="r">${D.by[k].n}</td><td class="r">${money(D.by[k].t)}</td></tr>`))}</div></div>
@@ -2006,9 +2051,9 @@ V.ajustes = () => {
   return hdr('Ajustes', 'Los datos de tu negocio, lo que se suma solo a la cuenta y cómo imprime caja.')
     + `<div class="two"><div>
       <section class="block card"><h2>Tu negocio</h2>
-        <div class="logo-up"><span class="logo-box">${s.logo ? `<img src="${s.logo}" alt="Logo actual">` : ic('image')}</span>
-          <div><b>Logo</b><p class="hint">Sale en el menú, en la pantalla de entrada y arriba de la cuenta impresa. Mejor si es cuadrado.</p>
-          <div class="actions"><label class="btn${s.logo ? '' : ' sea'}">${ic('camera')}${s.logo ? 'Cambiar logo' : 'Subir logo'}<input type="file" accept="image/*" class="sr" data-logo="1"></label>${s.logo ? `<button class="btn ghost" data-a="logoDel">${ic('trash')}Quitar</button>` : ''}</div></div></div>
+        <div class="logo-up"><span class="logo-box"><img src="${s.logo || 'logo/principal.svg'}" alt="Logo actual"></span>
+          <div><b>Logo</b><p class="hint">Sale en el menú, en la pantalla de entrada y arriba de la cuenta impresa. Ya está puesto el de Oh La La; si subes otro, mejor que sea cuadrado.</p>
+          <div class="actions"><label class="btn">${ic('camera')}Cambiar logo<input type="file" accept="image/*" class="sr" data-logo="1"></label>${s.logo ? `<button class="btn ghost" data-a="logoDel">${ic('trash')}Volver al de Oh La La</button>` : ''}</div></div></div>
         <div class="fields">
           <div class="full">${txt('nombre', 'Nombre comercial', 'Ej. Cevichería La Ola')}</div>
           <div class="full">${txt('razon', 'Razón social', 'Ej. Inversiones La Ola S.A.C.')}</div>
@@ -2098,7 +2143,7 @@ document.addEventListener('pointerup', () => { if (!drag) return; drag = null; s
 /* =================== IMPRESIÓN (hoja A4 cortada al medio) =================== */
 function ticketHTML(kind, o, extra, copy) {
   const s = S.settings, cocina = kind === 'cocina';
-  const head = (arriba, grande) => `<div class="pr-head"><div class="pr-biz">${logoImpreso()}<div><b>${esc(s.nombre || '')}</b>${cocina ? '<small>Comanda para cocina</small>' : `<small>${[s.razon, s.ruc && 'RUC ' + s.ruc, s.dir, s.tel && 'Tel. ' + s.tel].filter(Boolean).map(esc).join('<br>')}</small>`}</div></div><div class="pr-badge"><small>${arriba}</small><b>${grande}</b></div></div>`;
+  const head = (arriba, grande) => `<div class="pr-head"><div class="pr-biz">${logoImpreso()}<div>${nombreImpreso()}${cocina ? '<small>Comanda para cocina</small>' : `<small>${[s.razon, s.ruc && 'RUC ' + s.ruc, s.dir, s.tel && 'Tel. ' + s.tel].filter(Boolean).map(esc).join('<br>')}</small>`}</div></div><div class="pr-badge"><small>${arriba}</small><b>${grande}</b></div></div>`;
   const ahora = new Date().toLocaleString('es-PE', {dateStyle:'short', timeStyle:'short'});
   let h;
   if (cocina) {
@@ -2128,7 +2173,8 @@ function printTicket(o, kind, extra) {
   $('#print').innerHTML = largo ? `<div class="a4 full"><div class="half">${ticketHTML(kind, o, extra, top)}</div></div>`
     : `<div class="a4"><div class="half">${ticketHTML(kind, o, extra, top)}</div><div class="cut"></div><div class="half">${bottom}</div></div>`;
   $('#pagestyle').textContent = '@page{size:A4 portrait;margin:' + (largo ? '8mm 0' : '0') + '}';
-  setTimeout(() => window.print(), 60);
+  Promise.all([...$('#print').querySelectorAll('img')].map(i => i.decode().catch(() => {})))
+    .then(() => setTimeout(() => window.print(), 60));
 }
 
 /* =================== DIÁLOGO, AVISOS Y SONIDO =================== */
@@ -2213,7 +2259,9 @@ function notifyDiff(prev, next) {
 }
 
 /* =================== FONDO DE PLAYA =================== */
-const logoImpreso = () => S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '<span class="pr-logo"><i></i>LOGO</span>';
+const logoImpreso = () => S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : `<img class="oh-pr" src="logo/una-tinta.svg" alt="${esc(S.settings.nombre)}">`;
+const nombreImpreso = estilo => S.settings.logo ? `<b${estilo ? ` style="${estilo}"` : ''}>${esc(S.settings.nombre || '')}</b>` : '';
+['principal', 'negativo', 'horizontal', 'una-tinta'].forEach(n => new Image().src = `logo/${n}.svg`);
 function playa(n) {
   const svg = (cls, box, body, extra = '') => `<svg class="${cls}" viewBox="${box}" ${extra} aria-hidden="true">${body}</svg>`;
   const astro = n
@@ -2288,7 +2336,7 @@ const A = {
   theme: () => { localStorage.setItem(THEME_KEY, isDark() ? 'light' : 'dark'); applyTheme(); render(); renderDlg(); },
   ctab: d => { ui.ctab = d.t; render(); },
   imgDel: d => { delete S.menu[d.l][+d.i].img; save(); render(); toast('Foto quitada'); },
-  logoDel: () => { delete S.settings.logo; save(); render(); toast('Logo quitado'); },
+  logoDel: () => { delete S.settings.logo; save(); render(); toast('Volvió el logo de Oh La La'); },
   stockMode: d => { const x = S.menu[d.l][+d.i]; if (x.stock == null) { x.stock = 10; toast('Empieza en 10. Ajústalo con − y +.'); } else x.stock = null; x.ok = true; save(); render(); },
   close: () => closeDlg(),
   mesa: d => openDlg({kind:'mesa', n:+d.n}),
@@ -2476,7 +2524,8 @@ function vLogin() {
   const demos = DEMO.filter(d => S.users.some(u => u.id === d.id && u.activo && u.clave === hash(d.demo)));
   return `<div class="login">
     <section class="sunside">
-      <div style="position:relative;display:flex;align-items:center;gap:10px">${bizMark()}<b style="font-size:18px">${esc(S.settings.nombre)}</b></div>
+      ${S.settings.logo ? `<div style="position:relative;display:flex;align-items:center;gap:10px">${bizMark()}<b style="font-size:18px">${esc(S.settings.nombre)}</b></div>`
+        : `<img class="oh-entrada" src="logo/${isDark() ? 'negativo' : 'principal'}.svg" width="800" height="560" alt="${esc(S.settings.nombre)}: degusta como te gusta">`}
       <div class="body"><p class="hi">${saludo()}</p><p class="name">Que hoy salgan muchos platos.</p><p class="date">${hoyTxt()}</p></div>
     </section>
     <section class="roles-side">
@@ -2510,7 +2559,8 @@ function vNav() {
   const mob = R.mob.map(tabBtn).join('') + (rest.length ? `<button class="tab${rest.includes(curTab()) ? ' on' : ''}" data-a="more">${ic('more')}<span>Más</span>${rest.some(t => badge(t)) ? '<b class="bdg" aria-label="Hay pendientes">!</b>' : ''}</button>` : '');
   return `<nav class="nav" aria-label="Secciones">
     ${navMar()}
-    <div class="biz">${bizMark()}<div><span>${esc(S.settings.nombre)}</span><small>${R.l} · ${esc(yo().nombre)}</small></div></div>
+    ${S.settings.logo ? `<div class="biz">${bizMark()}<div><span>${esc(S.settings.nombre)}</span><small>${R.l} · ${esc(yo().nombre)}</small></div></div>`
+      : `<div class="biz oh"><picture><source media="(max-height:760px)" srcset="logo/horizontal.svg"><img src="logo/principal.svg" alt="${esc(S.settings.nombre)}"></picture><small>${R.l} · ${esc(yo().nombre)}</small></div>`}
     <div class="tabs desk-tabs">${navGroups()}</div>
     <div class="tabs mob-tabs">${mob}</div>
     ${navScene()}
@@ -2520,7 +2570,7 @@ function vMore() {
   return `<div class="dlg mar">${navMar()}<div class="dlg-h"><div class="grow"><h2 id="dlg-title">Todas las secciones</h2><p>${ROLES[ui.role].l} · ${esc(yo().nombre)}</p></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
     <div class="dlg-b more-list">${navGroups()}</div>${navScene()}</div>`;
 }
-const topbar = () => { const u = yo(); return `<div class="topbar"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil"><span class="me-txt"><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span><span class="me-av">${avatar(u)}<i>${ic('next')}</i></span></button></div>`; };
+const topbar = () => { const u = yo(); return `<div class="topbar"><img class="oh-top only-m" src="${S.settings.logo || 'logo/icono.svg'}" alt="${esc(S.settings.nombre)}"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil"><span class="me-txt"><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span><span class="me-av">${avatar(u)}<i>${ic('next')}</i></span></button></div>`; };
 
 // Orilla y cositas sobre la arena, vistas desde arriba
 function arena() {
