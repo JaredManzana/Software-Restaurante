@@ -1244,6 +1244,31 @@ h1,h2.pz-h,.dlg-h h2,.roles-side h1{font-family:var(--titulo);font-weight:700;le
 .p-pilar-h{opacity:.25}
 .legend .pill i{border:0;background:var(--libre)}
 .legend .pill.st-esperando i{background:var(--esp)} .legend .pill.st-comiendo i{background:var(--com)} .legend .pill.st-limpiar i{background:var(--lim)}
+/* =================== MODO OSCURO: café tostado y naranja, sin tonos verdosos =================== */
+[data-theme=dark]{
+  --sand:#17110E; --sand2:#33251D; --paper:#251B16; --paper2:#2E221B; --line:#403027; --line2:#60483A;
+  --ink:#FFF4E9; --ink2:#EDD9C8; --muted:#C2A794; --sea:#45261A; --sea2:#251B16; --foam:#FFD2A8;
+  --coral:#C8521C; --coral-h:#FF7831; --coral-l:#FF7831; --coral-soft:#4A2511;
+  --sun:#F5BC6B; --sun-soft:#4A3212; --teal:#F39949; --teal-d:#FFC48F; --teal-soft:#472910;
+  --field:#1C1410; --hover:#38281F;
+  --marino:linear-gradient(180deg,#32201A 0%,#241712 55%,#1B110D 100%);--mar-tx:#FFF1E3;--mar-tx2:#F2C193;--mar-caja:rgba(255,160,90,.11);--mar-on:rgba(255,140,60,.24);
+  /* croquis */
+  --floor:#201713; --tile:#3A2A21; --tile-l:#30221A; --tile-d:#443127; --wall:#A8765A; --grain:rgba(255,200,150,.04);
+  --chair:#94654A; --chair-l:#66432F; --cush:#D59A70; --rim:rgba(255,255,255,.2);
+  --z-arena:#5C3D28; --z-arena-l:#93684A; --z-mar:#55452A; --z-mar-l:#8F764A; --z-coral:#67352A; --z-coral-l:#A8604C; --z-palma:#3D4A31; --z-palma-l:#6C8056; --zl:#FFEBDA;
+  --palm:#6F9A4E; --palm2:#8DB968; --palm-v:#557A3A;
+}
+[data-theme=dark] #fondo{background:
+  repeating-linear-gradient(90deg,transparent 0 158px,rgba(0,0,0,.4) 158px 161px,rgba(255,190,140,.06) 161px 163px),
+  radial-gradient(ellipse at 50% 35%,#5A3320 0%,#331D12 55%,#1A0F0A 100%)}
+[data-theme=dark] .login .sunside{background:repeating-linear-gradient(88deg,rgba(255,200,150,.04) 0 2px,transparent 2px 13px),radial-gradient(ellipse at 50% 25%,#503022,#21140E 80%)}
+/* Mesas de noche: color lleno y letra que se lee de lejos */
+[data-theme=dark] :is(.mesa,.num).st-libre{--libre-bg:#3F7C4C; --libre:#93D6A0; --libre-tx:#F3FFF4}
+[data-theme=dark] :is(.mesa,.num).st-esperando{--esp-bg:#EBA844; --esp:#FFD595; --esp-tx:#2E1A00}
+[data-theme=dark] :is(.mesa,.num).st-comiendo{--com-bg:#AD474C; --com:#F4A3A3; --com-tx:#FFF2F2}
+[data-theme=dark] :is(.mesa,.num).st-limpiar{--lim-bg:#2F7280; --lim:#8ADAE5; --lim-tx:#F0FDFF}
+/* La olla de la esquina en el celular: grande y sin recuadro */
+.topbar .oh-top{width:68px;height:68px;border-radius:0;object-fit:contain;background:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -2700,7 +2725,7 @@ function vMore() {
   return `<div class="dlg mar">${navMar()}<div class="dlg-h"><div class="grow"><h2 id="dlg-title">Todas las secciones</h2><p>${ROLES[ui.role].l} · ${esc(yo().nombre)}</p></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
     <div class="dlg-b more-list">${navGroups()}</div>${navScene()}</div>`;
 }
-const topbar = () => { const u = yo(); return `<div class="topbar"><img class="oh-top only-m" src="${logoPropio() || 'logo/icono.svg?v=5'}" alt="${esc(S.settings.nombre)}"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil"><span class="me-txt"><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span><span class="me-av">${avatar(u)}<i>${ic('next')}</i></span></button></div>`; };
+const topbar = () => { const u = yo(); return `<div class="topbar"><img class="oh-top only-m" src="${logoPropio() || `logo/olla-${isDark() ? 'oscuro' : 'claro'}.svg?v=6`}" alt="${esc(S.settings.nombre)}"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil"><span class="me-txt"><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span><span class="me-av">${avatar(u)}<i>${ic('next')}</i></span></button></div>`; };
 
 // Cabecera de «Mi cuenta»: un brochazo naranja con ingredientes sueltos
 function arena() {
