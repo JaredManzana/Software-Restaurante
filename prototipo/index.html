@@ -761,6 +761,8 @@ details.p-det summary{cursor:pointer;font-weight:650}
 .member-h{display:flex;align-items:center;gap:12px}
 .member-h b{display:block}
 .member-h small{color:var(--muted)}
+.member-h .tag{margin-left:auto}
+.clave-nueva{display:grid;gap:8px;flex-basis:100%}
 .feed{list-style:none;margin:0;padding:6px 0}
 .feed li{position:relative;display:flex;gap:14px;padding:10px 16px}
 .feed li::before{content:"";position:absolute;left:107px;top:0;bottom:0;width:2px;background:var(--line)}
@@ -1612,13 +1614,21 @@ function addLine(line) {
   const d = ui.draft, same = d.items.find(l => l.k === line.k && l.id === line.id && l.ent === line.ent && l.seg === line.seg && !l.note);
   if (same) same.q++; else d.items.push({u:uid(), q:1, note:'', d:'', ...line});
 }
-function sendDraft() {
+// Con la nube conectada, nube.js reemplaza esto para que los números no se repitan
+let siguienteNumero = async () => ++S.seq, pidiendo = false;
+async function numeroPedido() {
+  if (pidiendo) return null;
+  pidiendo = true;
+  try { return await siguienteNumero(); } finally { pidiendo = false; }
+}
+async function sendDraft() {
   const d = ui.draft; if (!d.items.length) return;
   if (d.dest.type === 'mesa' && !d.dest.mesa) return toast('Elige la mesa del pedido.', 'err');
   if (d.dest.type === 'delivery' && !(d.dest.dir || '').trim()) return toast('Falta la dirección del delivery.', 'err');
   if (pidePersonas(d) && !d.personas) return toast('Marca cuántas personas son.', 'err');
   if (ui.role !== 'mozo' && cajaCerrada()) return;
-  const o = {id:'o' + (++S.seq), n:S.seq, dest:{...d.dest}, items:d.items.map(x => ({...x})), vasos:d.vasos, taper:d.dest.type === 'mesa' ? 0 : d.taper,
+  const n = await numeroPedido(); if (!n || ui.draft !== d) return;
+  const o = {id:'o' + n, n, dest:{...d.dest}, items:d.items.map(x => ({...x})), vasos:d.vasos, taper:d.dest.type === 'mesa' ? 0 : d.taper,
     by:ui.role === 'mozo' ? 'mozo' : 'caja', quien:yo().nombre, uid:ui.user, personas:pidePersonas(d) ? d.personas : undefined, t:Date.now(), status:'por_aprobar', paid:false, closed:false};
   if (o.dest.type === 'mesa' && mesa(o.dest.mesa)) mesa(o.dest.mesa).sucia = false;
   S.orders.push(o);
@@ -2086,6 +2096,8 @@ function render() {
   const app = $('#app');
   pintarFondo();
   if (ui.role && !yo()?.activo) ui.role = null;
+  // Si el gerente le cambió el puesto a quien está dentro, pasa a sus nuevas secciones
+  if (ui.role && yo().rol !== ui.role) { ui.role = yo().rol; ui.tab = tabsOf(ui.role)[0]; ui.draft = null; closeDlg(); }
   if (!ui.role) { app.innerHTML = vLogin(); document.title = 'Prototipo · ' + S.settings.nombre; return; }
   const view = ui.tab === 'pedido' ? vPedido() : V[ui.tab]();
   const aviso = !S.caja.actual && ['aprobar', 'cobrar', 'rapida', 'nuevo', 'resumen', 'prep'].includes(ui.tab)
@@ -2157,10 +2169,12 @@ const A = {
   rpId: d => { ui.rapida.id = d.id; ui.rapida.q = 1; render(); },
   rpQ: d => { ui.rapida.q = Math.max(1, ui.rapida.q + +d.d); render(); },
   rpDest: d => { ui.rapida.dest = +d.n; render(); },
-  rpGo: () => {
-    const r = ui.rapida, b = it(S, r.id); if (!b.id || r.dest == null || cajaCerrada()) return;
+  rpGo: async () => {
+    const r = ui.rapida; if (!it(S, r.id).id || r.dest == null || cajaCerrada()) return;
+    const n = await numeroPedido(); if (!n) return;
+    const b = it(S, r.id);
     const dest = r.dest ? {type:'mesa', mesa:r.dest} : {type:'llevar', nombre:'Venta directa'};
-    const o = {id:'o' + (++S.seq), n:S.seq, dest, items:[{u:uid(), k:'beb', id:b.id, n:b.n, d:'', p:b.p, q:r.q, note:''}], vasos:0, taper:0, by:'caja', quien:yo().nombre, t:Date.now(), status:'servido', paid:false, closed:false, tAcept:Date.now(), uid:ui.user};
+    const o = {id:'o' + n, n, dest, items:[{u:uid(), k:'beb', id:b.id, n:b.n, d:'', p:b.p, q:r.q, note:''}], vasos:0, taper:0, by:'caja', quien:yo().nombre, t:Date.now(), status:'servido', paid:false, closed:false, tAcept:Date.now(), uid:ui.user};
     logMov('pedido', `Venta rápida: ${r.q} × ${b.n}`);
     if (b.stock != null) b.stock = Math.max(0, b.stock - r.q);
     S.orders.push(o); save(); ui.rapida = {id:null, q:1, dest:null};
@@ -2360,15 +2374,25 @@ function vPerfil() {
   </div><div class="dlg-f"><button class="btn danger" data-a="logout">${ic('logout')}Cerrar sesión</button></div></div>`;
 }
 
-V.equipo = () => hdr('Equipo', 'Crea una cuenta para cada persona. Así sabes quién hizo cada cosa.')
+const opcionesRol = sel => Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${r.l}</option>`).join('');
+function tarjetaCuenta(u) {
+  const soyYo = u.id === ui.user;
+  const clave = ui.claveU === u.id
+    ? `<div class="clave-nueva"><label class="fld"><span>Nueva contraseña para ${esc(u.nombre)}</span><input class="in" id="c-clave" placeholder="Mínimo 6 caracteres" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <div class="actions" style="margin:0"><button class="btn sm pri" data-a="claveOk" data-u="${u.id}">Guardar</button><button class="btn sm" data-a="claveNo">Cancelar</button></div></div>`
+    : `<button class="btn sm" data-a="claveDe" data-u="${u.id}">Cambiar contraseña</button><button class="btn sm ${u.activo ? 'danger' : 'sea'}" data-a="activar" data-u="${u.id}">${u.activo ? 'Inhabilitar' : 'Habilitar'}</button>`;
+  return `<article class="card member${u.activo ? '' : ' off'}"><div class="member-h">${avatar(u)}<div><b>${esc(u.nombre)}</b><small>Usuario: ${esc(u.usuario)}</small></div>${u.activo ? '' : '<span class="tag neutral">Inhabilitada</span>'}</div>
+    ${soyYo ? `<p class="hint">Eres tú (${ROLES[u.rol].l}). Tu contraseña se cambia desde tu foto, arriba a la derecha.</p>` : `<label class="fld"><span>Puesto</span><select class="in" data-rol="${u.id}">${opcionesRol(u.rol)}</select></label>`}
+    <div class="actions" style="margin:0"><button class="btn sm" data-a="verMovs" data-u="${u.id}">${ic('search')}Ver movimientos</button>${soyYo ? '' : clave}</div></article>`;
+}
+V.equipo = () => hdr('Equipo', 'Crea cuentas, cambia el puesto o la contraseña, e inhabilita a quien ya no trabaje aquí.')
   + `<section class="block card"><h2>Nueva cuenta</h2><div class="fields">
       <label class="fld"><span>Nombre</span><input class="in" id="n-nombre" placeholder="Ej. María" autocomplete="off"></label>
       <label class="fld"><span>Usuario para entrar</span><input class="in" id="n-user" placeholder="Ej. maria" autocomplete="off" autocapitalize="none"></label>
-      <label class="fld"><span>Contraseña</span><input class="in" id="n-pass" type="password" placeholder="Mínimo 4 caracteres" autocomplete="new-password"></label>
-      <label class="fld"><span>Puesto</span><select class="in" id="n-rol">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}">${r.l}</option>`).join('')}</select></label></div>
+      <label class="fld"><span>Contraseña</span><input class="in" id="n-pass" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"></label>
+      <label class="fld"><span>Puesto</span><select class="in" id="n-rol">${opcionesRol('mozo')}</select></label></div>
     <button class="btn pri" data-a="crearCuenta">${ic('plus')}Crear cuenta</button></section>
-  <div class="team">${S.users.map(u => `<article class="card member${u.activo ? '' : ' off'}"><div class="member-h">${avatar(u)}<div><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l} · @${esc(u.usuario)}</small></div></div>
-    <div class="actions" style="margin:0"><button class="btn sm" data-a="verMovs" data-u="${u.id}">${ic('search')}Ver movimientos</button>${u.id === ui.user ? '<span class="hint">Eres tú</span>' : `<button class="btn sm" data-a="claveDe" data-u="${u.id}">Nueva contraseña</button><button class="btn sm ${u.activo ? 'danger' : 'sea'}" data-a="activar" data-u="${u.id}">${u.activo ? 'Desactivar' : 'Activar'}</button>`}</div></article>`).join('')}</div>`;
+  <div class="team">${S.users.map(tarjetaCuenta).join('')}</div>`;
 
 const isoDia = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 V.movimientos = () => {
@@ -2486,7 +2510,7 @@ Object.assign(A, {
   cambiarClave: () => {
     const u = yo(), a = $('#p-old').value, n = $('#p-new').value;
     if (u.clave !== hash(a)) return toast('La contraseña actual no es esa.', 'err');
-    if (n.length < 4) return toast('La nueva debe tener al menos 4 caracteres.', 'err');
+    if (n.length < 6) return toast('La nueva debe tener al menos 6 caracteres.', 'err');
     u.clave = hash(n); logMov('ajuste', 'Cambió su contraseña'); save(); renderDlg(); toast('Contraseña cambiada');
   },
   crearCuenta: () => {
@@ -2494,15 +2518,22 @@ Object.assign(A, {
     const nombre = $('#n-nombre').value.trim(), usuario = $('#n-user').value.trim().toLowerCase(), c = $('#n-pass').value, rol = $('#n-rol').value;
     if (!nombre || !usuario) return toast('Falta el nombre o el usuario.', 'err');
     if (S.users.some(u => u.usuario === usuario)) return toast('Ese usuario ya existe.', 'err');
-    if (c.length < 4) return toast('La contraseña debe tener al menos 4 caracteres.', 'err');
+    if (c.length < 6) return toast('La contraseña debe tener al menos 6 caracteres.', 'err');
     S.users.push({id:uid(), nombre, usuario, rol, clave:hash(c), activo:true});
     logMov('ajuste', `Creó la cuenta de ${nombre} (${ROLES[rol].l})`); save(); render(); toast(`Cuenta de ${nombre} creada`);
   },
-  claveDe: d => {
+  claveDe: d => { ui.claveU = d.u; render(); $('#c-clave')?.focus(); },
+  claveNo: () => { ui.claveU = null; render(); },
+  claveOk: d => {
     if (ui.role !== 'gerente') return;
-    const u = S.users.find(x => x.id === d.u), n = prompt(`Nueva contraseña para ${u.nombre}:`); if (n == null) return;
-    if (n.length < 4) return toast('Debe tener al menos 4 caracteres.', 'err');
-    u.clave = hash(n); logMov('ajuste', `Cambió la contraseña de ${u.nombre}`); save(); toast('Contraseña cambiada');
+    const u = S.users.find(x => x.id === d.u), n = $('#c-clave').value;
+    if (n.length < 6) return toast('Debe tener al menos 6 caracteres.', 'err');
+    u.clave = hash(n); ui.claveU = null; logMov('ajuste', `Cambió la contraseña de ${u.nombre}`); save(); render(); toast(`Contraseña de ${u.nombre} cambiada`);
+  },
+  cambiarRol: d => {
+    if (ui.role !== 'gerente' || d.u === ui.user || !ROLES[d.rol]) return;
+    const u = S.users.find(x => x.id === d.u); u.rol = d.rol;
+    logMov('ajuste', `Cambió el puesto de ${u.nombre} a ${ROLES[d.rol].l}`); save(); render(); toast(`${u.nombre} ahora es ${ROLES[d.rol].l}`);
   },
   activar: d => { if (ui.role !== 'gerente' || d.u === ui.user) return; const u = S.users.find(x => x.id === d.u); u.activo = !u.activo; logMov('ajuste', `${u.activo ? 'Activó' : 'Desactivó'} la cuenta de ${u.nombre}`); save(); render(); },
   verMovs: d => { ui.movU = d.u; ui.movDia = null; ui.anim = true; go('movimientos'); },
@@ -2515,6 +2546,7 @@ Object.assign(A, {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.tema) A.theme();
+  if (t.dataset.rol) { t.blur(); A.cambiarRol({u:t.dataset.rol, rol:t.value}); }
   if (t.dataset.movDia && t.value) { ui.movDia = t.value; render(); }
   if (t.dataset.fotoPerfil && t.files[0]) resizeImg(t.files[0], 240, url => { yo().foto = url; logMov('ajuste', 'Cambió su foto de perfil'); save(); render(); renderDlg(); toast('Foto actualizada'); });
 });
@@ -2534,5 +2566,7 @@ addEventListener('scroll', () => tip.style.display = 'none', {passive:true});
 
 render();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="nube.js"></script>
 </body>
 </html>
