@@ -794,6 +794,17 @@ details.p-det summary{cursor:pointer;font-weight:650}
 /* El croquis entra completo en la pantalla del ordenador */
 @media (min-width:901px){.floor-wrap .floor .plano{max-height:max(380px,calc(100dvh - 245px))}}
 .acc-foot .plano{width:78px;border-radius:8px}
+.ojo{position:relative;display:block}
+.ojo .in{width:100%;padding-right:52px}
+.ojo button{position:absolute;right:4px;top:50%;translate:0 -50%;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:10px;background:none;color:var(--muted)}
+.ojo button:hover{color:var(--ink);background:var(--sand2)}
+.ojo .ic{width:21px;height:21px}
+#cargando{border:0;padding:0;margin:auto;background:transparent;outline:0;color:var(--ink)}
+#cargando::backdrop{background:rgba(8,25,32,.6);backdrop-filter:blur(4px)}
+#cargando>div{display:grid;justify-items:center;gap:14px;min-width:230px;padding:28px 34px;border-radius:22px;background:var(--paper);box-shadow:var(--sh-lg);font-weight:700}
+#cargando p{margin:0}
+#cargando .ic{width:56px;height:56px;color:var(--coral);animation:giro 1.6s linear infinite!important}
+@keyframes giro{to{rotate:360deg}}
 .delta{display:inline-block;font-size:12.5px;font-style:normal;font-weight:750;padding:2px 8px;border-radius:10px;background:var(--sand2);color:var(--muted)}
 .delta.up{background:var(--libre-bg);color:var(--libre-tx)}
 .delta.down{background:var(--lim-bg);color:var(--lim-tx)}
@@ -1018,6 +1029,8 @@ const snap = v => Math.round(v / 10) * 10;
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 const ICON = {
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M10.6 5.1A11 11 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.5 6.6C3.600 8.500 2 12 2 12s3.500 7 10 7a10.500 10.500 0 0 0 5.2-1.400"/><path d="M9.900 9.900a3 3 0 0 0 4.200 4.200M3 3l18 18"/>',
   grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
   board:'<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 21l2-4M17 21l-2-4M7 8.5h6M7 12h9"/>',
   book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20M8.5 7.5h7M8.5 11h5"/>',
@@ -1839,7 +1852,7 @@ V.turno = () => {
   const past = hist.length ? `<section class="sec"><h2>Cierres anteriores</h2><div class="card"><div class="list">${hist.slice(0, 30).map(h => `<div class="row"><span class="grow"><b>${fechaHora(h.cierra)}</b><small>Vendido ${money(h.total)} · ${difTxt(h.contado - h.esperado)}</small></span><button class="btn sm" data-a="reporte" data-id="${h.id}">${ic('printer')}Reporte</button></div>`).join('')}</div></div></section>` : '';
   const h = hdr('Apertura y cierre de caja', 'Ábrela al empezar el día y ciérrala al terminar.');
   if (!t) return h + `<div class="card turno-hero">${ic('moon')}<div><h2>La caja está cerrada</h2><p>Ábrela para empezar a vender. Hasta entonces no se aceptan pedidos ni cobros.</p></div></div>
-    <div class="card turno-form"><label class="fld"><span>¿Con cuánto efectivo empieza la caja? (S/)</span><input class="in" id="fondo" data-i="fondo" inputmode="decimal" placeholder="0.00" value="${esc(ui.fondo || '')}" autocomplete="off"></label>
+    <div class="card turno-form"><label class="fld"><span>¿Con cuánto efectivo empieza la caja? (S/)</span><input class="in" id="fondo-caja" data-i="fondo" inputmode="decimal" placeholder="0.00" value="${esc(ui.fondo || '')}" autocomplete="off"></label>
     <div class="actions"><button class="btn pri lg block" data-a="abrirCaja">${ic('sun')}Abrir caja</button></div></div>${past}`;
   const D = datosTurno(t), viejo = new Date(t.abre).toDateString() !== new Date().toDateString();
   return h + `<div class="card turno-hero abierta">${ic('sun')}<div><h2>Caja abierta</h2><p>Desde ${fechaHora(t.abre)} con ${money(t.fondo)}.${viejo ? ' <b>Es de otro día: ciérrala y abre una nueva.</b>' : ''}</p></div></div>
@@ -2037,6 +2050,18 @@ function closeDlg() { if (dlg.open) dlg.close(); ui.dlg = null; ui.pay = null; }
 dlg.addEventListener('close', () => { ui.dlg = null; ui.pay = null; });
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 
+// Pantalla de carga: mientras está abierta no se puede tocar nada más. Sin texto, se cierra.
+function cargando(txt) {
+  let d = $('#cargando');
+  if (!d) {
+    d = document.body.appendChild(document.createElement('dialog')); d.id = 'cargando';
+    d.innerHTML = `<div role="status">${ic('sun')}<p></p></div>`;
+    d.addEventListener('cancel', e => e.preventDefault());
+  }
+  if (!txt) return d.close();
+  d.querySelector('p').textContent = txt;
+  if (!d.open) d.showModal();
+}
 function toast(msg, kind = '', action = null) {
   [...$('#toasts').children].forEach(x => { if (x.dataset.msg === msg) x.remove(); });
   const t = document.createElement('div'); t.dataset.msg = msg;
@@ -2306,6 +2331,12 @@ document.addEventListener('change', e => {
 
 /* =================== CUENTAS, PERFIL Y MOVIMIENTOS =================== */
 const yo = () => S.users.find(u => u.id === ui.user);
+A.ojo = (d, b) => {
+  const i = b.previousElementSibling, ver = i.type === 'password';
+  i.type = ver ? 'text' : 'password';
+  b.innerHTML = ic(ver ? 'eyeoff' : 'eye');
+  b.setAttribute('aria-label', ver ? 'Ocultar contraseña' : 'Mostrar contraseña');
+};
 function logMov(tipo, txt) {
   const u = yo(); if (!u) return;
   S.log.push({id:uid(), t:Date.now(), u:u.id, quien:u.nombre, rol:u.rol, tipo, txt});
@@ -2329,7 +2360,7 @@ function vLogin() {
       <p class="intro">Cada cuenta ve solo lo que necesita para su trabajo.</p>
       <div class="entrar">
         <label class="fld"><span>Usuario</span><input class="in" id="l-user" autocomplete="username" autocapitalize="none"></label>
-        <label class="fld"><span>Contraseña</span><input class="in" id="l-pass" type="password" autocomplete="current-password"></label>
+        <label class="fld"><span>Contraseña</span><span class="ojo"><input class="in" id="l-pass" type="password" autocomplete="current-password"><button type="button" data-a="ojo" aria-label="Mostrar contraseña">${ic('eye')}</button></span></label>
         <button class="btn pri lg block" data-a="entrar">Entrar ${ic('next')}</button>
       </div>
       ${demos.length ? `<p class="hint" style="margin-top:18px">Cuentas de prueba: toca una para entrar.</p><div class="demo-users">${demos.map(d => { const R = ROLES[d.rol]; return `<button data-a="demo" data-u="${d.id}"><span class="ri" style="background:${R.tint[0]};color:${R.tint[1]}">${ic(R.ic)}</span>${R.l}</button>`; }).join('')}</div>` : ''}
@@ -2379,7 +2410,7 @@ function vPerfil() {
     <div class="p-row"><span>Modo oscuro</span><label class="sw"><input type="checkbox" data-tema="1" ${isDark() ? 'checked' : ''} aria-label="Modo oscuro"></label></div>
     <details class="p-det" open><summary>Mi día de trabajo</summary><div class="p-stats">${stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
       ${movs.length ? feed(movs.slice(0, 8), false) : '<p class="hint">Todavía no hay movimientos hoy.</p>'}</details>
-    <details class="p-det"><summary>Cambiar contraseña</summary><div style="margin-top:10px"><label class="fld"><span>Contraseña actual</span><input class="in" type="password" id="p-old" autocomplete="current-password"></label><label class="fld"><span>Nueva contraseña</span><input class="in" type="password" id="p-new" autocomplete="new-password"></label><button class="btn" data-a="cambiarClave">Guardar contraseña</button></div></details>
+    <details class="p-det"><summary>Cambiar contraseña</summary><div style="margin-top:10px"><label class="fld"><span>Contraseña actual</span><span class="ojo"><input class="in" type="password" id="p-old" autocomplete="current-password"><button type="button" data-a="ojo" aria-label="Mostrar contraseña">${ic('eye')}</button></span></label><label class="fld"><span>Nueva contraseña</span><span class="ojo"><input class="in" type="password" id="p-new" autocomplete="new-password"><button type="button" data-a="ojo" aria-label="Mostrar contraseña">${ic('eye')}</button></span></label><button class="btn" data-a="cambiarClave">Guardar contraseña</button></div></details>
   </div><div class="dlg-f"><button class="btn danger" data-a="logout">${ic('logout')}Cerrar sesión</button></div></div>`;
 }
 
@@ -2387,7 +2418,7 @@ const opcionesRol = sel => Object.entries(ROLES).map(([k, r]) => `<option value=
 function tarjetaCuenta(u) {
   const soyYo = u.id === ui.user;
   const clave = ui.claveU === u.id
-    ? `<div class="clave-nueva"><label class="fld"><span>Nueva contraseña para ${esc(u.nombre)}</span><input class="in" id="c-clave" placeholder="Mínimo 6 caracteres" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    ? `<div class="clave-nueva"><label class="fld"><span>Nueva contraseña para ${esc(u.nombre)}</span><span class="ojo"><input type="password" class="in" id="c-clave" placeholder="Mínimo 6 caracteres" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" data-a="ojo" aria-label="Mostrar contraseña">${ic('eye')}</button></span></label>
         <div class="actions" style="margin:0"><button class="btn sm pri" data-a="claveOk" data-u="${u.id}">Guardar</button><button class="btn sm" data-a="claveNo">Cancelar</button></div></div>`
     : `<button class="btn sm" data-a="claveDe" data-u="${u.id}">Cambiar contraseña</button><button class="btn sm ${u.activo ? 'danger' : 'sea'}" data-a="activar" data-u="${u.id}">${u.activo ? 'Inhabilitar' : 'Habilitar'}</button>`;
   return `<article class="card member${u.activo ? '' : ' off'}"><div class="member-h">${avatar(u)}<div><b>${esc(u.nombre)}</b><small>Usuario: ${esc(u.usuario)}</small></div>${u.activo ? '' : '<span class="tag neutral">Inhabilitada</span>'}</div>
@@ -2398,7 +2429,7 @@ V.equipo = () => hdr('Equipo', 'Crea cuentas, cambia el puesto o la contraseña,
   + `<section class="block card"><h2>Nueva cuenta</h2><div class="fields">
       <label class="fld"><span>Nombre</span><input class="in" id="n-nombre" placeholder="Ej. María" autocomplete="off"></label>
       <label class="fld"><span>Usuario para entrar</span><input class="in" id="n-user" placeholder="Ej. maria" autocomplete="off" autocapitalize="none"></label>
-      <label class="fld"><span>Contraseña</span><input class="in" id="n-pass" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"></label>
+      <label class="fld"><span>Contraseña</span><span class="ojo"><input class="in" id="n-pass" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"><button type="button" data-a="ojo" aria-label="Mostrar contraseña">${ic('eye')}</button></span></label>
       <label class="fld"><span>Puesto</span><select class="in" id="n-rol">${opcionesRol('mozo')}</select></label></div>
     <button class="btn pri" data-a="crearCuenta">${ic('plus')}Crear cuenta</button></section>
   <div class="team">${S.users.map(tarjetaCuenta).join('')}</div>`;
@@ -2575,6 +2606,7 @@ addEventListener('scroll', () => tip.style.display = 'none', {passive:true});
 
 render();
 </script>
+<script>if (!new URLSearchParams(location.search).has('demo')) cargando('Abriendo el sistema…');</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="nube.js"></script>
 </body>

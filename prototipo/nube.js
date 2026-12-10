@@ -172,7 +172,7 @@ function conectarNube() {
       if (!n || !c) return toast('Escribe tu usuario y tu contraseña.', 'err');
       const {error} = await db.auth.signInWithPassword({email:correo(n), password:c});
       if (error) return toast(error.status === 400 ? 'Usuario o contraseña incorrectos.' : 'No se pudo conectar. Revisa el internet.', 'err');
-      arrancar(true).catch(fallo);
+      await arrancar(true);
     },
     logout: async () => {
       logMov('sesion', 'Cerró sesión'); save(); await enviar();
@@ -219,6 +219,16 @@ function conectarNube() {
     },
     reset: () => toast('Con los datos reales no se puede reiniciar.', 'err'),
   });
+  // Mientras se habla con internet, pantalla de carga para que no se toque nada
+  async function ocupado(texto, tarea) {
+    cargando(texto);
+    const tarda = setTimeout(() => { cargando(); toast('Está tardando mucho. Revisa el internet.', 'err'); }, 20000);
+    try { return await tarea(); }
+    catch (e) { fallo(e); }
+    finally { clearTimeout(tarda); cargando(); }
+  }
+  Object.entries({entrar:'Entrando…', logout:'Cerrando sesión…', crearCuenta:'Creando la cuenta…', cambiarClave:'Cambiando la contraseña…', claveOk:'Cambiando la contraseña…', cambiarRol:'Cambiando el puesto…', activar:'Guardando…'})
+    .forEach(([accion, texto]) => { const f = A[accion]; A[accion] = (...a) => ocupado(texto, () => f(...a)); });
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.dataset.fotoPerfil && t.files[0]) resizeImg(t.files[0], 240, async url => {
@@ -229,7 +239,7 @@ function conectarNube() {
 
   // El número de pedido lo da la base, para que dos celulares nunca repitan uno
   siguienteNumero = async () => {
-    const {data, error} = await db.rpc('siguiente_numero');
+    const {data, error} = await ocupado('Enviando el pedido…', () => db.rpc('siguiente_numero')) || {error:true};
     if (error) { toast('Sin internet: el pedido no se envió. Inténtalo de nuevo.', 'err'); return null; }
     return data;
   };
@@ -237,5 +247,5 @@ function conectarNube() {
   document.head.insertAdjacentHTML('beforeend', '<style>[data-a="reset"]{display:none!important}</style>');
 
   pantallaEntrada();
-  if (db) arrancar(false).catch(fallo); else fallo();
+  if (db) ocupado('Abriendo el sistema…', () => arrancar(false)); else { cargando(); fallo(); }
 }
