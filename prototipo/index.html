@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#202215">
 <title>Prototipo · Sistema del restaurante</title>
-<link rel="icon" href="logo/favicon-32.png?v=4" sizes="32x32" type="image/png">
-<link rel="icon" href="logo/icono.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo/apple-touch-icon.png?v=4">
+<link rel="icon" href="logo/favicon-32.png?v=5" sizes="32x32" type="image/png">
+<link rel="icon" href="logo/icono.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
@@ -1211,6 +1211,39 @@ h1,h2.pz-h,.dlg-h h2,.roles-side h1{font-family:var(--titulo);font-weight:700;le
   .platos img{width:58px;height:58px;border-width:3px}
   .platos img:nth-child(2){width:68px;height:68px;margin-top:-5px}
 }
+/* =================== CROQUIS: piso claro y un color bien distinto por estado =================== */
+:root{
+  --floor:#E9DAB4; --tile:#F7ECCF; --tile-l:#E6D3A6; --tile-d:#EBDAB0; --wall:#6B4710; --grain:rgba(107,71,16,.10);
+  --chair:#8A5A22; --chair-l:#5F3C10; --cush:#E9A24C; --rim:rgba(255,255,255,.75);
+  --libre:#5B8C22; --libre-bg:#D9EDAE; --libre-tx:#34560C;
+  --esp:#E08600;   --esp-bg:#FFD27A;   --esp-tx:#633900;
+  --com:#963c3c;   --com-bg:#F2B8A8;   --com-tx:#651F1F;
+  --palm:#5B8C22; --palm2:#82AE3E; --palm-v:#3F6415;
+  --z-arena:#EFCB85; --z-arena-l:#B98C35; --z-mar:#E3DC8E; --z-mar-l:#A49A2E; --z-coral:#F6B98F; --z-coral-l:#C8652E; --z-palma:#CBDB9B; --z-palma-l:#7C9A38; --zl:#432C06;
+}
+[data-theme=dark]{
+  --floor:#15160E; --tile:#2A2A1C; --tile-l:#1E1F14; --tile-d:#303020; --wall:#B08A34; --grain:rgba(235,194,117,.05);
+  --chair:#8C6428; --chair-l:#5A3F14; --cush:#D8893A; --rim:rgba(255,255,255,.14);
+  --libre:#9BCB4C; --libre-bg:#33481A; --libre-tx:#D5F29C;
+  --esp:#FFB42E;   --esp-bg:#604208;   --esp-tx:#FFDD91;
+  --com:#EC7966;   --com-bg:#622A24;   --com-tx:#FFC6BA;
+  --palm:#5F8526; --palm2:#7FA838; --palm-v:#45611A;
+  --z-arena:#4A3A12; --z-arena-l:#97762A; --z-mar:#454111; --z-mar-l:#8A8228; --z-coral:#57290F; --z-coral-l:#B25A28; --z-palma:#354016; --z-palma-l:#6F8630; --zl:#F6E8B8;
+}
+/* «Por limpiar» en azul agua, para no confundirlo con «comiendo» */
+.mesa.st-limpiar,.pill.st-limpiar,.num.st-limpiar{--lim:#1F8A93; --lim-bg:#C3E8E8; --lim-tx:#0E555C}
+[data-theme=dark] :is(.mesa,.pill,.num).st-limpiar{--lim:#56CBD0; --lim-bg:#12454A; --lim-tx:#ADEEF0}
+.mesa .tn,.mesa .ts{fill:currentColor}
+.mesa.st-libre{color:var(--libre-tx)} .mesa.st-esperando{color:var(--esp-tx)} .mesa.st-comiendo{color:var(--com-tx)} .mesa.st-limpiar{color:var(--lim-tx)}
+.mesa .tb{stroke-width:3.5}
+.mesa.ready .tb{fill:#ff7831;stroke:#fff}
+.mesa.ready .tn,.mesa.ready .ts{fill:#2B1B00}
+.plano.mini .mesa .tn{fill:var(--ink)}
+.plano.mini .mesa.hl .tn{fill:#fff}
+.p-pilar{fill:#A98F63;stroke:var(--wall)}
+.p-pilar-h{opacity:.25}
+.legend .pill i{border:0;background:var(--libre)}
+.legend .pill.st-esperando i{background:var(--esp)} .legend .pill.st-comiendo i{background:var(--com)} .legend .pill.st-limpiar i{background:var(--lim)}
 </style>
 </head>
 <body>
@@ -1220,7 +1253,7 @@ h1,h2.pz-h,.dlg-h h2,.roles-side h1{font-family:var(--titulo);font-weight:700;le
   <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" style="fill:var(--tile)"/><path d="M40 0H0V40" fill="none" style="stroke:var(--tile-l)" stroke-width="1.5"/><circle cx="20" cy="20" r="1.6" style="fill:var(--tile-d)"/></pattern>
   <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#A08D77"/><path d="M0 0V8" stroke="#8C7A65" stroke-width="3"/></pattern>
   <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.3" style="fill:var(--z-arena-l)"/></pattern>
-  <filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#8A5A20" flood-opacity=".18"/></filter>
+  <filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3A2400" flood-opacity=".32"/></filter>
 </defs></svg>
 <div id="app"></div>
 <dialog id="dlg" class="sheet" aria-labelledby="dlg-title"></dialog>
@@ -1303,8 +1336,8 @@ function qpts(x0, y0, x1, y1, x2, y2, n) { const o = []; for (let i = 1; i < n; 
 // Luces de fiesta (noche) o banderines (día) colgando de una cuerda
 function garland(x0, y0, x2, y2, sag, n, night, k = 1) {
   const x1 = (x0 + x2) / 2, y1 = Math.max(y0, y2) + sag * 2;
-  let s = `<path d="M${x0} ${y0}Q${x1} ${y1} ${x2} ${y2}" fill="none" stroke="${night ? '#46615E' : '#C9A574'}" stroke-width="${1.4 * k}"/>`;
-  const C = ['#F26B3A', '#FFD166', '#5FD0C7', '#F59DB5', '#9BE48F'];
+  let s = `<path d="M${x0} ${y0}Q${x1} ${y1} ${x2} ${y2}" fill="none" stroke="${night ? '#7A642C' : '#A5864A'}" stroke-width="${1.4 * k}"/>`;
+  const C = ['#ff7831', '#ebc275', '#963c3c', '#6E9B34', '#f39949'];
   qpts(x0, y0, x1, y1, x2, y2, n).forEach(([x, y], i) => {
     s += night ? `<g class="bulb" style="animation-delay:${(i * .37) % 2}s"><circle cx="${x}" cy="${y + 4 * k}" r="${7 * k}" fill="#FFD166" opacity=".22"/><circle cx="${x}" cy="${y + 4 * k}" r="${2.8 * k}" fill="#FFE9A8"/></g>`
       : `<path d="M${x - 6 * k} ${y - 1}L${x + 6 * k} ${y - 1}L${x} ${y + 11 * k}Z" fill="${C[i % C.length]}"/>`;
@@ -1321,17 +1354,16 @@ function skyDay(cx, cy, r) {
   const rays = Array.from({length:12}, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${cx + r * 1.35 * Math.cos(a)} ${cy + r * 1.35 * Math.sin(a)}L${cx + r * 1.75 * Math.cos(a)} ${cy + r * 1.75 * Math.sin(a)}"/>`; }).join('');
   return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFD166"/><g class="rays" style="transform-origin:${cx}px ${cy}px" stroke="#FFD166" stroke-width="${r * .14}" stroke-linecap="round" opacity=".85">${rays}</g>`;
 }
-// Barra lateral: la olla de la casa cocinando a fuego lento
+// Barra lateral: la olla del logo, echando vapor
 function navScene() {
-  const llama = (x, k, d) => `<g transform="translate(${x} 146) scale(${k})"><path class="llama" style="animation-delay:-${d}s" d="M0 0C-15-4-12-18-3-30C-2-20 4-20 5-26C14-16 15-4 0 0Z" fill="#ff7831"/><path class="llama" style="animation-delay:-${d + .3}s" d="M0 0C-7-3-5-10 0-17C6-10 8-3 0 0Z" fill="#dfd785"/></g>`;
-  const vapor = (x, d) => `<path class="vapor" style="animation-delay:-${d}s" d="M${x} 52c-10-9 9-15 0-27s6-15 0-22" fill="none" stroke="#f6efc4" stroke-width="5" stroke-linecap="round"/>`;
+  const vapor = (x, d) => `<path class="vapor" style="animation-delay:-${d}s" d="M${x} 52c-10-9 9-15 0-27s6-15 0-22" fill="none" stroke="#ebc275" stroke-width="6" stroke-linecap="round"/>`;
+  const petalo = 'M0 0L-9.8-15.7A11.6 11.6 0 1 1 9.8-15.7Z';
   return `<svg class="nav-scene" viewBox="0 0 248 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    ${vapor(104, 0)}${vapor(126, .9)}${vapor(148, 1.8)}
-    ${llama(96, 1, 0)}${llama(118, 1.25, .4)}${llama(140, 1.1, .7)}${llama(160, .9, .2)}
-    <path d="M70 84H58q-9 0-9 9t9 9h14M178 84h12q9 0 9 9t-9 9h-14" fill="none" stroke="#ca5a2e" stroke-width="8" stroke-linecap="round"/>
-    <path d="M68 76H180V98Q180 124 150 124H98Q68 124 68 98Z" fill="#ff7831"/>
-    <path d="M66 76C74 56 100 52 124 52s50 4 58 24Z" fill="#f39949"/><rect x="62" y="72" width="124" height="9" rx="4.5" fill="#ca5a2e"/><rect x="113" y="43" width="22" height="11" rx="5.5" fill="#f6efc4"/>
-    ${[[96,99],[124,106],[153,98]].map(([x, y]) => `<g transform="translate(${x} ${y})" fill="#f6efc4">${[0, 72, 144, 216, 288].map(a => `<circle cx="0" cy="-5" r="3.6" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#ebc275"/></g>`).join('')}
+    ${vapor(102, 0)}${vapor(124, .9)}${vapor(146, 1.8)}
+    <path d="M74 92H62q-9 0-9 9t9 9h14M174 92h12q9 0 9 9t-9 9h-14" fill="none" stroke="#dfd785" stroke-width="8" stroke-linecap="round"/>
+    <path d="M70 80H178V114Q178 138 150 138H98Q70 138 70 114Z" fill="#ff7831"/>
+    <path d="M73 76C80 60 100 55 124 55s44 5 51 21Z" fill="#ca5a2e"/><rect x="113" y="45" width="22" height="12" rx="6" fill="#dfd785"/><rect x="62" y="73" width="124" height="11" rx="5.5" fill="#dfd785"/>
+    <g transform="translate(124 111)" fill="#dfd785">${[0, 72, 144, 216, 288].map(a => `<path d="${petalo}" transform="rotate(${a})"/>`).join('')}<circle r="8" fill="#ff7831"/><circle r="4.6" fill="#963c3c"/></g>
   </svg>`;
 }
 // Chispas que suben desde el fogón. El retraso sale del reloj para que no «salten» al repintar.
@@ -1383,7 +1415,10 @@ function resizeImg(file, max, cb) {
   img.src = url;
 }
 // Solo para un logo subido en Ajustes; sin él se usa el de Oh La La (carpeta logo/)
-const bizMark = () => `<img class="logo" src="${S.settings.logo}" alt="Logo">`;
+// Los logos subidos antes del diseño actual quedan guardados pero ya no tapan al nuevo
+const LOGO_V = 5;
+const logoPropio = () => S.settings.logoV === LOGO_V ? S.settings.logo : null;
+const bizMark = () => `<img class="logo" src="${logoPropio()}" alt="Logo">`;
 function rucCheck(r) {
   r = String(r || '').trim(); if (!r) return null;
   if (!/^\d{11}$/.test(r)) return 'Debe tener 11 números.';
@@ -2132,9 +2167,9 @@ V.ajustes = () => {
   return hdr('Ajustes', 'Los datos de tu negocio, lo que se suma solo a la cuenta y cómo imprime caja.')
     + `<div class="two"><div>
       <section class="block card"><h2>Tu negocio</h2>
-        <div class="logo-up"><span class="logo-box"><img src="${s.logo || 'logo/negativo.svg?v=4'}" alt="Logo actual"></span>
+        <div class="logo-up"><span class="logo-box"><img src="${logoPropio() || 'logo/negativo.svg?v=5'}" alt="Logo actual"></span>
           <div><b>Logo</b><p class="hint">Sale en el menú, en la pantalla de entrada y arriba de la cuenta impresa. Ya está puesto el de Oh La La; si subes otro, mejor que sea cuadrado.</p>
-          <div class="actions"><label class="btn">${ic('camera')}Cambiar logo<input type="file" accept="image/*" class="sr" data-logo="1"></label>${s.logo ? `<button class="btn ghost" data-a="logoDel">${ic('trash')}Volver al de Oh La La</button>` : ''}</div></div></div>
+          <div class="actions"><label class="btn">${ic('camera')}Cambiar logo<input type="file" accept="image/*" class="sr" data-logo="1"></label>${logoPropio() ? `<button class="btn ghost" data-a="logoDel">${ic('trash')}Volver al de Oh La La</button>` : ''}</div></div></div>
         <div class="fields">
           <div class="full">${txt('nombre', 'Nombre comercial', 'Ej. Cevichería La Ola')}</div>
           <div class="full">${txt('razon', 'Razón social', 'Ej. Inversiones La Ola S.A.C.')}</div>
@@ -2278,7 +2313,7 @@ function cargando(txt) {
   let d = $('#cargando');
   if (!d) {
     d = document.body.appendChild(document.createElement('dialog')); d.id = 'cargando';
-    d.innerHTML = `<div role="status"><img class="carga-olla" src="logo/icono.svg?v=4" alt=""><p></p></div>`;
+    d.innerHTML = `<div role="status"><img class="carga-olla" src="logo/icono.svg?v=5" alt=""><p></p></div>`;
     d.addEventListener('cancel', e => e.preventDefault());
   }
   if (!txt) return d.close();
@@ -2361,9 +2396,9 @@ function notifyDiff(prev, next) {
 }
 
 /* =================== FONDO: MESA DE MADERA =================== */
-const logoImpreso = () => S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : `<img class="oh-pr" src="logo/una-tinta.svg?v=4" alt="${esc(S.settings.nombre)}">`;
-const nombreImpreso = estilo => S.settings.logo ? `<b${estilo ? ` style="${estilo}"` : ''}>${esc(S.settings.nombre || '')}</b>` : '';
-['principal', 'negativo', 'horizontal', 'una-tinta'].forEach(n => new Image().src = `logo/${n}.svg?v=4`);
+const logoImpreso = () => logoPropio() ? `<img src="${logoPropio()}" alt="">` : `<img class="oh-pr" src="logo/una-tinta.svg?v=5" alt="${esc(S.settings.nombre)}">`;
+const nombreImpreso = estilo => logoPropio() ? `<b${estilo ? ` style="${estilo}"` : ''}>${esc(S.settings.nombre || '')}</b>` : '';
+['principal', 'negativo', 'horizontal', 'una-tinta'].forEach(n => new Image().src = `logo/${n}.svg?v=5`);
 function brocha(c, d, extra = '') { return `<path d="${d}" fill="${c}" ${extra}/>`; }
 // Adornos de cocina, dibujados aquí mismo
 const COSAS = {
@@ -2430,7 +2465,7 @@ const A = {
   theme: () => { localStorage.setItem(THEME_KEY, isDark() ? 'light' : 'dark'); applyTheme(); render(); renderDlg(); },
   ctab: d => { ui.ctab = d.t; render(); },
   imgDel: d => { delete S.menu[d.l][+d.i].img; save(); render(); toast('Foto quitada'); },
-  logoDel: () => { delete S.settings.logo; save(); render(); toast('Volvió el logo de Oh La La'); },
+  logoDel: () => { delete S.settings.logo; delete S.settings.logoV; save(); render(); toast('Volvió el logo de Oh La La'); },
   stockMode: d => { const x = S.menu[d.l][+d.i]; if (x.stock == null) { x.stock = 10; toast('Empieza en 10. Ajústalo con − y +.'); } else x.stock = null; x.ok = true; save(); render(); },
   close: () => closeDlg(),
   mesa: d => openDlg({kind:'mesa', n:+d.n}),
@@ -2587,7 +2622,7 @@ document.addEventListener('change', e => {
   }
   if (t.dataset.i === 'foto' && t.files[0]) { resizeImg(t.files[0], 900, url => { ui.pay.foto = url; renderDlg(); }); return; }
   if (t.dataset.img && t.files[0]) { const [l, i] = t.dataset.img.split('.'); resizeImg(t.files[0], 480, url => { const x = S.menu[l][+i]; if (!x) return; x.img = url; save(); render(); toast(`Foto puesta a ${x.n}`); }); return; }
-  if (t.dataset.logo && t.files[0]) { resizeImg(t.files[0], 320, url => { S.settings.logo = url; save(); render(); toast('Logo actualizado'); }); return; }
+  if (t.dataset.logo && t.files[0]) { resizeImg(t.files[0], 320, url => { S.settings.logo = url; S.settings.logoV = LOGO_V; save(); render(); toast('Logo actualizado'); }); return; }
   const p = t.dataset.path; if (!p) return;
   let v = t.type === 'checkbox' ? t.checked : t.value;
   if (t.dataset.num) { v = String(v).trim() === '' && t.dataset.null ? null : parseFloat(String(v).replace(',', '.')); if (v !== null && isNaN(v)) return toast('Escribe un número válido.', 'err'); }
@@ -2618,8 +2653,8 @@ function vLogin() {
   const demos = DEMO.filter(d => S.users.some(u => u.id === d.id && u.activo && u.clave === hash(d.demo)));
   return `<div class="login">
     <section class="sunside">
-      ${S.settings.logo ? `<div style="position:relative;display:flex;align-items:center;gap:10px">${bizMark()}<b style="font-size:18px">${esc(S.settings.nombre)}</b></div>`
-        : `<img class="oh-entrada" src="logo/negativo.svg?v=4" width="800" height="650" alt="${esc(S.settings.nombre)}: degusta como te gusta">`}
+      ${logoPropio() ? `<div style="position:relative;display:flex;align-items:center;gap:10px">${bizMark()}<b style="font-size:18px">${esc(S.settings.nombre)}</b></div>`
+        : `<img class="oh-entrada" src="logo/negativo.svg?v=5" width="800" height="610" alt="${esc(S.settings.nombre)}: degusta como te gusta">`}
       <div class="body"><p class="hi">${saludo()}</p><p class="name">Más que comida, es un antojo feliz.</p><p class="date">${hoyTxt()}</p></div>
       <div class="platos" aria-hidden="true">${['caldo', 'lomo', 'broaster'].map(n => `<img src="logo/plato-${n}.jpg" alt="">`).join('')}</div>
     </section>
@@ -2654,8 +2689,8 @@ function vNav() {
   const mob = R.mob.map(tabBtn).join('') + (rest.length ? `<button class="tab${rest.includes(curTab()) ? ' on' : ''}" data-a="more">${ic('more')}<span>Más</span>${rest.some(t => badge(t)) ? '<b class="bdg" aria-label="Hay pendientes">!</b>' : ''}</button>` : '');
   return `<nav class="nav" aria-label="Secciones">
     ${navMar()}
-    ${S.settings.logo ? `<div class="biz">${bizMark()}<div><span>${esc(S.settings.nombre)}</span><small>${R.l} · ${esc(yo().nombre)}</small></div></div>`
-      : `<div class="biz oh"><picture><img src="logo/negativo.svg?v=4" alt="${esc(S.settings.nombre)}"></picture><small>${R.l} · ${esc(yo().nombre)}</small></div>`}
+    ${logoPropio() ? `<div class="biz">${bizMark()}<div><span>${esc(S.settings.nombre)}</span><small>${R.l} · ${esc(yo().nombre)}</small></div></div>`
+      : `<div class="biz oh"><picture><img src="logo/negativo.svg?v=5" alt="${esc(S.settings.nombre)}"></picture><small>${R.l} · ${esc(yo().nombre)}</small></div>`}
     <div class="tabs desk-tabs">${navGroups()}</div>
     <div class="tabs mob-tabs">${mob}</div>
     ${navScene()}
@@ -2665,7 +2700,7 @@ function vMore() {
   return `<div class="dlg mar">${navMar()}<div class="dlg-h"><div class="grow"><h2 id="dlg-title">Todas las secciones</h2><p>${ROLES[ui.role].l} · ${esc(yo().nombre)}</p></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
     <div class="dlg-b more-list">${navGroups()}</div>${navScene()}</div>`;
 }
-const topbar = () => { const u = yo(); return `<div class="topbar"><img class="oh-top only-m" src="${S.settings.logo || 'logo/icono.svg?v=4'}" alt="${esc(S.settings.nombre)}"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil"><span class="me-txt"><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span><span class="me-av">${avatar(u)}<i>${ic('next')}</i></span></button></div>`; };
+const topbar = () => { const u = yo(); return `<div class="topbar"><img class="oh-top only-m" src="${logoPropio() || 'logo/icono.svg?v=5'}" alt="${esc(S.settings.nombre)}"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil"><span class="me-txt"><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span><span class="me-av">${avatar(u)}<i>${ic('next')}</i></span></button></div>`; };
 
 // Cabecera de «Mi cuenta»: un brochazo naranja con ingredientes sueltos
 function arena() {
