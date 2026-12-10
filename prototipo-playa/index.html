@@ -2540,7 +2540,7 @@ function vLogin() {
         <button class="btn pri lg block" data-a="entrar">Entrar ${ic('next')}</button>
       </div>
       ${demos.length ? `<p class="hint" style="margin-top:18px">Cuentas de prueba: toca una para entrar.</p><div class="demo-users">${demos.map(d => { const R = ROLES[d.rol]; return `<button data-a="demo" data-u="${d.id}"><span class="ri" style="background:${R.tint[0]};color:${R.tint[1]}">${ic(R.ic)}</span>${R.l}</button>`; }).join('')}</div>` : ''}
-      <a class="marca" href="https://github.com/JaredStudios" target="_blank" rel="noopener" aria-label="Hecho por Jared Manzana"><img src="../marca/logo-${isDark() ? 'oscuro' : 'claro'}.svg" alt="Jared Manzana"></a>
+      <a class="marca" href="https://github.com/JaredManzana" target="_blank" rel="noopener" aria-label="Hecho por Jared Manzana"><img src="../marca/logo-${isDark() ? 'oscuro' : 'claro'}.svg" alt="Jared Manzana"></a>
     </section></div>`;
 }
 function entrar(u) {

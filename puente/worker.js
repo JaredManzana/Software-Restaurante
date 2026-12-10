@@ -5,9 +5,9 @@
 //   GITHUB_TOKEN  token "fine-grained" con permiso Contents: Read and write SOLO en el repo de respuestas
 //   CODIGO        código de acceso que va en el link que le mandas al cliente (?c=...)
 
-const REPO = "JaredStudios/Software-Restaurante-respuestas";
+const REPO = "JaredManzana/Software-Restaurante-respuestas";
 const ARCHIVO = "respuestas.md";
-const ORIGEN = "https://jaredstudios.github.io";
+const ORIGEN = "https://jaredmanzana.github.io";
 
 const cors = {
   "Access-Control-Allow-Origin": ORIGEN,

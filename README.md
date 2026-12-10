@@ -37,7 +37,7 @@ Proyecto temporal: cuestionario para la reunión virtual con el cliente, antes d
 
 ## Formulario
 
-El cliente responde en **https://jaredstudios.github.io/Software-Restaurante/** (con el link que incluye su código).
+El cliente responde en **https://jaredmanzana.github.io/Software-Restaurante/** (con el link que incluye su código).
 Al enviar, las respuestas se suben solas a un repo privado y el formulario ya no acepta otro envío.
 
 - `index.html`: el formulario.
