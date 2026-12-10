@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F3A41">
 <title>Prototipo · Sistema del restaurante</title>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../marca/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
@@ -462,14 +462,6 @@ table.ledger{width:100%;border-collapse:collapse;font-size:14.5px}
   .a4 .half{height:148mm;padding:12mm 18mm;overflow:hidden}
   .a4 .cut{border-top:1px dashed #000}
 }
-.tk{font:13pt/1.4 "Courier New",ui-monospace,monospace;max-width:125mm}
-.tk-c{text-align:center}
-.tk-big{font-size:1.6em;font-weight:700;text-align:center;margin:4px 0}
-.tk hr{border:0;border-top:1px dashed #000;margin:6px 0}
-.tk-l{display:flex;gap:8px;margin:3px 0}
-.tk-l .g{flex:1}
-.tk-n{font-weight:700}
-.tk-copy{font-size:.8em;text-align:right;margin-top:6px}
 
 /* ===== Acabado playero ===== */
 :root{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4q6-5 12 0t12 0' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3C/svg%3E");--sandtex:radial-gradient(circle,var(--grain) 1px,transparent 1.5px) 0 0/9px 9px,radial-gradient(circle,var(--grain) .8px,transparent 1.3px) 4px 5px/13px 13px}
@@ -635,9 +627,18 @@ table.ledger{width:100%;border-collapse:collapse;font-size:14.5px}
 .paper{margin-top:14px;background:#fff;color:#111;border-radius:6px;padding:22px 20px 18px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 30px -16px rgba(0,0,0,.45);position:relative}
 .paper .tk{font-size:12.5px;margin:0 auto}
 .paper::after{content:"Línea de corte";position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:12px;color:var(--muted);border-top:1.5px dashed var(--line2);padding-top:4px}
-.tk-logo{display:block;max-height:22mm;max-width:46mm;margin:0 auto 4px;filter:grayscale(1) contrast(1.1)}
-.tk-s{font-size:.85em}
 
+/* ===== Apertura y cierre de caja ===== */
+.turno-hero{display:flex;align-items:center;gap:16px;padding:20px;margin-bottom:20px;border-left:6px solid var(--coral)}
+.turno-hero.abierta{border-left-color:var(--teal,#12857a)}
+.turno-hero h2{margin:0;font-size:22px}
+.turno-hero p{margin:4px 0 0;color:var(--muted)}
+.turno-hero .ic{width:36px;height:36px;flex:none}
+.turno-form{padding:20px}
+.turno-form .in{font-size:24px;font-weight:800;min-height:56px}
+.turno-form .actions{margin-top:14px}
+.aviso-caja{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px;margin-bottom:18px;border:2px dashed var(--coral)}
+.aviso-caja span{flex:1;min-width:200px}
 /* ===== Tablet y celular ===== */
 @media (max-width:1180px){
   .floor-wrap,.two,.editor{grid-template-columns:1fr}
@@ -712,7 +713,264 @@ table.ledger{width:100%;border-collapse:collapse;font-size:14.5px}
   .toast{max-width:none}
 }
 @keyframes sheetUp{from{transform:translateY(40px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Barra de perfil ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 14px}
+.topbar .hoy{color:var(--muted);font-size:13.5px;font-weight:600}
+.topbar .hoy::first-letter{text-transform:uppercase}
+.me-btn{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:30px;border:1.5px solid var(--line);background:var(--paper);box-shadow:var(--sh);transition:transform .25s var(--ease),border-color .15s}
+.me-btn:hover{transform:translateY(-2px);border-color:var(--coral-l)}
+.me-btn b{display:block;font-size:14px;line-height:1.1;text-align:left}
+.me-btn small{display:block;color:var(--muted);font-size:12px;text-align:left}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;overflow:hidden;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--coral-l),var(--mango));box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--sun)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.xl{width:92px;height:92px;font-size:34px}
+.perfil-top{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:6px 0 18px}
+.perfil-top b{font-size:21px}
+.p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-weight:650}
+.p-row .sw input:not(:checked){background:var(--line2)}
+.p-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.p-stats div{padding:12px;border-radius:var(--r);background:var(--sand2)}
+.p-stats b{display:block;font-size:22px;letter-spacing:-.02em}
+.p-stats span{font-size:12.5px;color:var(--muted)}
+details.p-det{border-top:1px solid var(--line);padding:14px 0}
+details.p-det summary{cursor:pointer;font-weight:650}
+
+/* ===== Menú desplegable ===== */
+.grp-btn{display:flex;align-items:center;gap:8px;width:100%;flex:none;min-height:40px;margin-top:6px;padding:0 12px;border:0;border-radius:var(--r-s);background:rgba(255,255,255,.05);color:#9FC4C3;font-weight:700;font-size:13px;text-align:left}
+.grp-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.grp-btn .ic{width:15px;height:15px;transition:transform .3s var(--ease)}
+.grp-btn[aria-expanded=true] .ic{transform:rotate(90deg)}
+.grp-body{display:grid;grid-template-rows:0fr;visibility:hidden;flex:none;transition:grid-template-rows .35s var(--ease),visibility .35s}
+.grp-body>div{overflow:hidden;min-height:0}
+.grp-body.open{grid-template-rows:1fr;visibility:visible}
+.desk-tabs .tab{flex:none}
+.more-list .grp-btn{background:var(--sand2);color:var(--ink);min-height:48px}
+
+/* ===== Entrada con cuenta ===== */
+.entrar{display:grid;gap:2px;margin-bottom:6px}
+.entrar .in{min-height:50px}
+.demo-users{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.demo-users button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--paper);font-weight:700;transition:transform .25s var(--ease),border-color .15s}
+.demo-users button:hover{transform:translateY(-3px);border-color:var(--coral-l)}
+.demo-users .ri{width:44px;height:44px;border-radius:13px;display:grid;place-items:center}
+
+/* ===== Equipo y movimientos ===== */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.member{padding:16px;display:grid;gap:12px}
+.member.off{opacity:.6}
+.member-h{display:flex;align-items:center;gap:12px}
+.member-h b{display:block}
+.member-h small{color:var(--muted)}
+.feed{list-style:none;margin:0;padding:6px 0}
+.feed li{position:relative;display:flex;gap:14px;padding:10px 16px}
+.feed li::before{content:"";position:absolute;left:107px;top:0;bottom:0;width:2px;background:var(--line)}
+.feed time{width:66px;white-space:nowrap;flex:none;font-size:13px;font-weight:700;color:var(--muted);padding-top:6px}
+.feed .dot{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--sand2)}
+.feed .dot .ic{width:17px;height:17px}
+.feed .cobro .dot{background:var(--libre-bg);color:var(--libre-tx)}
+.feed .rechazo .dot{background:var(--lim-bg);color:var(--lim-tx)}
+.feed .pedido .dot{background:var(--com-bg);color:var(--com-tx)}
+.feed .caja .dot{background:var(--esp-bg);color:var(--esp-tx)}
+.feed p b{display:block;font-size:13.5px}
+.filtros{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.filtros .in{width:auto}
+
+/* ===== Registro de ventas ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{padding:16px}
+.kpi span{font-size:13px;color:var(--muted);font-weight:650}
+.kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;margin:2px 0}
+.kpi.main-k{background:var(--sea);border-color:var(--sea);color:#fff}
+.kpi.main-k span{color:var(--foam)}
+.kpi.main-k b{color:var(--sun)}
+.delta{display:inline-block;font-size:12.5px;font-style:normal;font-weight:750;padding:2px 8px;border-radius:10px;background:var(--sand2);color:var(--muted)}
+.delta.up{background:var(--libre-bg);color:var(--libre-tx)}
+.delta.down{background:var(--lim-bg);color:var(--lim-tx)}
+.chart{padding:18px;margin-bottom:16px}
+.chart h2{margin-bottom:2px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:6px 0 4px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--coral-l)}
+.legend i.prev{background:var(--line2)}
+.cols{display:flex;align-items:stretch;gap:4px;height:200px;margin-top:22px;border-bottom:1.5px solid var(--line2);margin-bottom:24px}
+.col{position:relative;flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;gap:2px;border-radius:6px 6px 0 0}
+.col:hover{background:var(--sand2)}
+.col i{width:42%;max-width:26px;height:var(--h);border-radius:4px 4px 0 0;background:var(--coral-l);transform-origin:bottom}
+.col i.prev{background:var(--line2)}
+.col.solo i{width:70%;max-width:46px}
+.col span{position:absolute;top:calc(100% + 5px);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.col em{position:absolute;bottom:calc(var(--h) + 3px);font-style:normal;font-size:12.5px;font-weight:750}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.duo .chart{margin-bottom:0}
+.duo{margin-bottom:16px}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;margin-top:12px;font-size:14px}
+.hbar b{font-size:13.5px}
+.hbar .track{grid-column:1/-1;height:10px;border-radius:5px;background:var(--sand2);overflow:hidden}
+.hbar .track i{display:block;height:100%;width:var(--w);border-radius:5px;background:var(--coral-l);transform-origin:left}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.idea{padding:14px 16px;border-radius:var(--r);background:var(--sun-soft)}
+.idea span{font-size:12.5px;color:var(--ink2);font-weight:650}
+.idea b{display:block;font-size:17px;line-height:1.25;margin-top:3px}
+.tabla-x{overflow-x:auto}
+#tip{position:fixed;z-index:60;pointer-events:none;padding:8px 11px;border-radius:9px;background:var(--sea);color:#fff;font-size:13px;font-weight:600;white-space:pre-line;box-shadow:var(--sh-lg);display:none}
+
+/* ===== Animaciones ===== */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.main.enter>*:not(.topbar){animation:rise .5s var(--ease) backwards}
+.main.enter>*:nth-child(3){animation-delay:.06s}
+.main.enter>*:nth-child(4){animation-delay:.12s}
+.main.enter>*:nth-child(5){animation-delay:.18s}
+.main.enter>*:nth-child(n+6){animation-delay:.24s}
+.main.enter .grid-cards>*,.main.enter .team>*,.main.enter .kpis>*{animation:rise .55s var(--ease) backwards}
+.main.enter :is(.grid-cards,.team,.kpis)>:nth-child(2){animation-delay:.07s}
+.main.enter :is(.grid-cards,.team,.kpis)>:nth-child(3){animation-delay:.14s}
+.main.enter :is(.grid-cards,.team,.kpis)>:nth-child(n+4){animation-delay:.21s}
+.main.enter .col i{animation:growY .8s var(--ease) .2s backwards}
+.main.enter .hbar .track i{animation:growX .9s var(--ease) .25s backwards}
+.bdg{animation:pop .3s var(--ease)}
+.demo-users button,.login .entrar{animation:rise .55s var(--ease) backwards}
+.demo-users button:nth-child(2){animation-delay:.08s}
+.demo-users button:nth-child(3){animation-delay:.16s}
+.card.acc,.card.order,.prod{transition:transform .25s var(--ease),box-shadow .25s}
+.card.acc:hover,.card.order:hover,.prod:not([disabled]):hover{transform:translateY(-3px);box-shadow:var(--sh-lg)}
+
+/* ===== Impresos ===== */
+.tk{font:11.5pt/1.35 var(--font);color:#111;width:100%;max-width:174mm;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-head{display:flex;justify-content:space-between;align-items:stretch;gap:14px;padding-bottom:8px;border-bottom:2.5px solid #111}
+.pr-biz{display:flex;gap:10px;align-items:center;min-width:0}
+.pr-biz img{width:15mm;height:15mm;object-fit:cover;border-radius:3mm}
+.pr-biz b{display:block;font-size:1.45em;line-height:1.1;letter-spacing:-.02em}
+.pr-biz small{display:block;font-size:.78em;line-height:1.35}
+.pr-badge{flex:none;min-width:30mm;max-width:55mm;padding:5px 12px;border-radius:3mm;background:#111;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.pr-badge small{font-size:.72em;font-weight:700}
+.pr-badge b{font-size:1.6em;line-height:1.1}
+.pr-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:6px 0;font-size:.85em;border-bottom:1px solid #bbb}
+.pr-t{width:100%;border-collapse:collapse}
+.pr-t th{font-size:.75em;text-align:left;padding:6px 6px 3px 0;border-bottom:1px solid #111}
+.pr-t td{padding:4.5px 6px 4.5px 0;border-bottom:1px dotted #aaa;vertical-align:top}
+.pr-t .r{text-align:right;padding-right:0;white-space:nowrap}
+.pr-q{display:inline-block;min-width:7mm;padding:0 4px;border:1.5px solid #111;border-radius:1.5mm;text-align:center;font-weight:800}
+.pr-cocina .pr-t td{font-size:1.2em;font-weight:700;padding-block:6px}
+.pr-note{display:inline-block;margin-top:3px;padding:1px 7px;border-left:4px solid #111;background:#eee;font-size:.85em}
+.pr-total{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px auto;max-width:85mm;padding:6px 12px;border-radius:2.5mm;background:#111;color:#fff;font-weight:800;font-size:1.25em}
+.pr-pago{display:flex;justify-content:space-between;max-width:85mm;margin-left:auto;padding:0 12px;font-size:.9em}
+.pr-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;padding-top:6px;border-top:1px solid #bbb;font-size:.82em}
+.pr-foot b{font-size:1.15em}
+.paper .tk{font-size:11.5px}
+.paper .pr-badge{min-width:80px}
+.paper .pr-biz img{width:40px;height:40px}
+.rep{font:10pt/1.4 var(--font);color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep h2{font-size:11.5pt;margin:16px 0 6px;padding:4px 10px;border-radius:2mm;background:#111;color:#fff;break-after:avoid}
+.rep-k{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:10px}
+.rep-k div{border:1.5px solid #111;border-radius:3mm;padding:6px 10px}
+.rep-k small{display:block;font-size:8pt;font-weight:700}
+.rep-k b{font-size:15pt;letter-spacing:-.02em}
+.rep-2{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;align-items:start}
+.rep table{width:100%;border-collapse:collapse}
+.rep th{font-size:8pt;text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid #111}
+.rep td{text-align:left;vertical-align:top;padding:3.5px 6px 3.5px 0;border-bottom:1px solid #ddd}
+.rep tbody tr:nth-child(even){background:#f3f3f3}
+.rep .r{text-align:right;padding-right:2px}
+.rep tr{break-inside:avoid}
+.rep tfoot td{font-weight:800;border-bottom:0}
+.rep-bar{height:4px;margin-top:2px;border-radius:2px;background:#555;width:var(--w)}
+.rep .firmas{display:flex;gap:40px;margin-top:52px;break-inside:avoid}
+.rep .firmas span{flex:1;border-top:1px solid #111;text-align:center;padding-top:4px}
+@media print{.a4.full{height:auto}.a4.full .half{height:auto;overflow:visible}}
+
+@media (max-width:1180px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .duo,.ideas{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .topbar{margin:-4px 0 12px}
+  .me-btn small{display:none}
+  .kpi b{font-size:22px}
+  .chart{padding:14px}
+  .cols{gap:1px;height:170px}
+  .cols.many .col:nth-child(even) span{display:none}
+  .tabla-x .ledger th,.tabla-x .ledger td{padding:9px 8px;font-size:13px}
+  .nav .tab{font-size:11px}
+  .feed li::before{left:99px}
+  .feed li{padding-inline:10px;gap:12px}
+}
+
+/* ===== Parpadeo de mesas que piden atención ===== */
+.plano .halo{fill:none;stroke:var(--coral-l);stroke-width:11;animation:halo 1.2s ease-in-out infinite}
+.plano .st-limpiar .halo,.plano .st-limpiar .ripple{stroke:var(--lim)}
+@keyframes halo{50%{opacity:.12}}
+.plano.mini .halo{display:none}
+
+/* ===== Espacio para el logo del cliente ===== */
+.logo-ph{display:inline-flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.logo-ph i{width:46px;height:46px;border-radius:10px;background:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+.logo-ph small{font-size:10px!important;font-weight:800;letter-spacing:.18em;line-height:1;color:inherit!important}
+.biz .logo-ph{display:inline-flex;color:#fff;font-size:10px}
+.biz .logo-ph i{width:46px;height:46px}
+.biz .logo-ph small{display:block}
+.sunside .logo-ph i{width:104px;height:104px;border-radius:22px;background:#111}
+.sunside .logo-ph small{font-size:13px!important}
+[data-theme=dark] .sunside .logo-ph i{background:#fff}
+.sunside .logo{width:104px;height:104px;border-radius:22px}
+.pr-logo{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;font-size:7pt;font-weight:800;letter-spacing:.15em}
+.pr-logo i{width:15mm;height:15mm;border-radius:3mm;background:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ===== Fondo de playa ===== */
+#fondo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#5CC3E8 0%,#9EE0EE 30%,#FFE9C2 54%)}
+[data-theme=dark] #fondo{background:linear-gradient(180deg,#040A1C 0%,#0E2147 32%,#35406B 54%)}
+#fondo>*{position:absolute;display:block}
+#fondo .pl-astro{top:5%;right:45%;width:clamp(110px,15vw,210px)}
+#fondo .pl-nube{width:clamp(110px,16vw,230px);left:0;animation:pl-nube 70s linear infinite}
+#fondo .pl-n1{top:9%;animation-delay:-12s}
+#fondo .pl-n2{top:23%;width:clamp(80px,10vw,150px);animation-duration:96s;animation-delay:-55s}
+#fondo .pl-n3{top:36%;width:clamp(70px,8vw,120px);animation-duration:120s;animation-delay:-100s;opacity:.7}
+@keyframes pl-nube{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+#fondo .pl-estrellas{inset:0 0 48% 0;width:100%;height:52%}
+#fondo .pl-mar{left:0;right:0;top:52%;bottom:0;background:linear-gradient(180deg,#1688A8 0%,#1FA9B4 35%,#6FD6CF 75%)}
+[data-theme=dark] #fondo .pl-mar{background:linear-gradient(180deg,#0A1B33 0%,#0D2F45 40%,#14505A 80%)}
+#fondo .pl-isla{top:calc(52% - clamp(34px,5vw,70px));left:14%;width:clamp(110px,17vw,250px)}
+#fondo .pl-barco{top:calc(52% - clamp(40px,5vw,70px));left:58%;width:clamp(48px,6vw,86px);animation:pl-barco 6s ease-in-out infinite alternate}
+@keyframes pl-barco{from{transform:translate(-14px,1px) rotate(-3deg)}to{transform:translate(18px,4px) rotate(3deg)}}
+#fondo .pl-brillo{top:53%;right:calc(45% + clamp(20px,3vw,50px));width:clamp(60px,9vw,130px);height:18%;opacity:.55;background:repeating-linear-gradient(180deg,#FFF3C4 0 3px,transparent 3px 11px);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);animation:pl-brillo 2.8s ease-in-out infinite alternate}
+@keyframes pl-brillo{to{opacity:.2}}
+#fondo .pl-ola{left:0;width:200%;height:34px;animation:pl-ola 11s linear infinite}
+#fondo .pl-o1{top:58%;opacity:.35}
+#fondo .pl-o2{top:65%;opacity:.5;animation-duration:8s;animation-direction:reverse}
+#fondo .pl-o3{top:72%;opacity:.75;animation-duration:6s}
+@keyframes pl-ola{to{transform:translateX(-50%)}}
+#fondo .pl-arena{left:0;bottom:0;width:100%;height:23%}
+#fondo .pl-palma{bottom:6%;width:clamp(130px,21vw,310px);transform-origin:50% 100%;animation:pl-palma 5.5s ease-in-out infinite alternate}
+#fondo .pl-izq{left:-4%}
+#fondo .pl-der{right:-5%;width:clamp(105px,16vw,240px);scale:-1 1;animation-delay:-2s}
+@keyframes pl-palma{from{rotate:-1.4deg}to{rotate:1.8deg}}
+#fondo .pl-cosas{left:50%;bottom:1%;width:min(760px,96%);translate:-50% 0}
+/* Dentro del sistema la playa se ve de fondo, suave, para no cansar la vista */
+#fondo.suave::after{content:"";position:absolute;inset:0;background:var(--sand);opacity:.68}
+#app{position:relative;z-index:1}
+.main .ph p,.topbar .hoy{color:var(--ink2)}
+
+/* Entrada sobre la playa */
+.login{background:none}
+.sunside,[data-theme=dark] .sunside{background:none}
+.sunside{justify-content:flex-start;gap:34px}
+.sunside .body{padding-bottom:0}
+.sunside .hi{color:#9A3412;text-shadow:0 2px 0 rgba(255,255,255,.55)}
+[data-theme=dark] .sunside .hi{color:var(--sun);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+[data-theme=dark] .sunside .name,[data-theme=dark] .sunside b{text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.roles-side{align-self:center;justify-self:center;width:min(500px,calc(100% - 32px));margin:24px 0;padding:30px 32px;background:color-mix(in srgb,var(--paper) 93%,transparent);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh-lg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:rise .6s var(--ease) backwards}
+@media (max-width:860px){
+  .sunside{padding:26px 22px 6px;gap:16px;align-items:center;text-align:center}
+  .sunside .name{margin-inline:auto}
+  .sunside .logo-ph i,.sunside .logo{width:84px;height:84px}
+  .roles-side{margin:14px 0 150px;padding:22px 18px}
+  .plano .halo{stroke-width:16}
+  #fondo .pl-astro{top:2%;right:3%;width:84px}
+  #fondo .pl-brillo{right:8%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+  .plano .halo{animation:halo 1.6s ease-in-out infinite!important}}
 </style>
 </head>
 <body>
@@ -874,7 +1132,7 @@ function resizeImg(file, max, cb) {
   img.onerror = () => { URL.revokeObjectURL(url); toast('No se pudo leer esa imagen.', 'err'); };
   img.src = url;
 }
-const bizMark = () => S.settings.logo ? `<img class="logo" src="${S.settings.logo}" alt="">` : MARK;
+const bizMark = () => S.settings.logo ? `<img class="logo" src="${S.settings.logo}" alt="Logo">` : '<span class="logo-ph"><i></i><small>LOGO</small></span>';
 function rucCheck(r) {
   r = String(r || '').trim(); if (!r) return null;
   if (!/^\d{11}$/.test(r)) return 'Debe tener 11 números.';
@@ -908,7 +1166,7 @@ function seed() {
   const now = Date.now(), m = 60000;
   const S = {
     v:2, seq:107,
-    settings:{nombre:'Restaurante', taper:1, delivery:3, precioMenu:12, precioSegundo:10, autoPrint:true, mitad:'copia'},
+    settings:{nombre:'Restaurante', taper:1, delivery:3, precioMenu:12, precioSegundo:10, usarMenus:false, autoPrint:true, mitad:'copia'},
     menu:{
       entradas:[{id:'e1', n:'Papa a la huancaína', ok:true},{id:'e2', n:'Sopa de la casa', ok:true},{id:'e3', n:'Ensalada fresca', ok:true},{id:'e4', n:'Tequeños', ok:false}],
       segundos:[{id:'s1', n:'Ají de gallina', ok:true},{id:'s2', n:'Seco de res con frejoles', ok:true},{id:'s3', n:'Pescado frito con arroz', ok:true},{id:'s4', n:'Tallarín saltado', ok:false}],
@@ -924,53 +1182,103 @@ function seed() {
         {id:'g5', n:'Cerveza 620 ml', p:10, stock:0, ok:true},
       ],
     },
-    plano:seedPlano(), orders:[], pagos:[],
+    plano:seedPlano(), orders:[], pagos:[], caja:{actual:{id:'t1', abre:now - 240*m, fondo:100, por:'Gerencia'}, historial:[]},
   };
-  const menu = (ent, seg, q, note = '') => ({u:uid(), k:'menu', ent, seg, n:'Menú · ' + nm(S, seg), d:'Entrada: ' + nm(S, ent), p:12, q, note});
-  const carta = (id, q, note = '') => ({u:uid(), k:'carta', id, n:nm(S, id), d:'', p:it(S, id).p, q, note});
+    const carta = (id, q, note = '') => ({u:uid(), k:'carta', id, n:nm(S, id), d:'', p:it(S, id).p, q, note});
   const beb = (id, q) => ({u:uid(), k:'beb', id, n:nm(S, id), d:'', p:it(S, id).p, q, note:''});
   const O = (n, dest, items, status, extra = {}) => ({id:'o' + n, n, dest, items, vasos:0, taper:0, by:'mozo', quien:'Luis', t:now, status, paid:false, closed:false, ...extra});
   S.orders.push(
-    O(100, {type:'mesa', mesa:3}, [menu('e2','s1',2), beb('b1',1)], 'servido', {vasos:2, t:now-58*m, tAcept:now-57*m, tListo:now-40*m}),
-    O(101, {type:'mesa', mesa:2}, [menu('e1','s3',1), carta('c4',1,'sin cebolla china')], 'servido', {t:now-35*m, tAcept:now-34*m, tListo:now-20*m}),
-    O(102, {type:'mesa', mesa:11}, [menu('e3','s2',2)], 'listo', {vasos:2, t:now-24*m, tAcept:now-23*m, tListo:now-1*m}),
-    O(103, {type:'mesa', mesa:5}, [menu('e1','s2',3,'uno sin ají'), carta('c1',1,'bien cocido'), beb('g3',1)], 'en_cocina', {vasos:4, t:now-14*m, tAcept:now-13*m}),
-    O(104, {type:'delivery', nombre:'Sra. Carmen', tel:'987 654 321', dir:'Av. Lima 245, frente al parque'}, [menu('e2','s1',2)], 'en_cocina', {by:'caja', quien:'Rosa', taper:2, t:now-8*m, tAcept:now-8*m}),
-    O(105, {type:'mesa', mesa:8}, [carta('c3',1), menu('e3','s3',1)], 'en_cocina', {vasos:2, t:now-5*m, tAcept:now-4*m}),
-    O(106, {type:'mesa', mesa:7}, [menu('e2','s1',2,'sopa sin fideos'), beb('g1',2)], 'por_aprobar', {t:now-1*m}),
+    O(100, {type:'mesa', mesa:3}, [carta('c1',2), beb('b1',1)], 'servido', {vasos:2, t:now-58*m, tAcept:now-57*m, tListo:now-40*m}),
+    O(101, {type:'mesa', mesa:2}, [carta('c3',1), carta('c4',1,'sin cebolla china')], 'servido', {t:now-35*m, tAcept:now-34*m, tListo:now-20*m}),
+    O(102, {type:'mesa', mesa:11}, [carta('c4',2)], 'listo', {vasos:2, t:now-24*m, tAcept:now-23*m, tListo:now-1*m}),
+    O(103, {type:'mesa', mesa:5}, [carta('c5',1,'uno sin ají'), carta('c1',1,'bien cocido'), beb('g3',1)], 'en_cocina', {vasos:4, t:now-14*m, tAcept:now-13*m}),
+    O(104, {type:'delivery', nombre:'Sra. Carmen', tel:'987 654 321', dir:'Av. Lima 245, frente al parque'}, [carta('c4',2)], 'en_cocina', {by:'caja', quien:'Rosa', taper:2, t:now-8*m, tAcept:now-8*m}),
+    O(105, {type:'mesa', mesa:8}, [carta('c3',1), carta('c2',1)], 'en_cocina', {vasos:2, t:now-5*m, tAcept:now-4*m}),
+    O(106, {type:'mesa', mesa:7}, [carta('c1',2,'sin tomate'), beb('g1',2)], 'por_aprobar', {t:now-1*m}),
     O(107, {type:'mesa', mesa:4}, [carta('c2',1), beb('g2',1)], 'por_aprobar', {t:now-0.3*m}),
   );
   S.plano.items.find(x => x.t === 'mesa' && x.n === 9).sucia = true;
-  const P = (min, total, metodo, dest, extra = {}) => ({id:uid(), t:now-min*m, total, metodo, dest, ...extra});
-  S.pagos.push(P(190,36,'efectivo','Mesa 4',{recibido:50,vuelto:14}), P(170,24,'yape','Mesa 1',{codigo:'08214577'}), P(150,61,'efectivo','Mesa 10',{recibido:61,vuelto:0}),
-    P(120,28,'plin','Para llevar · Jorge',{codigo:'5521093'}), P(95,47.5,'transferencia','Mesa 6',{codigo:'BCP-771204'}), P(70,3.5,'efectivo','Venta directa',{recibido:5,vuelto:1.5}));
+  S.users = seedUsers();
+  const rnd = azar(99);
+  S.pagos = [...historialDemo(S), ...[190, 170, 150, 120, 95, 70].map(min => ventaDemo(S, now - min * m, rnd))];
+  S.orders.forEach(o => { o.uid = o.by === 'mozo' ? 'u1' : 'u2'; if (o.dest.type === 'mesa') o.personas = 2; });
+  const L = (min, u, tipo, txt) => ({id:uid(), t:now - min * m, u:u.id, quien:u.nombre, rol:u.rol, tipo, txt});
+  const [mz, cj, gr] = S.users;
+  S.log = [L(240, gr, 'caja', 'Abrió la caja con S/ 100.00'), L(235, cj, 'sesion', 'Entró al sistema'), L(230, mz, 'sesion', 'Entró al sistema'),
+    ...S.pagos.slice(-6).map(p => L((now - p.t) / m, cj, 'cobro', `Cobró ${p.dest} · ${money(p.total)}`)),
+    ...S.orders.map(o => L((now - o.t) / m, o.uid === 'u1' ? mz : cj, 'pedido', `Tomó el pedido #${o.n} · ${destLabel(o.dest)}`))].sort((a, b) => a.t - b.t);
   return S;
 }
 function it(S, id) { const m = S.menu; return [...m.entradas, ...m.segundos, ...m.carta, ...m.bebidas].find(x => x.id === id) || {n:'?', p:0}; }
 function nm(S, id) { return it(S, id).n; }
 
+/* ---------- Cuentas y datos de ejemplo del historial ---------- */
+// Prototipo: las claves viven en este navegador. La seguridad real llega con Supabase.
+const hash = s => { let h = 2166136261; for (const c of 'jm|' + s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0).toString(36); };
+const DEMO = [
+  {id:'u1', nombre:'Luis', usuario:'mozo', rol:'mozo', demo:'mozo123'},
+  {id:'u2', nombre:'Rosa', usuario:'caja', rol:'caja', demo:'caja123'},
+  {id:'u3', nombre:'Gerencia', usuario:'gerente', rol:'gerente', demo:'gerente123'},
+];
+function seedUsers() { return DEMO.map(({demo, ...u}) => ({...u, clave:hash(demo), activo:true})); }
+function azar(semilla) { let r = semilla; return () => (r = (r * 16807) % 2147483647) / 2147483647; }
+function ventaDemo(S, t, rnd) {
+  const peso = ops => { let x = rnd(); for (const [v, p] of ops) if ((x -= p) <= 0) return v; return ops[0][0]; };
+  const tipo = peso([['mesa', .68], ['llevar', .18], ['delivery', .14]]);
+  const personas = tipo === 'mesa' ? peso([[1, .2], [2, .38], [3, .16], [4, .18], [5, .05], [6, .03]]) : undefined;
+  const items = [], add = (x, k, q) => { const y = items.find(i => i.n === x.n); if (y) y.q += q; else items.push({n:x.n, k, q, p:x.p}); };
+  const elegir = l => l[Math.floor(Math.pow(rnd(), 1.7) * l.length)];
+  const c = S.menu.carta, b = S.menu.bebidas;
+  if (c.length) for (let i = 0; i < (personas || peso([[1, .6], [2, .4]])); i++) add(elegir(c), 'carta', 1);
+  if (b.length && rnd() < .75) add(elegir(b), 'beb', personas > 2 ? 2 : 1);
+  const total = items.reduce((a, l) => a + l.p * l.q, 0) + (tipo === 'delivery' ? S.settings.delivery + 1 : tipo === 'llevar' ? 1 : 0);
+  const metodo = peso([['efectivo', .46], ['yape', .32], ['plin', .13], ['transferencia', .09]]);
+  const dest = tipo === 'mesa' ? 'Mesa ' + (1 + Math.floor(rnd() * 11)) : tipo === 'llevar' ? 'Para llevar' : 'Delivery';
+  return {id:uid(), t, total, metodo, tipo, personas, items, dest, por:'u2', cajero:'Rosa', ...(metodo === 'efectivo' ? {recibido:total, vuelto:0} : {codigo:String(1000000 + Math.floor(rnd() * 8999999))})};
+}
+function historialDemo(S) {
+  const rnd = azar(7), out = [], hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  for (let d = 75; d >= 1; d--) {
+    const dia = new Date(hoy); dia.setDate(dia.getDate() - d);
+    const finde = [0, 5, 6].includes(dia.getDay());
+    const n = Math.round((finde ? 22 : 13) * (.75 + rnd() * .5) * (1 + (75 - d) / 300));
+    const horas = [];
+    for (let i = 0; i < n; i++) { const t = new Date(dia); t.setHours(rnd() < .62 ? 12 + Math.floor(rnd() * 4) : 18 + Math.floor(rnd() * 4), Math.floor(rnd() * 60)); horas.push(+t); }
+    horas.sort((a, b) => a - b).forEach(t => out.push(ventaDemo(S, t, rnd)));
+  }
+  return out;
+}
+function migrar(s) {
+  s.caja ||= {actual:null, historial:[]};
+  if (!s.users) {
+    s.users = seedUsers(); s.log = []; s.pagos = [...historialDemo(s), ...s.pagos];
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  return s;
+}
+
 let S = load();
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2) return s; } catch (e) {} return seed(); }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2) return migrar(s); } catch (e) {} return seed(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('No se pudo guardar: la memoria del navegador está llena.', 'err'); } }
 
 /* ---------- Cuentas y secciones ---------- */
 const TABS = {
-  mesas:['Mesas','grid'], pizarra:['Pizarra del menú','board'], avisos:['Avisos','bell'],
+  mesas:['Mesas','grid'], pizarra:['Pizarra','board'], avisos:['Avisos','bell'],
   aprobar:['Por aprobar','inbox'], prep:['En cocina','flame'], cobrar:['Cobrar','cash'], rapida:['Venta rápida','bottle'], nuevo:['Nuevo pedido','plus'],
-  resumen:['Resumen del día','chart'], croquis:['Editar croquis','layout'], carta:['Carta y precios','book'], ajustes:['Ajustes','sliders'],
+  resumen:['Resumen','chart'], turno:['Caja diaria','cash'], ventas:['Ventas','chart'], movimientos:['Movimientos','search'], equipo:['Equipo','grid'], croquis:['Editar croquis','layout'], carta:['Carta y precios','book'], ajustes:['Ajustes','sliders'],
 };
 const ROLES = {
   mozo:{l:'Mozo', who:'Luis', d:'Croquis de mesas, pedidos y avisos de caja', ic:'grid', tint:['var(--teal-soft)','var(--com-tx)'], groups:[[null,['mesas','pizarra','avisos']]], mob:['mesas','pizarra','avisos']},
   caja:{l:'Caja', who:'Rosa', d:'Aprueba pedidos, imprime, avisa y cobra', ic:'cash', tint:['var(--coral-soft)','var(--coral)'], groups:[[null,['aprobar','prep','cobrar','rapida','pizarra','nuevo']]], mob:['aprobar','prep','cobrar','pizarra']},
   gerente:{l:'Gerente', who:'Gerencia', d:'Todo lo de mozo y caja, más ventas, croquis y precios', ic:'chart', tint:['var(--sun-soft)','var(--esp-tx)'],
-    groups:[['Gerencia',['resumen','croquis','carta','ajustes']],['Salón',['mesas','avisos']],['Caja',['aprobar','prep','cobrar','rapida','nuevo']],['Menú',['pizarra']]], mob:['resumen','mesas','cobrar','pizarra']},
+    groups:[['Gerencia',['resumen','ventas','turno','movimientos','equipo']],['Configurar',['carta','croquis','ajustes']],['Vista de mozo',['mesas','avisos','pizarra']],['Vista de caja',['aprobar','prep','cobrar','rapida','nuevo']]], mob:['resumen','ventas','turno','movimientos']},
 };
 const tabsOf = r => ROLES[r].groups.flatMap(g => g[1]);
 const can = t => !!ui.role && tabsOf(ui.role).includes(t);
 const ST = {libre:{l:'Libre', s:'Libre'}, esperando:{l:'Esperando comida', s:'Esperando'}, comiendo:{l:'Comiendo', s:'Comiendo'}, limpiar:{l:'Por limpiar', s:'Limpiar'}};
 
-const ui = {role:sessionStorage.getItem('rol2'), tab:sessionStorage.getItem('tab2'), draft:null, pick:{ent:null, seg:null}, notes:{}, dlg:null, pay:null, rej:null, find:'', rapida:{id:null, q:1, dest:null}, ed:{sel:null}, pzq:'', pq:'', ctab:'menu'};
-if (ui.role && !ROLES[ui.role]) ui.role = null;
+const ui = {user:sessionStorage.getItem('uid2'), role:null, open:{}, anim:true, tab:sessionStorage.getItem('tab2'), draft:null, pick:{ent:null, seg:null}, notes:{}, dlg:null, pay:null, rej:null, find:'', rapida:{id:null, q:1, dest:null}, ed:{sel:null}, pzq:'', pq:'', ctab:'menu'};
+{ const u = S.users.find(x => x.id === ui.user && x.activo); ui.role = u && ROLES[u.rol] ? u.rol : null; }
 if (ui.role && !tabsOf(ui.role).includes(ui.tab)) ui.tab = tabsOf(ui.role)[0];
 
 /* ---------- Reglas del negocio ---------- */
@@ -1019,6 +1327,11 @@ function lineOut(l) {
   if (l.k === 'menu') return !it(S, l.ent).ok || !it(S, l.seg).ok;
   if (l.k === 'seg') return !it(S, l.seg).ok;
   const x = it(S, l.id); return !x.ok || (x.stock != null && x.stock < l.q);
+}
+function cajaCerrada() {
+  if (S.caja.actual) return false;
+  toast(ui.role === 'gerente' ? 'Primero abre la caja en «Caja diaria».' : 'La caja está cerrada. Pide al gerente que la abra.', 'err');
+  return true;
 }
 function accept(o, print) {
   o.status = hasFood(o) ? 'en_cocina' : 'listo';
@@ -1093,7 +1406,8 @@ function planoInner({mode = 'view', hl = null, click = false} = {}) {
       const rim = mini ? '' : x.forma === 'round' ? `<circle class="rim" cx="${cx}" cy="${cy}" r="${x.w / 2 - 6}"/>` : `<rect class="rim" x="${x.x + 6}" y="${x.y + 6}" width="${x.w - 12}" height="${x.h - 12}" rx="9"/>`;
       const rip = k => x.forma === 'round' ? `<circle class="ripple${k}" cx="${cx}" cy="${cy}" r="${x.w / 2 + 4}"/>` : `<rect class="ripple${k}" x="${x.x - 4}" y="${x.y - 4}" width="${x.w + 8}" height="${x.h + 8}" rx="17"/>`;
       const bx = x.forma === 'round' ? cx + x.w * .36 : x.x + x.w - 2, by = x.forma === 'round' ? cy - x.w * .36 : x.y + 2;
-      const ring = ready ? rip('') + rip(' r2') : '';
+      const avisa = !edit && (ready || st === 'limpiar');
+      const ring = avisa ? rip('') + rip(' r2') + rip('').replace('class="ripple"', 'class="halo"') : '';
       const bell = ready ? `<g class="bell-b"><circle cx="${bx}" cy="${by}" r="16" fill="#fff"/><circle cx="${bx}" cy="${by}" r="13" fill="var(--coral)"/><g class="bell-i" transform="translate(${bx - 9} ${by - 9.5}) scale(.75)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICON.bell}</g></g>` : '';
       const fsN = mini ? Math.min(x.w, x.h) * .62 : clamp(Math.min(x.w, x.h) * .4, 16, 36);
       const showSt = !mini && !edit && x.w >= 92 && x.h >= 64;
@@ -1119,7 +1433,7 @@ function plano(opts = {}) {
 
 /* ---------- Piezas comunes ---------- */
 function hdr(title, sub, actions = '') {
-  return `<header class="ph"><div class="ph-t"><div class="ph-row"><h1>${title}</h1><span class="only-m" style="gap:2px"><button class="btn icon sm ghost" data-a="theme" aria-label="${themeLabel()}" title="${themeLabel()}">${ic(isDark() ? 'sun' : 'moon')}</button><button class="btn icon sm ghost" data-a="logout" aria-label="Cambiar cuenta" title="Cambiar cuenta">${ic('logout')}</button></span></div>${sub ? `<p>${sub}</p>` : ''}</div>${actions ? `<div class="ph-a">${actions}</div>` : ''}</header>`;
+  return `<header class="ph"><div class="ph-t"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${actions ? `<div class="ph-a">${actions}</div>` : ''}</header>`;
 }
 const empty = (t, s) => `<div class="empty">${ART}<b>${t}</b><span>${s}</span></div>`;
 function linesHTML(o, {prices = true, warn = false} = {}) {
@@ -1138,50 +1452,12 @@ const destIcon = d => d.type === 'mesa' ? 'grid' : d.type === 'llevar' ? 'bag' :
 function saludo() { const h = new Date().getHours(); return h < 12 ? '¡Buen día!' : h < 19 ? '¡Buenas tardes!' : '¡Buenas noches!'; }
 const hoyTxt = () => new Date().toLocaleDateString('es-PE', {weekday:'long', day:'numeric', month:'long'});
 
-/* ---------- Entrada ---------- */
-function vLogin() {
-  return `<div class="login">
-    <section class="sunside">
-      ${loginScene()}
-      <div style="position:relative;display:flex;align-items:center;gap:10px">${S.settings.logo ? bizMark() : MARK.replace('<svg', '<svg width="44" height="44"')}<b style="font-size:18px">${esc(S.settings.nombre)}</b></div>
-      <div class="body"><p class="hi">${saludo()}</p><p class="name">Que hoy salgan muchos platos.</p><p class="date">${hoyTxt()}</p></div>
-
-    </section>
-    <section class="roles-side">
-      <div class="login-top"><button class="btn sm" data-a="theme">${ic(isDark() ? 'sun' : 'moon')}${themeLabel()}</button></div>
-      <h1>¿Con qué cuenta entras?</h1>
-      <p class="intro">Cada cuenta ve solo lo que necesita para su trabajo. El inicio de sesión con usuario y contraseña llegará en la versión final.</p>
-      <div class="roles">${Object.entries(ROLES).map(([k, r]) => `<button class="role" data-a="login" data-r="${k}"><span class="ri" style="background:${r.tint[0]};color:${r.tint[1]}">${ic(r.ic)}</span><span><b>${r.l}</b><small>${r.d}</small></span><span class="go">${ic('next')}</span></button>`).join('')}</div>
-      <p class="demo-note"><b>Prueba esto:</b> abre la página en dos pestañas, una como <b>Mozo</b> y otra como <b>Caja</b>. Lo que manda el mozo le llega a caja al instante, y cuando caja marca un pedido como listo, al mozo le suena el aviso. Los datos son de ejemplo y se quedan solo en este navegador.</p>
-      <a class="marca" href="https://github.com/JaredStudios" target="_blank" rel="noopener" aria-label="Hecho por Jared Manzana"><img src="../marca/logo-${isDark() ? 'oscuro' : 'claro'}.svg" alt="Jared Manzana"></a>
-    </section></div>`;
-}
-
 /* ---------- Navegación ---------- */
 const curTab = () => ui.tab === 'pedido' ? (ui.draft?.back || '') : ui.tab;
 function tabBtn(k) {
   const [l, i] = TABS[k], b = badge(k), on = curTab() === k;
   return `<button class="tab${on ? ' on' : ''}" data-a="tab" data-t="${k}" ${on ? 'aria-current="page"' : ''}>${ic(i)}<span>${l}</span>${b ? `<b class="bdg" aria-label="${b} pendientes">${b}</b>` : ''}</button>`;
 }
-function vNav() {
-  const R = ROLES[ui.role], all = tabsOf(ui.role), rest = all.filter(t => !R.mob.includes(t));
-  const desk = R.groups.map(([g, ts]) => (g ? `<div class="grp">${g}</div>` : '') + ts.map(tabBtn).join('')).join('');
-  const mob = R.mob.map(tabBtn).join('') + (rest.length ? `<button class="tab${rest.includes(curTab()) ? ' on' : ''}" data-a="more">${ic('more')}<span>Más</span>${rest.some(t => badge(t)) ? '<b class="bdg" aria-label="Hay pendientes">!</b>' : ''}</button>` : '');
-  return `<nav class="nav" aria-label="Secciones">
-    <div class="biz">${bizMark()}<div><span>${esc(S.settings.nombre)}</span><small>${R.l} · ${R.who}</small></div></div>
-    <div class="tabs desk-tabs">${desk}</div>
-    <div class="tabs mob-tabs">${mob}</div>
-    <button class="tab theme" data-a="theme">${ic(isDark() ? 'sun' : 'moon')}<span>${themeLabel()}</span></button>
-    <button class="tab out" data-a="logout">${ic('logout')}<span>Cambiar cuenta</span></button>
-    ${navScene()}
-  </nav>`;
-}
-function vMore() {
-  const R = ROLES[ui.role];
-  return `<div class="dlg"><div class="dlg-h"><div class="grow"><h2 id="dlg-title">Todas las secciones</h2><p>${R.l} · ${R.who}</p></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
-    <div class="dlg-b more-list">${R.groups.map(([g, ts]) => (g ? `<div class="grp">${g}</div>` : '') + ts.map(tabBtn).join('')).join('')}<div style="height:10px"></div><button class="tab" data-a="logout">${ic('logout')}<span>Cambiar cuenta</span></button></div></div>`;
-}
-
 /* =================== SALÓN =================== */
 const V = {};
 function vOcupadas() {
@@ -1241,16 +1517,16 @@ V.pizarra = () => {
     return `<div class="pz-row ${col()}${out ? ' out' : ''}" data-name="${esc(norm(x.n))}">${tg}${stock}</div>`;
   };
   const casa = m.bebidas.filter(b => b.stock == null), bot = m.bebidas.filter(b => b.stock != null);
-  return hdr('Pizarra del menú', ed ? 'Toca un plato para marcarlo agotado o disponible. Los mozos lo ven al instante.' : 'Para responder rápido cuando el cliente pregunta qué hay.')
+  return hdr('Pizarra', ed ? 'Toca un plato para marcarlo agotado o disponible. Los mozos lo ven al instante.' : 'Para responder rápido cuando el cliente pregunta qué hay.')
     + `<div class="pz-tools"><label class="pz-search">${ic('search')}<span class="sr">Buscar plato</span><input class="in" data-i="pzq" placeholder="Buscar un plato o bebida…" value="${esc(ui.pzq)}" autocomplete="off"></label>
-      <div class="chips"><button class="chip" data-a="jump" data-to="pz-menu">Menú del día</button><button class="chip" data-a="jump" data-to="pz-carta">A la carta</button><button class="chip" data-a="jump" data-to="pz-beb">Bebidas</button></div></div>
+      <div class="chips">${s.usarMenus ? '<button class="chip" data-a="jump" data-to="pz-menu">Menú del día</button>' : ''}<button class="chip" data-a="jump" data-to="pz-carta">A la carta</button><button class="chip" data-a="jump" data-to="pz-beb">Bebidas</button></div></div>
     <div class="board"><div class="board-in">
       <p class="board-title">Hoy en la <span>pizarra</span></p><p class="board-sub">${hoyTxt()}</p>
       <div class="pz-cols">
-        <section class="pz-sec" id="pz-menu"><h2 class="pz-h c1">Menú del día</h2>
+        ${s.usarMenus ? `<section class="pz-sec" id="pz-menu"><h2 class="pz-h c1">Menú del día</h2>
           <div class="pz-price"><span>Entrada + segundo →</span><b>${pz(s.precioMenu)}</b></div><div class="pz-price"><span>Solo segundo →</span><b>${pz(s.precioSegundo)}</b></div>
           <h3 class="pz-h2 c2">Entradas</h3>${m.entradas.map(x => row(x, 'entradas')).join('')}
-          <h3 class="pz-h2 c3">Segundos</h3>${m.segundos.map(x => row(x, 'segundos')).join('')}</section>
+          <h3 class="pz-h2 c3">Segundos</h3>${m.segundos.map(x => row(x, 'segundos')).join('')}</section>` : ''}
         <section class="pz-sec" id="pz-carta"><h2 class="pz-h c4">A la carta</h2>${m.carta.map(x => row(x, 'carta', x.p)).join('')}</section>
         <section class="pz-sec" id="pz-beb"><h2 class="pz-h c5">Bebidas</h2><h3 class="pz-h2 c1" style="margin-top:4px">De la casa</h3>${casa.map(x => row(x, 'bebidas', x.p)).join('')}
           <h3 class="pz-h2 c2">Gaseosas y botellas</h3>${bot.map(x => row(x, 'bebidas', x.p)).join('')}</section>
@@ -1283,6 +1559,7 @@ function filterProds() {
 }
 const foodQty = d => d.items.filter(isFood).reduce((a, l) => a + l.q, 0);
 const draftStock = id => ui.draft.items.filter(l => l.k === 'beb' && l.id === id).reduce((a, l) => a + l.q, 0);
+const pidePersonas = d => d.dest.type === 'mesa' && !(d.dest.mesa && atMesa(d.dest.mesa).length);
 function vPedido() {
   const d = ui.draft; if (!d) return '';
   if (d.dest.type !== 'mesa' && !d.taperManual) d.taper = foodQty(d);
@@ -1292,6 +1569,7 @@ function vPedido() {
   let destBox = '';
   if (isCaja) destBox += `<div class="block card"><h2>¿Para dónde es?</h2><div class="seg" role="group">${[['mesa','En mesa','grid'],['llevar','Para llevar','bag'],['delivery','Delivery','moto']].map(([k, l, i]) => `<button class="${d.dest.type === k ? 'on' : ''}" data-a="destType" data-type="${k}">${ic(i)}${l}</button>`).join('')}</div>
       ${d.dest.type === 'mesa' ? `<div class="step" style="margin-top:14px">Mesa</div><div class="chips">${mesas().map(x => `<button class="chip${d.dest.mesa === x.n ? ' on' : ''}" data-a="destMesa" data-n="${x.n}" ${tableState(x.n) === 'limpiar' ? 'disabled' : ''}>${x.n}</button>`).join('')}</div>` : ''}</div>`;
+  if (pidePersonas(d)) destBox += `<div class="block card"><h2>¿Cuántas personas son?</h2><div class="chips">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button class="chip${d.personas === n ? ' on' : ''}" data-a="personas" data-n="${n}">${n === 8 ? '8 o más' : n}</button>`).join('')}</div></div>`;
   if (d.dest.type === 'llevar') destBox += `<div class="block card"><h2>Cliente <small>opcional</small></h2><label class="fld"><span>Nombre para llamarlo</span><input class="in" data-i="dest.nombre" value="${esc(d.dest.nombre)}" placeholder="Ej. Jorge"></label><p class="hint">Se suma ${money(s.taper)} por cada táper.</p></div>`;
   if (d.dest.type === 'delivery') destBox += `<div class="block card"><h2>Datos del delivery</h2><div class="fields">
       <label class="fld"><span>Nombre</span><input class="in" data-i="dest.nombre" value="${esc(d.dest.nombre)}" placeholder="Ej. Sra. Carmen"></label>
@@ -1304,10 +1582,10 @@ function vPedido() {
   const go = `<div class="menu-go"><span class="grow">${E || G ? `${E ? `<b>${esc(E.n)}</b>` : 'Sin entrada'} + ${G ? `<b>${esc(G.n)}</b>` : 'falta el segundo'}` : 'Elige una entrada y un segundo, o solo el segundo.'}</span>
       <button class="btn" data-a="addSeg" ${G ? '' : 'disabled'}>Solo segundo · ${money(s.precioSegundo)}</button><button class="btn pri" data-a="addMenu" ${E && G ? '' : 'disabled'}>${ic('plus')}Menú · ${money(s.precioMenu)}</button></div>`;
   const catalog = `<div class="cat-bar"><label class="pz-search">${ic('search')}<span class="sr">Buscar</span><input class="in" data-i="pq" placeholder="Buscar plato o bebida…" value="${esc(ui.pq)}" autocomplete="off"></label>
-      <div class="chips"><button class="chip" data-a="jump" data-to="cat-menu">Menú del día</button><button class="chip" data-a="jump" data-to="cat-carta">A la carta</button><button class="chip" data-a="jump" data-to="sec-bebidas">Bebidas</button></div></div>
-    <section class="cat" id="cat-menu"><div class="cat-h"><h2>Menú del día</h2><small>${money(s.precioMenu)} completo · ${money(s.precioSegundo)} solo segundo</small></div>
+      <div class="chips">${s.usarMenus ? '<button class="chip" data-a="jump" data-to="cat-menu">Menú del día</button>' : ''}<button class="chip" data-a="jump" data-to="cat-carta">A la carta</button><button class="chip" data-a="jump" data-to="sec-bebidas">Bebidas</button></div></div>
+    ${s.usarMenus ? `<section class="cat" id="cat-menu"><div class="cat-h"><h2>Menú del día</h2><small>${money(s.precioMenu)} completo · ${money(s.precioSegundo)} solo segundo</small></div>
       <div class="menu-pick"><div><h3><span>1</span>Entrada</h3><div class="opts">${m.entradas.map(x => opt(x, 'ent')).join('')}</div></div>
-        <div><h3><span>2</span>Segundo</h3><div class="opts">${m.segundos.map(x => opt(x, 'seg')).join('')}</div></div></div>${go}</section>
+        <div><h3><span>2</span>Segundo</h3><div class="opts">${m.segundos.map(x => opt(x, 'seg')).join('')}</div></div></div>${go}</section>` : ''}
     <section class="cat" id="cat-carta"><div class="cat-h"><h2>A la carta</h2><small>Toca para sumar uno más</small></div><div class="prods">${m.carta.map(x => prodCard(x, 'addCarta', {q:inCart(x.id)})).join('')}</div></section>
     <section class="cat" id="sec-bebidas"><div class="cat-h"><h2>Bebidas</h2><small>Las botellas descuentan stock</small></div><div class="prods">${m.bebidas.map(x => prodCard(x, 'addBeb', {q:inCart(x.id), left:x.stock == null ? null : x.stock - draftStock(x.id)})).join('')}</div>
       <div class="vasos"><span><b>Vasos que se necesitan</b><br><small class="muted">Para las jarras y las gaseosas grandes</small></span>
@@ -1338,10 +1616,13 @@ function sendDraft() {
   const d = ui.draft; if (!d.items.length) return;
   if (d.dest.type === 'mesa' && !d.dest.mesa) return toast('Elige la mesa del pedido.', 'err');
   if (d.dest.type === 'delivery' && !(d.dest.dir || '').trim()) return toast('Falta la dirección del delivery.', 'err');
+  if (pidePersonas(d) && !d.personas) return toast('Marca cuántas personas son.', 'err');
+  if (ui.role !== 'mozo' && cajaCerrada()) return;
   const o = {id:'o' + (++S.seq), n:S.seq, dest:{...d.dest}, items:d.items.map(x => ({...x})), vasos:d.vasos, taper:d.dest.type === 'mesa' ? 0 : d.taper,
-    by:ui.role === 'mozo' ? 'mozo' : 'caja', quien:ROLES[ui.role].who, t:Date.now(), status:'por_aprobar', paid:false, closed:false};
+    by:ui.role === 'mozo' ? 'mozo' : 'caja', quien:yo().nombre, uid:ui.user, personas:pidePersonas(d) ? d.personas : undefined, t:Date.now(), status:'por_aprobar', paid:false, closed:false};
   if (o.dest.type === 'mesa' && mesa(o.dest.mesa)) mesa(o.dest.mesa).sucia = false;
   S.orders.push(o);
+  logMov('pedido', `Tomó el pedido #${o.n} · ${destLabel(o.dest)} · ${money(calc(o).total)}`);
   if (ui.role !== 'mozo') accept(o, S.settings.autoPrint);
   save();
   toast(ui.role === 'mozo' ? `Pedido #${o.n} enviado a caja` : `Pedido #${o.n} aceptado`);
@@ -1445,11 +1726,13 @@ function updPay() {
   else v.outerHTML = `<div id="vuelto" class="vuelto"><span>${s.v < .005 ? 'Pago exacto · sin vuelto' : 'Vuelto'}</span><b class="money">${money(s.v)}</b></div>`;
 }
 function payOk() {
-  const p = ui.pay, a = accountByKey(p.key), s = payState(); if (!a || !s.ok) return;
-  const pago = {id:uid(), t:Date.now(), total:a.total, metodo:p.metodo, dest:destLabel(a.dest), orders:a.orders.map(o => o.n)};
+  const p = ui.pay, a = accountByKey(p.key), s = payState(); if (!a || !s.ok || cajaCerrada()) return;
+  const pago = {id:uid(), t:Date.now(), total:a.total, metodo:p.metodo, dest:destLabel(a.dest), orders:a.orders.map(o => o.n), por:ui.user, cajero:yo().nombre,
+    tipo:a.dest.nombre === 'Venta directa' ? 'directa' : a.dest.type, personas:a.dest.type === 'mesa' ? Math.max(0, ...a.orders.map(o => o.personas || 0)) || undefined : undefined,
+    items:a.orders.flatMap(o => o.items.map(l => ({n:l.n, k:l.k, q:l.q, p:l.p})))};
   if (p.metodo === 'efectivo') { pago.recibido = s.r; pago.vuelto = Math.max(0, s.v); } else { pago.codigo = (p.codigo || '').trim(); if (p.foto) pago.foto = p.foto; }
   a.orders.forEach(o => { o.paid = true; o.pago = pago.id; }); a.orders.forEach(liberar);
-  S.pagos.push(pago); save(); closeDlg();
+  S.pagos.push(pago); logMov('cobro', `Cobró ${destLabel(a.dest)} · ${money(a.total)} · ${MET[p.metodo]}`); save(); closeDlg();
   toast(`${destLabel(a.dest)} cobrada${pago.vuelto ? ' · vuelto ' + money(pago.vuelto) : ''}`, '', {l:'Imprimir', a:() => printTicket(null, 'cuenta', {acc:a, pago})});
   ui.find = ''; render();
 }
@@ -1478,9 +1761,85 @@ V.resumen = () => {
       <div class="card floor" style="margin-top:20px">${plano({click:true})}</div>
     </aside></div>`;
 };
+/* ----- Apertura y cierre de caja (solo gerente) ----- */
+const fechaHora = t => new Date(t).toLocaleString('es-PE', {dateStyle:'short', timeStyle:'short'});
+const num = v => parseFloat(String(v).replace(',', '.'));
+function datosTurno(t) {
+  const fin = t.cierra || Date.now(), en = x => x >= t.abre && x <= fin;
+  const pagos = S.pagos.filter(p => en(p.t)).sort((a, b) => a.t - b.t);
+  const orders = S.orders.filter(o => o.tAcept && en(o.tAcept) && o.status !== 'rechazado').sort((a, b) => a.tAcept - b.tAcept);
+  const by = {}; Object.keys(MET).forEach(k => by[k] = {n:0, t:0});
+  pagos.forEach(p => { by[p.metodo].n++; by[p.metodo].t += p.total; });
+  const platos = {}, bebidas = {}; let tapers = 0, envios = 0;
+  orders.forEach(o => {
+    o.items.forEach(l => { const g = isFood(l) ? platos : bebidas; g[l.n] ||= {q:0, t:0}; g[l.n].q += l.q; g[l.n].t += l.p * l.q; });
+    const c = calc(o); tapers += c.tp; envios += c.com;
+  });
+  const total = pagos.reduce((a, p) => a + p.total, 0);
+  return {pagos, orders, by, platos, bebidas, tapers, envios, total, esperado:t.fondo + by.efectivo.t};
+}
+const difTxt = d => Math.abs(d) < .005 ? 'La caja cuadra' : d > 0 ? 'Sobran ' + money(d) : 'Faltan ' + money(-d);
+function reporteHTML(t) {
+  const s = S.settings, D = datosTurno(t);
+  const tabla = (head, rows, foot = '') => `<table><thead><tr>${head.map(([h, r]) => `<th class="${r ? 'r' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${head.length}">Nada en este turno.</td></tr>`}</tbody>${foot}</table>`;
+  const vendidos = g => { const e = Object.entries(g).sort((a, b) => b[1].q - a[1].q);
+    return tabla([['Producto'], ['Cantidad', 1], ['Importe', 1]], e.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="r">${v.q}</td><td class="r">${money(v.t)}</td></tr>`),
+      `<tfoot><tr><td>Total</td><td class="r">${e.reduce((a, x) => a + x[1].q, 0)}</td><td class="r">${money(e.reduce((a, x) => a + x[1].t, 0))}</td></tr></tfoot>`); };
+  const horas = {}; D.pagos.forEach(p => { const h = new Date(p.t).getHours(); horas[h] ||= {n:0, t:0}; horas[h].n++; horas[h].t += p.total; });
+  const pend = t.cierra ? (t.pendiente || 0) : accounts().reduce((a, x) => a + x.total, 0);
+  const fila = (a, b) => `<tr><td>${a}</td><td class="r">${b}</td></tr>`;
+  const platosT = g => { const e = Object.entries(g).sort((a, b) => b[1].q - a[1].q), max = Math.max(...e.map(x => x[1].q), 1);
+    return tabla([['Producto'], ['Cant.', 1], ['Importe', 1]], e.map(([n, v]) => `<tr><td>${esc(n)}<div class="rep-bar" style="--w:${v.q / max * 100}%"></div></td><td class="r">${v.q}</td><td class="r">${money(v.t)}</td></tr>`),
+      `<tfoot><tr><td>Total</td><td class="r">${e.reduce((a, x) => a + x[1].q, 0)}</td><td class="r">${money(e.reduce((a, x) => a + x[1].t, 0))}</td></tr></tfoot>`); };
+  const k = (l, v) => `<div><small>${l}</small><b>${v}</b></div>`;
+  return `<div class="rep"><div class="pr-head"><div class="pr-biz">${logoImpreso()}<div><b style="font-size:17pt">${esc(s.nombre)}</b><small>${s.ruc ? 'RUC ' + esc(s.ruc) + '<br>' : ''}Apertura: ${fechaHora(t.abre)}<br>${t.cierra ? 'Cierre: ' + fechaHora(t.cierra) : 'Caja aún abierta (avance)'}</small></div></div><div class="pr-badge"><small>Reporte del día</small><b>${new Date(t.abre).toLocaleDateString('es-PE', {day:'numeric', month:'short'})}</b></div></div>
+    <div class="rep-k">${k('Total cobrado', money(D.total))}${k('Cuentas cobradas', D.pagos.length)}${k('Promedio por cuenta', money(D.pagos.length ? D.total / D.pagos.length : 0))}${k('Pedidos atendidos', D.orders.length)}</div>
+    <div class="rep-2"><div><h2>Efectivo en caja</h2><table><tbody>${fila('Fondo inicial', money(t.fondo))}${fila('Cobros en efectivo', money(D.by.efectivo.t))}${fila('<b>Debe haber</b>', `<b>${money(D.esperado)}</b>`)}${t.cierra ? fila('Contado al cerrar', money(t.contado)) + fila('<b>Resultado</b>', `<b>${difTxt(t.contado - D.esperado)}</b>`) : ''}${D.tapers ? fila('Cobrado por tápers', money(D.tapers)) : ''}${D.envios ? fila('Cobrado por delivery', money(D.envios)) : ''}${pend ? fila('Quedó por cobrar', money(pend)) : ''}</tbody></table></div>
+      <div><h2>Formas de pago</h2>${tabla([['Forma'], ['Cobros', 1], ['Monto', 1]], Object.keys(MET).map(k => `<tr><td>${MET[k]}</td><td class="r">${D.by[k].n}</td><td class="r">${money(D.by[k].t)}</td></tr>`))}</div></div>
+    ${t.nota ? `<p style="margin-top:8px"><b>Nota:</b> ${esc(t.nota)}</p>` : ''}
+    <div class="rep-2"><div><h2>Platos preparados</h2>${platosT(D.platos)}</div><div><h2>Bebidas vendidas</h2>${platosT(D.bebidas)}</div></div>
+    <h2>Ventas por hora</h2>${tabla([['Hora'], ['Cobros', 1], ['Monto', 1]], Object.entries(horas).sort((a, b) => a[0] - b[0]).map(([h, v]) => `<tr><td>${h}:00 a ${h}:59</td><td class="r">${v.n}</td><td class="r">${money(v.t)}</td></tr>`))}
+    <h2>Pedidos, uno por uno</h2>${tabla([['Pedido'], ['Entró'], ['Listo'], ['Para'], ['Detalle'], ['Total', 1]], D.orders.map(o => `<tr><td>#${o.n}</td><td>${hora(o.tAcept)}</td><td>${o.tListo ? hora(o.tListo) : '—'}</td><td>${esc(destLabel(o.dest))}</td><td>${o.items.map(l => `${l.q}× ${esc(l.n)}`).join('<br>')}</td><td class="r">${money(calc(o).total)}</td></tr>`))}
+    <h2>Cobros</h2>${tabla([['Hora'], ['Cuenta'], ['Pago'], ['Operación'], ['Monto', 1]], D.pagos.map(p => `<tr><td>${hora(p.t)}</td><td>${esc(p.dest)}</td><td>${MET[p.metodo]}</td><td>${esc(p.codigo || '')}</td><td class="r">${money(p.total)}</td></tr>`))}
+    <div class="firmas"><span>Gerente</span><span>Caja</span></div></div>`;
+}
+function printReporte(t) {
+  $('#print').innerHTML = reporteHTML(t);
+  $('#pagestyle').textContent = '@page{size:A4 portrait;margin:14mm}';
+  setTimeout(() => window.print(), 60);
+}
+function difCierre() {
+  const t = S.caja.actual, el = $('#dif'); if (!t || !el) return;
+  const v = num(ui.contado), ok = !isNaN(v) && v >= 0, d = v - datosTurno(t).esperado;
+  el.className = 'vuelto' + (!ok ? ' nada' : d < -.005 ? ' falta' : '');
+  el.innerHTML = ok ? `<span>${difTxt(d)}</span>` : '<span>Escribe cuánto contaste</span>';
+  $('#cerrarCaja').disabled = !ok;
+}
+V.turno = () => {
+  const t = S.caja.actual, hist = [...S.caja.historial].reverse();
+  const past = hist.length ? `<section class="sec"><h2>Cierres anteriores</h2><div class="card"><div class="list">${hist.slice(0, 30).map(h => `<div class="row"><span class="grow"><b>${fechaHora(h.cierra)}</b><small>Vendido ${money(h.total)} · ${difTxt(h.contado - h.esperado)}</small></span><button class="btn sm" data-a="reporte" data-id="${h.id}">${ic('printer')}Reporte</button></div>`).join('')}</div></div></section>` : '';
+  const h = hdr('Apertura y cierre de caja', hoyTxt());
+  if (!t) return h + `<div class="card turno-hero">${ic('moon')}<div><h2>La caja está cerrada</h2><p>Ábrela para empezar a vender. Hasta entonces no se aceptan pedidos ni cobros.</p></div></div>
+    <div class="card turno-form"><label class="fld"><span>¿Con cuánto efectivo empieza la caja? (S/)</span><input class="in" id="fondo" data-i="fondo" inputmode="decimal" placeholder="0.00" value="${esc(ui.fondo || '')}" autocomplete="off"></label>
+    <div class="actions"><button class="btn pri lg block" data-a="abrirCaja">${ic('sun')}Abrir caja</button></div></div>${past}`;
+  const D = datosTurno(t), viejo = new Date(t.abre).toDateString() !== new Date().toDateString();
+  return h + `<div class="card turno-hero abierta">${ic('sun')}<div><h2>Caja abierta</h2><p>Desde ${fechaHora(t.abre)} con ${money(t.fondo)}.${viejo ? ' <b>Es de otro día: ciérrala y abre una nueva.</b>' : ''}</p></div></div>
+    <div class="two"><div><div class="card" style="overflow:hidden"><table class="ledger"><tbody>
+      <tr><td>Vendido en este turno</td><td class="r money">${money(D.total)}</td></tr>
+      <tr><td>Cuentas cobradas</td><td class="r">${D.pagos.length}</td></tr>
+      <tr><td>Fondo inicial</td><td class="r money">${money(t.fondo)}</td></tr>
+      <tr><td>Cobros en efectivo</td><td class="r money">${money(D.by.efectivo.t)}</td></tr></tbody>
+      <tfoot><tr><td>Debe haber en el cajón</td><td class="r money">${money(D.esperado)}</td></tr></tfoot></table></div>
+      <div class="actions"><button class="btn" data-a="reporte" data-id="${t.id}">${ic('printer')}Imprimir avance</button></div></div>
+    <aside class="card turno-form"><h2 style="margin-top:0">Cerrar el día</h2>
+      <label class="fld"><span>Cuenta el efectivo del cajón (S/)</span><input class="in" data-i="contado" inputmode="decimal" placeholder="0.00" value="${esc(ui.contado || '')}" autocomplete="off"></label>
+      <div id="dif" class="vuelto nada"><span>Escribe cuánto contaste</span></div>
+      <label class="fld" style="margin-top:12px"><span>Nota (opcional)</span><input class="in" style="font-size:16px;font-weight:400" data-i="notaCierre" value="${esc(ui.notaCierre || '')}" placeholder="Ej. se pagó el gas con la caja"></label>
+      <div class="actions"><button class="btn pri lg block" id="cerrarCaja" data-a="cerrarCaja" disabled>${ic('printer')}Cerrar caja e imprimir reporte</button></div></aside></div>${past}`;
+};
 V.carta = () => {
-  const m = S.menu, s = S.settings, t = ui.ctab || 'menu';
-  const tabs = [['menu', 'Menú del día', m.entradas.length + m.segundos.length], ['carta', 'A la carta', m.carta.length], ['bebidas', 'Bebidas y gaseosas', m.bebidas.length]];
+  const m = S.menu, s = S.settings, t = !s.usarMenus && (ui.ctab || 'menu') === 'menu' ? 'carta' : ui.ctab || 'menu';
+  const tabs = [['menu', 'Menú del día', m.entradas.length + m.segundos.length], ['carta', 'A la carta', m.carta.length], ['bebidas', 'Bebidas y gaseosas', m.bebidas.length]].filter(x => s.usarMenus || x[0] !== 'menu');
   const card = (list, x, i, priced) => {
     const out = !x.ok || x.stock === 0, P = `menu.${list}.${i}`;
     const acts = `<span class="ph-act">${x.img ? `<button class="b x" data-a="imgDel" data-l="${list}" data-i="${i}" aria-label="Quitar la foto de ${esc(x.n)}" title="Quitar foto">${ic('trash')}</button>` : ''}<label class="b">${ic('camera')}${x.img ? 'Cambiar foto' : 'Poner foto'}<input type="file" accept="image/*" class="sr" data-img="${list}.${i}"></label></span>`;
@@ -1508,7 +1867,7 @@ V.carta = () => {
 };
 function demoTicket() {
   const L = (id, q) => { const x = it(S, id); return {q, n:x.n, p:x.p || 0}; };
-  const items = [{q:2, n:'Menú · ' + nm(S, 's1'), p:S.settings.precioMenu}, L('c1', 1), L('b2', 1)].filter(l => l.n !== '?');
+  const items = [S.settings.usarMenus ? {q:2, n:'Menú · ' + nm(S, 's1'), p:S.settings.precioMenu} : L('c3', 2), L('c1', 1), L('b2', 1)].filter(l => l.n !== '?');
   const o = {items, dest:{type:'mesa', mesa:3}, taper:0};
   return ticketHTML('cuenta', null, {acc:{dest:o.dest, orders:[o], total:calc(o).total}});
 }
@@ -1530,7 +1889,8 @@ V.ajustes = () => {
           <div class="full">${txt('dir', 'Dirección', 'Ej. Av. Grau 123, Miraflores')}</div>
           <div class="full">${txt('pie', 'Mensaje al final de la cuenta', '¡Gracias por su visita!')}</div>
         </div></section>
-      <section class="block card"><h2>Lo que se suma solo</h2><div class="fields">${num('precioMenu', 'Menú completo')}${num('precioSegundo', 'Solo segundo')}${num('taper', 'Precio por táper', 'Para llevar y delivery')}${num('delivery', 'Comisión de transporte', 'Solo delivery')}</div></section>
+      <section class="block card"><h2>Menú del día</h2><label class="sw"><input type="checkbox" data-path="settings.usarMenus" ${s.usarMenus ? 'checked' : ''}>Vender menú del día además de la carta</label></section>
+      <section class="block card"><h2>Lo que se suma solo</h2><div class="fields">${s.usarMenus ? num('precioMenu', 'Menú completo') + num('precioSegundo', 'Solo segundo') : ''}${num('taper', 'Precio por táper', 'Para llevar y delivery')}${num('delivery', 'Comisión de transporte', 'Solo delivery')}</div></section>
     </div><div>
       <section class="card preview"><h2>Así sale la cuenta impresa</h2><p class="hint">Se actualiza mientras escribes. Es la mitad de arriba de la hoja A4.</p><div class="paper" id="tk-prev">${demoTicket()}</div></section>
       <section class="block card" style="margin-top:44px"><h2>Impresión</h2>
@@ -1609,39 +1969,37 @@ document.addEventListener('pointerup', () => { if (!drag) return; drag = null; s
 
 /* =================== IMPRESIÓN (hoja A4 cortada al medio) =================== */
 function ticketHTML(kind, o, extra, copy) {
-  const s = S.settings, L = [];
-  if (kind !== 'cocina') {
-    if (s.logo) L.push(`<img class="tk-logo" src="${s.logo}" alt="">`);
-    L.push(`<div class="tk-c"><b>${esc((s.nombre || '').toUpperCase())}</b></div>`);
-    if (s.razon) L.push(`<div class="tk-c tk-s">${esc(s.razon)}</div>`);
-    if (s.ruc) L.push(`<div class="tk-c tk-s">RUC ${esc(s.ruc)}</div>`);
-    if (s.dir) L.push(`<div class="tk-c tk-s">${esc(s.dir)}</div>`);
-    if (s.tel) L.push(`<div class="tk-c tk-s">Tel. ${esc(s.tel)}</div>`);
-  } else L.push(`<div class="tk-c"><b>${esc((s.nombre || '').toUpperCase())}</b></div>`);
-  if (kind === 'cocina') {
-    L.push(`<div class="tk-c">— COMANDA PARA COCINA —</div><div class="tk-big">#${o.n} · ${esc(destLabel(o.dest))}</div><div class="tk-c">${hora(o.tAcept || o.t)} · ${esc(o.quien)}</div><hr>`);
-    o.items.filter(isFood).forEach(l => L.push(`<div class="tk-l"><b>${l.q}</b><span class="g">${esc(l.seg ? nm(S, l.seg) : l.n)}${l.k === 'seg' ? ' (solo segundo)' : ''}${l.ent ? `<br>&nbsp; Entrada: ${esc(nm(S, l.ent))}` : ''}${l.note ? `<br><span class="tk-n">&nbsp; » ${esc(l.note)}</span>` : ''}</span></div>`));
-    if (o.dest.type !== 'mesa') L.push(`<hr><div class="tk-n">EN TÁPER (${o.taper})</div>`);
-    if (o.dest.type === 'delivery') L.push(`<div>${esc(o.dest.dir || '')}<br>${esc(o.dest.tel || '')}</div>`);
+  const s = S.settings, cocina = kind === 'cocina';
+  const head = (arriba, grande) => `<div class="pr-head"><div class="pr-biz">${logoImpreso()}<div><b>${esc(s.nombre || '')}</b>${cocina ? '<small>Comanda para cocina</small>' : `<small>${[s.razon, s.ruc && 'RUC ' + s.ruc, s.dir, s.tel && 'Tel. ' + s.tel].filter(Boolean).map(esc).join('<br>')}</small>`}</div></div><div class="pr-badge"><small>${arriba}</small><b>${grande}</b></div></div>`;
+  const ahora = new Date().toLocaleString('es-PE', {dateStyle:'short', timeStyle:'short'});
+  let h;
+  if (cocina) {
+    h = head('Pedido #' + o.n, esc(destLabel(o.dest)))
+      + `<div class="pr-meta"><span>Hora: <b>${hora(o.tAcept || o.t)}</b></span><span>Atiende: <b>${esc(o.quien)}</b></span>${o.personas ? `<span>Personas: <b>${o.personas}</b></span>` : ''}${o.dest.type !== 'mesa' ? `<span><b>EN TÁPER (${o.taper})</b></span>` : ''}</div>
+      <table class="pr-t"><tbody>${o.items.filter(isFood).map(l => `<tr><td style="width:13mm"><span class="pr-q">${l.q}</span></td><td>${esc(l.seg ? nm(S, l.seg) : l.n)}${l.k === 'seg' ? ' (solo segundo)' : ''}${l.ent ? `<br><small>Entrada: ${esc(nm(S, l.ent))}</small>` : ''}${l.note ? `<br><span class="pr-note">${esc(l.note)}</span>` : ''}</td></tr>`).join('')}</tbody></table>
+      ${o.dest.type === 'delivery' ? `<div class="pr-meta"><span>${esc(o.dest.dir || '')}</span><span>${esc(o.dest.tel || '')}</span></div>` : ''}${copy ? `<div class="pr-foot"><span></span><span>${copy}</span></div>` : ''}`;
   } else if (kind === 'cuenta') {
-    const a = extra.acc, p = extra.pago;
-    L.push(`<div class="tk-c">${p ? 'CONSTANCIA DE PAGO' : 'CUENTA'}</div><div class="tk-big">${esc(destLabel(a.dest))}</div><div class="tk-c">${new Date().toLocaleString('es-PE', {dateStyle:'short', timeStyle:'short'})}</div><hr>`);
-    a.orders.forEach(o => { o.items.forEach(l => L.push(`<div class="tk-l"><span>${l.q}</span><span class="g">${esc(l.n)}</span><span>${(l.p * l.q).toFixed(2)}</span></div>`)); const c = calc(o);
-      if (c.tp) L.push(`<div class="tk-l"><span>${o.taper}</span><span class="g">Táper</span><span>${c.tp.toFixed(2)}</span></div>`);
-      if (c.com) L.push(`<div class="tk-l"><span>1</span><span class="g">Delivery</span><span>${c.com.toFixed(2)}</span></div>`); });
-    L.push(`<hr><div class="tk-l tk-n"><span class="g">TOTAL</span><span>${money(a.total)}</span></div>`);
-    if (p) { L.push(`<div class="tk-l"><span class="g">${MET[p.metodo]}</span><span>${p.recibido != null ? money(p.recibido) : ''}</span></div>`); if (p.vuelto) L.push(`<div class="tk-l"><span class="g">Vuelto</span><span>${money(p.vuelto)}</span></div>`); if (p.codigo) L.push(`<div>Operación: ${esc(p.codigo)}</div>`); }
-    L.push(`<hr><div class="tk-c">${esc(s.pie || '¡Gracias por su visita!')}</div>`);
-    L.push(`<div class="tk-c tk-s">No es boleta ni factura</div>`);
-  } else L.push(`<hr><div class="tk-big">PRUEBA</div><div class="tk-c">Si la línea punteada cae al medio de la hoja, la impresora está lista.</div>`);
-  if (copy) L.push(`<div class="tk-copy">${copy}</div>`);
-  return `<div class="tk">${L.join('')}</div>`;
+    const a = extra.acc, p = extra.pago, filas = [];
+    const fila = (q, n, v) => filas.push(`<tr><td style="width:11mm">${q}</td><td>${esc(n)}</td><td class="r">${v.toFixed(2)}</td></tr>`);
+    a.orders.forEach(o => { o.items.forEach(l => fila(l.q, l.n, l.p * l.q)); const c = calc(o); if (c.tp) fila(o.taper, 'Táper', c.tp); if (c.com) fila(1, 'Delivery', c.com); });
+    h = head(p ? 'Constancia de pago' : 'Cuenta', esc(destLabel(a.dest)))
+      + `<div class="pr-meta"><span>${ahora}</span>${p?.cajero ? `<span>Le atendió: <b>${esc(p.cajero)}</b></span>` : ''}</div>
+      <table class="pr-t"><thead><tr><th>Cant.</th><th>Detalle</th><th class="r">Importe S/</th></tr></thead><tbody>${filas.join('')}</tbody></table>
+      <div class="pr-total"><span>TOTAL</span><span>${money(a.total)}</span></div>
+      ${p ? `<div class="pr-pago"><span>${MET[p.metodo]}${p.codigo ? ' · op. ' + esc(p.codigo) : ''}</span><span>${p.recibido != null ? money(p.recibido) : ''}</span></div>${p.vuelto ? `<div class="pr-pago"><span>Vuelto</span><span>${money(p.vuelto)}</span></div>` : ''}` : ''}
+      <div class="pr-foot"><div><b>${esc(s.pie || '¡Gracias por su visita!')}</b><br>No es boleta ni factura</div><span>${copy || ''}</span></div>`;
+  } else h = head('Impresora', 'PRUEBA') + `<div class="pr-meta"><span>${ahora}</span></div><p style="margin-top:10px">Si la línea punteada cae al medio de la hoja, la impresora está lista.</p>`;
+  return `<div class="tk${cocina ? ' pr-cocina' : ''}">${h}</div>`;
 }
 function printTicket(o, kind, extra) {
   const top = kind === 'cocina' ? 'Para cocina' : kind === 'cuenta' ? 'Para el cliente' : '';
+  const orders = kind === 'cuenta' ? extra.acc.orders : o ? [o] : [];
+  // Los pedidos largos no caben en media hoja: salen en hoja completa
+  const largo = orders.reduce((a, x) => a + x.items.length + x.items.filter(l => l.note || l.ent).length, 0) > (kind === 'cocina' ? 6 : 8);
   const bottom = S.settings.mitad === 'copia' ? ticketHTML(kind, o, extra, 'Copia para caja') : '';
-  $('#print').innerHTML = `<div class="a4"><div class="half">${ticketHTML(kind, o, extra, top)}</div><div class="cut"></div><div class="half">${bottom}</div></div>`;
-  $('#pagestyle').textContent = '@page{size:A4 portrait;margin:0}';
+  $('#print').innerHTML = largo ? `<div class="a4 full"><div class="half">${ticketHTML(kind, o, extra, top)}</div></div>`
+    : `<div class="a4"><div class="half">${ticketHTML(kind, o, extra, top)}</div><div class="cut"></div><div class="half">${bottom}</div></div>`;
+  $('#pagestyle').textContent = '@page{size:A4 portrait;margin:' + (largo ? '8mm 0' : '0') + '}';
   setTimeout(() => window.print(), 60);
 }
 
@@ -1651,7 +2009,7 @@ function openDlg(d) { ui.dlg = d; renderDlg(); if (!dlg.open) dlg.showModal(); }
 function renderDlg() {
   if (!ui.dlg) return;
   const k = ui.dlg.kind;
-  const html = k === 'mesa' ? vMesaDlg(ui.dlg.n) : k === 'pay' ? vPay() : k === 'more' ? vMore()
+  const html = k === 'mesa' ? vMesaDlg(ui.dlg.n) : k === 'pay' ? vPay() : k === 'more' ? vMore() : k === 'perfil' ? vPerfil()
     : k === 'foto' ? `<div class="dlg"><div class="dlg-h"><div class="grow"><h2 id="dlg-title">Comprobante</h2></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div><div class="dlg-b"><img src="${ui.dlg.src}" alt="Foto del comprobante" style="width:100%;border-radius:10px"></div></div>` : '';
   if (!html) return closeDlg();
   dlg.innerHTML = html; if (k === 'pay') updPay();
@@ -1689,17 +2047,57 @@ function notifyDiff(prev, next) {
   }
 }
 
+/* =================== FONDO DE PLAYA =================== */
+const logoImpreso = () => S.settings.logo ? `<img src="${S.settings.logo}" alt="">` : '<span class="pr-logo"><i></i>LOGO</span>';
+function playa(n) {
+  const svg = (cls, box, body, extra = '') => `<svg class="${cls}" viewBox="${box}" ${extra} aria-hidden="true">${body}</svg>`;
+  const astro = n
+    ? '<circle cx="60" cy="60" r="56" fill="#FFF3C4" opacity=".08"/><circle cx="60" cy="60" r="42" fill="#FFF3C4" opacity=".14"/><circle cx="60" cy="60" r="29" fill="#FFF3C4"/><g fill="#E8D79A"><circle cx="50" cy="52" r="6"/><circle cx="70" cy="68" r="4"/><circle cx="66" cy="47" r="2.5"/></g>'
+    : `<g class="rays" style="transform-origin:60px 60px" stroke="#FFD166" stroke-width="5" stroke-linecap="round">${Array.from({length:12}, (_, i) => `<path d="M60 4V16" transform="rotate(${i * 30} 60 60)"/>`).join('')}</g><circle cx="60" cy="60" r="38" fill="#FFE08A" opacity=".5"/><circle cx="60" cy="60" r="30" fill="#FFC93C"/>`;
+  const nube = i => svg(`pl-nube pl-n${i}`, '0 0 120 50', `<path d="M18 44a15 15 0 0 1 3-30 22 22 0 0 1 40-4 18 18 0 0 1 30 9 13 13 0 0 1 9 25z" fill="${n ? '#33416B' : '#fff'}" opacity="${n ? '.6' : '.92'}"/>`);
+  const rnd = azar(31);
+  const estrellas = svg('pl-estrellas', '0 0 1000 500', Array.from({length:70}, (_, i) => `<circle ${i % 4 ? '' : 'class="tw" style="animation-delay:-' + (i % 7) / 2 + 's"'} cx="${Math.round(rnd() * 1000)}" cy="${Math.round(rnd() * 480)}" r="${(rnd() * 1.6 + .6).toFixed(1)}" fill="#FFF6D6"/>`).join(''), 'preserveAspectRatio="xMidYMid slice"');
+  const isla = svg('pl-isla', '0 0 200 60', `<path d="M0 60Q40 20 90 34Q130 8 200 60Z" fill="${n ? '#0B1A2A' : '#2F8F6B'}"/><path d="M92 36q4-18 12-26" stroke="${n ? '#0B1A2A' : '#6B4F2F'}" stroke-width="3" fill="none"/><g fill="${n ? '#0B1A2A' : '#1F7A50'}"><path d="M104 10q-14-8-24 2q14-2 24-2zM104 10q12-10 24-1q-14-1-24 1zM104 10q-4-12-16-10q10 3 16 10zM104 10q8 2 13 14q-9-8-13-14z"/></g>`);
+  const barco = svg('pl-barco', '0 0 60 56', `<path d="M30 4V40H8Z" fill="${n ? '#C9D3E8' : '#fff'}"/><path d="M33 12V40H50Z" fill="#F26B3A"/><path d="M5 43H55L46 53H15Z" fill="${n ? '#3A2A22' : '#7A4A2A'}"/>${n ? '<circle class="glow" cx="31" cy="4" r="3.5" fill="#FFD166"/>' : ''}`);
+  const ola = i => svg(`pl-ola pl-o${i}`, '0 0 1200 34', `<path d="M0 17${'q37.5-18 75 0t75 0'.repeat(8)}" fill="none" stroke="${n ? '#8FCFE0' : '#fff'}" stroke-width="4" stroke-linecap="round"/>`, 'preserveAspectRatio="none"');
+  const arena = svg('pl-arena', '0 0 1000 200', `<path d="M0 62Q130 20 280 48T560 52T800 34T1000 54V200H0Z" fill="${n ? '#8FB8C0' : '#fff'}" opacity="${n ? '.35' : '.9'}"/><path d="M0 76Q130 34 280 62T560 66T800 48T1000 68V200H0Z" fill="${n ? '#4A4234' : '#F6D79B'}"/><path d="M0 130Q200 96 420 124T1000 118V200H0Z" fill="${n ? '#3A3429' : '#EFC57F'}"/>`, 'preserveAspectRatio="none"');
+  const hoja = n ? ['#0F2E2A', '#143B32'] : ['#1F8A4C', '#35AD62'];
+  const rama = (rot, c, k) => `<g transform="translate(112 74) rotate(${rot}) scale(${k})"><path d="M0 0Q40-38 104-6Q92-8 86-4Q82-12 70-8Q64-17 52-11Q42-18 32-10Q18-12 0 0Z" fill="${c}"/></g>`;
+  const palma = lado => svg(`pl-palma pl-${lado}`, '0 0 230 300', `<path d="M70 300Q74 180 106 78L120 80Q98 190 100 300Z" fill="${n ? '#241A14' : '#8A5A33'}"/><g stroke="${n ? '#120D0A' : '#6B4423'}" stroke-width="3" fill="none"><path d="M76 258q14 6 24 0M79 220q13 6 23 0M83 182q12 6 21 0M89 146q11 5 19 0M97 112q9 5 15 0"/></g>${rama(-165, hoja[0], 1)}${rama(-20, hoja[0], 1.05)}${rama(-120, hoja[1], .85)}${rama(-68, hoja[1], .8)}${rama(18, hoja[1], .95)}${rama(158, hoja[0], .95)}<g fill="#6B4423"><circle cx="106" cy="84" r="9"/><circle cx="121" cy="87" r="9"/></g>`);
+  const estrellaMar = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0-14L4-4L14-4L6 3L9 13L0 7L-9 13L-6 3L-14-4L-4-4Z" fill="#F2784A" stroke="#F2784A" stroke-width="4" stroke-linejoin="round"/>`;
+  const cangrejo = '<g transform="translate(560 96)"><g stroke="#D9482B" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-12 4l-10 7M-13-1l-11 1M12 4l10 7M13-1l11 1M-10-7l-8-8M10-7l8-8"/></g><ellipse rx="15" ry="10" fill="#EE5A36"/><circle cx="-19" cy="-17" r="5" fill="#EE5A36"/><circle cx="19" cy="-17" r="5" fill="#EE5A36"/><g fill="#fff"><circle cx="-5" cy="-5" r="3.5"/><circle cx="5" cy="-5" r="3.5"/></g><g fill="#222"><circle cx="-5" cy="-5" r="1.7"/><circle cx="5" cy="-5" r="1.7"/></g></g>';
+  const cosas = svg('pl-cosas', '0 0 760 130', n
+    ? at('log', 150, 106, 2.1, -8) + at('fire', 225, 98, 2.4) + at('log', 300, 108, 2.1, 10) + estrellaMar(430, 108, .8) + cangrejo
+    : at('umb', 150, 14, 2.4, -9) + at('towel', 235, 106, 2.2, -5) + at('ball', 330, 98, 2.2) + at('sandal', 420, 108, 1.7, 20) + estrellaMar(490, 100, .9) + cangrejo + estrellaMar(650, 112, .6));
+  const gaviotas = n ? '' : svg('pl-nube pl-n2', '0 0 60 20', `<g style="color:#23606A">${at('gull', 12, 10, 1)}${at('gull', 38, 6, .8)}</g>`, 'style="top:17%;animation-delay:-20s;animation-duration:55s"');
+  return (n ? estrellas : '') + svg('pl-astro', '0 0 120 120', astro) + nube(1) + nube(2) + nube(3) + gaviotas
+    + '<span class="pl-mar"></span>' + isla + barco + '<span class="pl-brillo"></span>' + ola(1) + ola(2) + ola(3) + arena + palma('izq') + palma('der') + cosas;
+}
+const fondo = document.body.insertBefore(Object.assign(document.createElement('div'), {id:'fondo'}), document.body.firstChild);
+// Se dibuja una sola vez por tema, así las olas no vuelven a empezar con cada toque
+function pintarFondo() {
+  const n = String(isDark());
+  if (fondo.dataset.noche !== n) { fondo.dataset.noche = n; fondo.innerHTML = playa(isDark()); }
+  fondo.classList.toggle('suave', !!ui.role);
+}
+
 /* =================== RENDER =================== */
 function render() {
   const app = $('#app');
+  pintarFondo();
+  if (ui.role && !yo()?.activo) ui.role = null;
   if (!ui.role) { app.innerHTML = vLogin(); document.title = 'Prototipo · ' + S.settings.nombre; return; }
   const view = ui.tab === 'pedido' ? vPedido() : V[ui.tab]();
-  app.innerHTML = `<div class="app">${vNav()}<main class="main" id="main">${view}</main></div>`;
+  const aviso = !S.caja.actual && ['aprobar', 'cobrar', 'rapida', 'nuevo', 'resumen', 'prep'].includes(ui.tab)
+    ? `<div class="card aviso-caja"><span><b>La caja está cerrada.</b> ${ui.role === 'gerente' ? 'Ábrela para empezar a vender.' : 'El gerente tiene que abrirla para aceptar pedidos y cobrar.'}</span>${ui.role === 'gerente' ? '<button class="btn pri" data-a="irTurno">Abrir caja</button>' : ''}</div>` : '';
+  app.innerHTML = `<div class="app">${vNav()}<main class="main${ui.anim ? ' enter' : ''}" id="main">${topbar()}${aviso}${view}</main></div>`;
+  ui.anim = false;
+  if (ui.tab === 'turno') difCierre();
   if (ui.tab === 'pizarra' && ui.pzq) filterBoard();
   if (ui.pq && $('.cat-bar')) filterProds();
   const b = badge(curTab()); document.title = (b ? `(${b}) ` : '') + ROLES[ui.role].l + ' · ' + S.settings.nombre;
 }
-function go(tab) { ui.tab = tab; sessionStorage.setItem('tab2', tab === 'pedido' ? (ui.draft?.back || tab) : tab); closeDlg(); render(); scrollTo(0, 0); }
+function go(tab) { ui.anim = ui.anim || tab !== ui.tab; ui.tab = tab; sessionStorage.setItem('tab2', tab === 'pedido' ? (ui.draft?.back || tab) : tab); closeDlg(); render(); scrollTo(0, 0); }
 
 window.addEventListener('storage', e => {
   if (e.key === THEME_KEY) { applyTheme(); render(); return; }
@@ -1718,8 +2116,6 @@ setInterval(() => {
 
 /* =================== ACCIONES =================== */
 const A = {
-  login: d => { ui.role = d.r; ui.tab = tabsOf(d.r)[0]; sessionStorage.setItem('rol2', d.r); sessionStorage.setItem('tab2', ui.tab); ui.draft = null; render(); scrollTo(0, 0); },
-  logout: () => { ui.role = null; ui.draft = null; sessionStorage.removeItem('rol2'); closeDlg(); render(); scrollTo(0, 0); },
   tab: d => { if (ui.tab === 'pedido' || (d.t !== 'nuevo' && ui.draft?.back === 'nuevo')) ui.draft = null; ui.ed.sel = null; go(d.t); },
   more: () => openDlg({kind:'more'}),
   theme: () => { localStorage.setItem(THEME_KEY, isDark() ? 'light' : 'dark'); applyTheme(); render(); renderDlg(); },
@@ -1729,7 +2125,7 @@ const A = {
   stockMode: d => { const x = S.menu[d.l][+d.i]; if (x.stock == null) { x.stock = 10; toast('Empieza en 10. Ajústalo con − y +.'); } else x.stock = null; x.ok = true; save(); render(); },
   close: () => closeDlg(),
   mesa: d => openDlg({kind:'mesa', n:+d.n}),
-  limpia: d => { const m = mesa(+d.n); if (m) m.sucia = false; save(); closeDlg(); toast(`Mesa ${d.n} libre y lista`); render(); },
+  limpia: d => { const m = mesa(+d.n); if (m) m.sucia = false; logMov('pedido', `Dejó limpia la Mesa ${d.n}`); save(); closeDlg(); toast(`Mesa ${d.n} libre y lista`); render(); },
   pedir: d => { const back = curTab() || 'mesas'; newDraft({type:'mesa', mesa:+d.n}, back); go('pedido'); if (d.focus) requestAnimationFrame(() => $('#sec-bebidas')?.scrollIntoView({behavior:'smooth', block:'start'})); },
   nuevo: d => { newDraft({type:d.type, nombre:'', tel:'', dir:''}, curTab()); go('pedido'); },
   cancelDraft: () => { const b = ui.draft?.back || tabsOf(ui.role)[0]; ui.draft = null; go(b); },
@@ -1746,12 +2142,12 @@ const A = {
   noteOpen: d => { ui.notes[d.u] = true; render(); requestAnimationFrame(() => $(`[data-i="note"][data-u="${d.u}"]`)?.focus()); },
   toResumen: () => $('#resumen')?.scrollIntoView({behavior:'smooth', block:'start'}),
   send: () => sendDraft(),
-  servido: d => { const o = S.orders.find(x => x.id === d.id); if (!o) return; o.status = 'servido'; o.tServ = Date.now(); liberar(o); save(); closeDlg(); toast(o.dest.type === 'mesa' ? `Mesa ${o.dest.mesa}: servido` : 'Pedido entregado'); render(); },
+  servido: d => { const o = S.orders.find(x => x.id === d.id); if (!o) return; o.status = 'servido'; o.tServ = Date.now(); liberar(o); logMov('pedido', `Entregó el pedido #${o.n} · ${destLabel(o.dest)}`); save(); closeDlg(); toast(o.dest.type === 'mesa' ? `Mesa ${o.dest.mesa}: servido` : 'Pedido entregado'); render(); },
   visto: d => { const o = S.orders.find(x => x.id === d.id); if (o) o.visto = true; save(); render(); },
-  accept: d => { const o = S.orders.find(x => x.id === d.id); if (!o || o.status !== 'por_aprobar') return; accept(o, !!d.print); save(); ui.rej = null; toast(`Pedido #${o.n} ${o.status === 'en_cocina' ? 'enviado a cocina' : 'aceptado: avisa al mozo que recoja la bebida'}`); render(); },
+  accept: d => { const o = S.orders.find(x => x.id === d.id); if (!o || o.status !== 'por_aprobar' || cajaCerrada()) return; accept(o, !!d.print); logMov('pedido', `Aceptó el pedido #${o.n} · ${destLabel(o.dest)}`); save(); ui.rej = null; toast(`Pedido #${o.n} ${o.status === 'en_cocina' ? 'enviado a cocina' : 'aceptado: avisa al mozo que recoja la bebida'}`); render(); },
   rej: d => { ui.rej = ui.rej === d.id ? null : d.id; render(); },
-  rejOk: d => { const o = S.orders.find(x => x.id === d.id); if (!o) return; o.status = 'rechazado'; o.motivo = d.r; o.visto = false; ui.rej = null; save(); toast(`Pedido #${o.n} rechazado. El mozo verá el motivo.`); render(); },
-  listo: d => { const o = S.orders.find(x => x.id === d.id); if (!o) return; o.status = 'listo'; o.tListo = Date.now(); save(); toast(o.dest.type === 'mesa' ? `Aviso enviado: Mesa ${o.dest.mesa} lista` : `#${o.n} listo para entregar`); render(); },
+  rejOk: d => { const o = S.orders.find(x => x.id === d.id); if (!o) return; o.status = 'rechazado'; o.motivo = d.r; o.visto = false; ui.rej = null; logMov('rechazo', `Rechazó el pedido #${o.n}: ${d.r}`); save(); toast(`Pedido #${o.n} rechazado. El mozo verá el motivo.`); render(); },
+  listo: d => { const o = S.orders.find(x => x.id === d.id); if (!o) return; o.status = 'listo'; o.tListo = Date.now(); logMov('pedido', `Marcó listo el pedido #${o.n} · ${destLabel(o.dest)}`); save(); toast(o.dest.type === 'mesa' ? `Aviso enviado: Mesa ${o.dest.mesa} lista` : `#${o.n} listo para entregar`); render(); },
   print: d => { const o = S.orders.find(x => x.id === d.id); if (o) printTicket(o, 'cocina'); },
   cobrar: d => { ui.pay = {key:d.k, metodo:'efectivo', recibido:'', codigo:'', foto:null}; openDlg({kind:'pay'}); setTimeout(() => $('#recibido')?.focus(), 80); },
   metodo: d => { ui.pay.metodo = d.m; renderDlg(); },
@@ -1762,9 +2158,10 @@ const A = {
   rpQ: d => { ui.rapida.q = Math.max(1, ui.rapida.q + +d.d); render(); },
   rpDest: d => { ui.rapida.dest = +d.n; render(); },
   rpGo: () => {
-    const r = ui.rapida, b = it(S, r.id); if (!b.id || r.dest == null) return;
+    const r = ui.rapida, b = it(S, r.id); if (!b.id || r.dest == null || cajaCerrada()) return;
     const dest = r.dest ? {type:'mesa', mesa:r.dest} : {type:'llevar', nombre:'Venta directa'};
-    const o = {id:'o' + (++S.seq), n:S.seq, dest, items:[{u:uid(), k:'beb', id:b.id, n:b.n, d:'', p:b.p, q:r.q, note:''}], vasos:0, taper:0, by:'caja', quien:ROLES[ui.role].who, t:Date.now(), status:'servido', paid:false, closed:false, tAcept:Date.now()};
+    const o = {id:'o' + (++S.seq), n:S.seq, dest, items:[{u:uid(), k:'beb', id:b.id, n:b.n, d:'', p:b.p, q:r.q, note:''}], vasos:0, taper:0, by:'caja', quien:yo().nombre, t:Date.now(), status:'servido', paid:false, closed:false, tAcept:Date.now(), uid:ui.user};
+    logMov('pedido', `Venta rápida: ${r.q} × ${b.n}`);
     if (b.stock != null) b.stock = Math.max(0, b.stock - r.q);
     S.orders.push(o); save(); ui.rapida = {id:null, q:1, dest:null};
     if (dest.type === 'mesa') { toast(`Se sumó ${r.q} × ${b.n} a la Mesa ${dest.mesa}`); render(); } else { render(); A.cobrar({k:o.id}); }
@@ -1772,14 +2169,32 @@ const A = {
   toggleOk: d => {
     const x = S.menu[d.l].find(i => i.id === d.id); if (!x) return;
     if (x.stock === 0) { toast('Sin stock: súmale unidades con el botón +.', 'err'); return; }
-    x.ok = !x.ok; save(); toast(x.ok ? `${x.n}: ya hay` : `${x.n}: agotado`); render();
+    x.ok = !x.ok; logMov('ajuste', `Marcó ${x.n} como ${x.ok ? 'disponible' : 'agotado'}`); save(); toast(x.ok ? `${x.n}: ya hay` : `${x.n}: agotado`); render();
   },
-  stock: d => { const x = it(S, d.id); if (x.stock == null) return; x.stock = Math.max(0, x.stock + +d.d); if (x.stock > 0) x.ok = true; save(); render(); },
+  stock: d => { const x = it(S, d.id); if (x.stock == null) return; x.stock = Math.max(0, x.stock + +d.d); if (x.stock > 0) x.ok = true; logMov('ajuste', `Stock de ${x.n}: ${x.stock}`); save(); render(); },
   jump: d => $('#' + d.to)?.scrollIntoView({behavior:'smooth', block:'start'}),
-  del: d => { S.menu[d.l].splice(+d.i, 1); save(); render(); },
-  addItem: d => { const i = $('#new-' + d.l), v = i.value.trim(); if (!v) return i.focus(); const x = {id:d.l[0] + uid(), n:v, ok:true}; if (d.l === 'carta' || d.l === 'bebidas') x.p = 0; if (d.l === 'bebidas') x.stock = null; S.menu[d.l].push(x); save(); render(); toast(x.p === 0 ? `${v} agregado. Ponle el precio y una foto.` : `${v} agregado.`); },
+  del: d => { const [x] = S.menu[d.l].splice(+d.i, 1); logMov('ajuste', `Quitó ${x.n} de la carta`); save(); render(); },
+  addItem: d => { const i = $('#new-' + d.l), v = i.value.trim(); if (!v) return i.focus(); const x = {id:d.l[0] + uid(), n:v, ok:true}; if (d.l === 'carta' || d.l === 'bebidas') x.p = 0; if (d.l === 'bebidas') x.stock = null; S.menu[d.l].push(x); logMov('ajuste', `Agregó ${v} a la carta`); save(); render(); toast(x.p === 0 ? `${v} agregado. Ponle el precio y una foto.` : `${v} agregado.`); },
   reset: () => { if (!confirm('¿Reiniciar el prototipo? Se borran los pedidos, cobros y cambios del croquis que probaste.')) return; S = seed(); save(); render(); toast('Datos de ejemplo cargados de nuevo'); },
   testPrint: () => printTicket(null, 'prueba'),
+  abrirCaja: () => {
+    if (ui.role !== 'gerente' || S.caja.actual) return;
+    const f = num(ui.fondo);
+    if (isNaN(f) || f < 0) return toast('Escribe con cuánto efectivo empieza (puede ser 0).', 'err');
+    S.caja.actual = {id:uid(), abre:Date.now(), fondo:f, por:yo().nombre}; ui.fondo = ''; logMov('caja', `Abrió la caja con ${money(f)}`); save(); render(); toast('Caja abierta. ¡Buen día de ventas!');
+  },
+  cerrarCaja: () => {
+    const t = S.caja.actual, v = num(ui.contado);
+    if (ui.role !== 'gerente' || !t || isNaN(v) || v < 0) return;
+    const pend = accounts(), esperan = S.orders.filter(o => o.status === 'por_aprobar').length;
+    const faltan = (pend.length ? `\n• ${pend.length} cuenta(s) sin cobrar` : '') + (esperan ? `\n• ${esperan} pedido(s) sin aceptar` : '');
+    if (!confirm('¿Cerrar la caja del día?' + (faltan ? '\n\nOjo, todavía hay:' + faltan : ''))) return;
+    const cierre = {...t, cierra:Date.now(), contado:v, nota:(ui.notaCierre || '').trim(), pendiente:pend.reduce((a, x) => a + x.total, 0)};
+    const D = datosTurno(cierre); cierre.total = D.total; cierre.esperado = D.esperado;
+    S.caja.historial.push(cierre); S.caja.actual = null; ui.contado = ui.notaCierre = ''; logMov('caja', `Cerró la caja · vendido ${money(cierre.total)} · ${difTxt(v - cierre.esperado)}`); save(); render(); toast('Caja cerrada'); printReporte(cierre);
+  },
+  reporte: d => { if (ui.role !== 'gerente') return; const t = [S.caja.actual, ...S.caja.historial].find(x => x && x.id === d.id); if (t) printReporte(t); },
+  irTurno: () => go('turno'),
   verFoto: d => { const p = S.pagos.find(x => x.id === d.id); if (p) openDlg({kind:'foto', src:p.foto}); },
   // Editor de croquis
   edAdd: d => {
@@ -1805,6 +2220,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-a]')) { e.preventDefault(); A[e.target.dataset.a]?.(e.target.dataset, e.target, e); }
+  if (e.key === 'Enter' && e.target.id === 'fondo') A.abrirCaja();
   if (e.key === 'Enter' && e.target.id?.startsWith('new-')) A.addItem({l:e.target.id.slice(4)});
   if (e.key === 'Enter' && e.target.id === 'find') { const a = accounts().find(x => x.dest.type === 'mesa' && String(x.dest.mesa) === ui.find.trim()); if (a) A.cobrar({k:a.key}); }
   if ((e.key === 'Delete' || e.key === 'Backspace') && ui.tab === 'croquis' && ui.ed.sel && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) A.edDel();
@@ -1832,6 +2248,9 @@ document.addEventListener('input', e => {
   if (k === 'note') { const l = ui.draft?.items.find(x => x.u === t.dataset.u); if (l) l.note = t.value; }
   else if (k?.startsWith('dest.')) ui.draft.dest[k.slice(5)] = t.value;
   else if (k === 'recibido') { ui.pay.recibido = t.value; updPay(); }
+  else if (k === 'fondo') ui.fondo = t.value;
+  else if (k === 'contado') { ui.contado = t.value; difCierre(); }
+  else if (k === 'notaCierre') ui.notaCierre = t.value;
   else if (k === 'codigo') { ui.pay.codigo = t.value; updPay(); }
   else if (k === 'pzq') { ui.pzq = t.value; filterBoard(); }
   else if (k === 'pq') { ui.pq = t.value; filterProds(); }
@@ -1858,8 +2277,260 @@ document.addEventListener('change', e => {
   let v = t.type === 'checkbox' ? t.checked : t.value;
   if (t.dataset.num) { v = String(v).trim() === '' && t.dataset.null ? null : parseFloat(String(v).replace(',', '.')); if (v !== null && isNaN(v)) return toast('Escribe un número válido.', 'err'); }
   const parts = p.split('.'); let o = S; parts.slice(0, -1).forEach(k => o = o[k]); o[parts.at(-1)] = v;
+  logMov('ajuste', parts[0] === 'menu' ? `Cambió ${({n:'el nombre', p:'el precio', ok:'la disponibilidad'})[parts.at(-1)] || 'un dato'} de ${o.n}: ${v}` : `Cambió el ajuste «${parts.at(-1)}»`);
   save(); if (t.type === 'checkbox' || p === 'settings.nombre' || /^settings\.precio/.test(p)) render(); else if (/^menu\..*\.p$/.test(p)) { const pv = $('#tk-prev'); if (pv) pv.innerHTML = demoTicket(); } toast('Guardado');
 });
+
+/* =================== CUENTAS, PERFIL Y MOVIMIENTOS =================== */
+const yo = () => S.users.find(u => u.id === ui.user);
+function logMov(tipo, txt) {
+  const u = yo(); if (!u) return;
+  S.log.push({id:uid(), t:Date.now(), u:u.id, quien:u.nombre, rol:u.rol, tipo, txt});
+  if (S.log.length > 3000) S.log.splice(0, S.log.length - 3000);
+}
+const avatar = (u, cls = '') => `<span class="av ${cls}">${u.foto ? `<img src="${u.foto}" alt="">` : esc(u.nombre.trim().charAt(0).toUpperCase())}</span>`;
+const hoy0 = () => new Date().setHours(0, 0, 0, 0);
+const LOG_IC = {pedido:'note', cobro:'cash', rechazo:'x', caja:'sun', sesion:'logout', ajuste:'sliders'};
+const feed = (l, conNombre = true) => `<ul class="feed">${l.map(m => `<li class="${m.tipo}"><time>${hora(m.t)}</time><span class="dot">${ic(LOG_IC[m.tipo] || 'check')}</span><p>${conNombre ? `<b>${esc(m.quien)} · ${ROLES[m.rol]?.l || ''}</b>` : ''}${esc(m.txt)}</p></li>`).join('')}</ul>`;
+
+function vLogin() {
+  const demos = DEMO.filter(d => S.users.some(u => u.id === d.id && u.activo && u.clave === hash(d.demo)));
+  return `<div class="login">
+    <section class="sunside">
+      <div style="position:relative;display:flex;align-items:center;gap:10px">${bizMark()}<b style="font-size:18px">${esc(S.settings.nombre)}</b></div>
+      <div class="body"><p class="hi">${saludo()}</p><p class="name">Que hoy salgan muchos platos.</p><p class="date">${hoyTxt()}</p></div>
+    </section>
+    <section class="roles-side">
+      <div class="login-top"><button class="btn sm" data-a="theme">${ic(isDark() ? 'sun' : 'moon')}${themeLabel()}</button></div>
+      <h1>Entra con tu cuenta</h1>
+      <p class="intro">Cada cuenta ve solo lo que necesita para su trabajo.</p>
+      <div class="entrar">
+        <label class="fld"><span>Usuario</span><input class="in" id="l-user" autocomplete="username" autocapitalize="none"></label>
+        <label class="fld"><span>Contraseña</span><input class="in" id="l-pass" type="password" autocomplete="current-password"></label>
+        <button class="btn pri lg block" data-a="entrar">Entrar ${ic('next')}</button>
+      </div>
+      ${demos.length ? `<p class="hint" style="margin-top:18px">Cuentas de prueba: toca una para entrar.</p><div class="demo-users">${demos.map(d => { const R = ROLES[d.rol]; return `<button data-a="demo" data-u="${d.id}"><span class="ri" style="background:${R.tint[0]};color:${R.tint[1]}">${ic(R.ic)}</span>${R.l}</button>`; }).join('')}</div>` : ''}
+      <a class="marca" href="https://github.com/JaredStudios" target="_blank" rel="noopener" aria-label="Hecho por Jared Manzana"><img src="../marca/logo-${isDark() ? 'oscuro' : 'claro'}.svg" alt="Jared Manzana"></a>
+    </section></div>`;
+}
+function entrar(u) {
+  ui.user = u.id; ui.role = u.rol; ui.tab = tabsOf(u.rol)[0]; ui.draft = null; ui.open = {}; ui.anim = true;
+  sessionStorage.setItem('uid2', u.id); sessionStorage.setItem('tab2', ui.tab);
+  logMov('sesion', 'Entró al sistema'); save(); render(); scrollTo(0, 0);
+}
+
+function navGroups() {
+  return ROLES[ui.role].groups.map(([g, ts], i) => {
+    if (!g || !i) return (g ? `<div class="grp">${g}</div>` : '') + ts.map(tabBtn).join('');
+    const open = ui.open[g] ?? ts.includes(curTab()), n = ts.reduce((a, t) => a + badge(t), 0);
+    return `<button class="grp-btn" data-a="grupo" data-g="${g}" aria-expanded="${open}">${ic('next')}<span>${g}</span>${n ? `<b class="bdg" aria-label="${n} pendientes">${n}</b>` : ''}</button><div class="grp-body${open ? ' open' : ''}"><div>${ts.map(tabBtn).join('')}</div></div>`;
+  }).join('');
+}
+function vNav() {
+  const R = ROLES[ui.role], all = tabsOf(ui.role), rest = all.filter(t => !R.mob.includes(t));
+  const mob = R.mob.map(tabBtn).join('') + (rest.length ? `<button class="tab${rest.includes(curTab()) ? ' on' : ''}" data-a="more">${ic('more')}<span>Más</span>${rest.some(t => badge(t)) ? '<b class="bdg" aria-label="Hay pendientes">!</b>' : ''}</button>` : '');
+  return `<nav class="nav" aria-label="Secciones">
+    <div class="biz">${bizMark()}<div><span>${esc(S.settings.nombre)}</span><small>${R.l} · ${esc(yo().nombre)}</small></div></div>
+    <div class="tabs desk-tabs">${navGroups()}</div>
+    <div class="tabs mob-tabs">${mob}</div>
+    ${navScene()}
+  </nav>`;
+}
+function vMore() {
+  return `<div class="dlg"><div class="dlg-h"><div class="grow"><h2 id="dlg-title">Todas las secciones</h2><p>${ROLES[ui.role].l} · ${esc(yo().nombre)}</p></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
+    <div class="dlg-b more-list">${navGroups()}</div></div>`;
+}
+const topbar = () => { const u = yo(); return `<div class="topbar"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil">${avatar(u)}<span><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span></button></div>`; };
+
+function vPerfil() {
+  const u = yo(), d0 = hoy0();
+  const tomados = S.orders.filter(o => o.uid === u.id && o.t >= d0), cobros = S.pagos.filter(p => p.por === u.id && p.t >= d0);
+  const movs = S.log.filter(m => m.u === u.id && m.t >= d0).reverse();
+  const stats = u.rol === 'mozo'
+    ? [[tomados.length, 'Pedidos que tomé'], [new Set(tomados.filter(o => o.dest.type === 'mesa').map(o => o.dest.mesa)).size, 'Mesas atendidas'], [money(tomados.reduce((a, o) => a + calc(o).total, 0)), 'En pedidos'], [movs.length, 'Movimientos']]
+    : [[cobros.length, 'Cuentas que cobré'], [money(cobros.reduce((a, p) => a + p.total, 0)), 'Cobrado por mí'], [tomados.length, 'Pedidos registrados'], [movs.length, 'Movimientos']];
+  return `<div class="dlg"><div class="dlg-h"><div class="grow"><h2 id="dlg-title">Mi cuenta</h2></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
+  <div class="dlg-b">
+    <div class="perfil-top">${avatar(u, 'xl')}<div><b>${esc(u.nombre)}</b><br><span class="muted">${ROLES[u.rol].l} · @${esc(u.usuario)}</span></div>
+      <label class="btn sm">${ic('camera')}Cambiar foto<input type="file" accept="image/*" class="sr" data-foto-perfil="1"></label></div>
+    <div class="p-row"><span>Modo oscuro</span><label class="sw"><input type="checkbox" data-tema="1" ${isDark() ? 'checked' : ''} aria-label="Modo oscuro"></label></div>
+    <details class="p-det" open><summary>Mi día de trabajo</summary><div class="p-stats">${stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+      ${movs.length ? feed(movs.slice(0, 8), false) : '<p class="hint">Todavía no hay movimientos hoy.</p>'}</details>
+    <details class="p-det"><summary>Cambiar contraseña</summary><div style="margin-top:10px"><label class="fld"><span>Contraseña actual</span><input class="in" type="password" id="p-old" autocomplete="current-password"></label><label class="fld"><span>Nueva contraseña</span><input class="in" type="password" id="p-new" autocomplete="new-password"></label><button class="btn" data-a="cambiarClave">Guardar contraseña</button></div></details>
+  </div><div class="dlg-f"><button class="btn danger" data-a="logout">${ic('logout')}Cerrar sesión</button></div></div>`;
+}
+
+V.equipo = () => hdr('Equipo', 'Crea una cuenta para cada persona. Así sabes quién hizo cada cosa.')
+  + `<section class="block card"><h2>Nueva cuenta</h2><div class="fields">
+      <label class="fld"><span>Nombre</span><input class="in" id="n-nombre" placeholder="Ej. María" autocomplete="off"></label>
+      <label class="fld"><span>Usuario para entrar</span><input class="in" id="n-user" placeholder="Ej. maria" autocomplete="off" autocapitalize="none"></label>
+      <label class="fld"><span>Contraseña</span><input class="in" id="n-pass" type="password" placeholder="Mínimo 4 caracteres" autocomplete="new-password"></label>
+      <label class="fld"><span>Puesto</span><select class="in" id="n-rol">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}">${r.l}</option>`).join('')}</select></label></div>
+    <button class="btn pri" data-a="crearCuenta">${ic('plus')}Crear cuenta</button></section>
+  <div class="team">${S.users.map(u => `<article class="card member${u.activo ? '' : ' off'}"><div class="member-h">${avatar(u)}<div><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l} · @${esc(u.usuario)}</small></div></div>
+    <div class="actions" style="margin:0"><button class="btn sm" data-a="verMovs" data-u="${u.id}">${ic('search')}Ver movimientos</button>${u.id === ui.user ? '<span class="hint">Eres tú</span>' : `<button class="btn sm" data-a="claveDe" data-u="${u.id}">Nueva contraseña</button><button class="btn sm ${u.activo ? 'danger' : 'sea'}" data-a="activar" data-u="${u.id}">${u.activo ? 'Desactivar' : 'Activar'}</button>`}</div></article>`).join('')}</div>`;
+
+const isoDia = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+V.movimientos = () => {
+  const dia = ui.movDia || isoDia(Date.now()), quien = ui.movU || '';
+  const l = S.log.filter(m => isoDia(m.t) === dia && (!quien || m.u === quien)).reverse();
+  return hdr('Movimientos', 'Todo lo que hizo cada persona y a qué hora.')
+    + `<div class="filtros"><div class="chips"><button class="chip${quien ? '' : ' on'}" data-a="movU" data-u="">Todos</button>${S.users.map(u => `<button class="chip${quien === u.id ? ' on' : ''}" data-a="movU" data-u="${u.id}">${esc(u.nombre)}</button>`).join('')}</div>
+      <label><span class="sr">Día</span><input class="in" type="date" data-mov-dia="1" value="${dia}" max="${isoDia(Date.now())}"></label></div>`
+    + (l.length ? `<div class="card">${feed(l)}</div>` : empty('Sin movimientos ese día', 'Cuando alguien tome un pedido, cobre o cambie algo, aparecerá aquí.'));
+};
+
+/* =================== REGISTRO DE VENTAS =================== */
+const TIPOS = {mesa:'En mesa', llevar:'Para llevar', delivery:'Delivery', directa:'Venta directa'};
+const tipoDe = p => p.tipo || (String(p.dest).startsWith('Mesa') ? 'mesa' : String(p.dest).startsWith('Delivery') ? 'delivery' : String(p.dest).includes('directa') ? 'directa' : 'llevar');
+function rango(per, off) {
+  const a = new Date(); a.setHours(0, 0, 0, 0);
+  if (per === 'dia') a.setDate(a.getDate() + off);
+  if (per === 'semana') a.setDate(a.getDate() - (a.getDay() + 6) % 7 + 7 * off);
+  if (per === 'mes') { a.setDate(1); a.setMonth(a.getMonth() + off); }
+  const b = new Date(a);
+  if (per === 'mes') b.setMonth(b.getMonth() + 1); else b.setDate(b.getDate() + (per === 'dia' ? 1 : 7));
+  return [+a, +b];
+}
+const entre = (a, b) => S.pagos.filter(p => p.t >= a && p.t < b);
+const suma = l => l.reduce((a, p) => a + p.total, 0);
+function delta(c, p) {
+  if (!p) return '<i class="delta">sin datos antes</i>';
+  const x = Math.round((c - p) / p * 100);
+  return `<i class="delta ${x > 0 ? 'up' : x < 0 ? 'down' : ''}">${x > 0 ? '▲' : x < 0 ? '▼' : '='} ${Math.abs(x)}%</i>`;
+}
+function ranking(l, esBebida) {
+  const m = {};
+  l.forEach(p => (p.items || []).filter(i => (i.k === 'beb') === esBebida).forEach(i => { m[i.n] ||= {q:0, t:0}; m[i.n].q += i.q; m[i.n].t += i.p * i.q; }));
+  return Object.entries(m).sort((a, b) => b[1].q - a[1].q);
+}
+const hbars = rows => { const max = Math.max(...rows.map(r => r[1]), 1); return rows.length ? rows.map(([n, v, txt]) => `<div class="hbar" data-tip="${esc(n)}\n${esc(txt)}"><span>${esc(n)}</span><b>${esc(txt)}</b><span class="track"><i style="--w:${v / max * 100}%"></i></span></div>`).join('') : '<p class="hint" style="margin-top:10px">Aún no hay datos en este periodo.</p>'; };
+function columnas(datos, conPrevio) {
+  const max = Math.max(...datos.map(d => Math.max(d.v, d.p || 0)), 1), top = Math.max(...datos.map(d => d.v));
+  return `<div class="cols${datos.length > 10 ? ' many' : ''}">${datos.map(d => `<div class="col${conPrevio ? '' : ' solo'}" data-tip="${esc(d.tip)}">${conPrevio ? `<i class="prev" style="--h:${d.p / max * 100}%"></i>` : ''}<i style="--h:${d.v / max * 100}%"></i>${!conPrevio && d.v === top && top ? `<em style="--h:${d.v / max * 100}%">${d.txt}</em>` : ''}<span>${d.l}</span></div>`).join('')}</div>`;
+}
+V.ventas = () => {
+  const per = ui.per || 'semana', off = ui.off || 0;
+  const [a, b] = rango(per, off), [pa, pb] = rango(per, off - 1);
+  // Si el periodo va a medias, se compara contra el mismo tramo del anterior
+  const corte = off === 0 ? Math.min(pb, pa + (Date.now() - a)) : pb;
+  const L = entre(a, b), P = entre(pa, corte), todoPrev = entre(pa, pb);
+  const NOMBRE = {dia:['ayer', 'Hoy'], semana:['la semana anterior', 'Esta semana'], mes:['el mes anterior', 'Este mes']}[per];
+  const f = (t, o) => new Date(t).toLocaleDateString('es-PE', o);
+  const titulo = per === 'dia' ? f(a, {weekday:'long', day:'numeric', month:'long'}) : per === 'mes' ? f(a, {month:'long', year:'numeric'}) : `Del ${f(a, {day:'numeric', month:'short'})} al ${f(b - 1, {day:'numeric', month:'short'})}`;
+  const tot = suma(L), totP = suma(P), prom = L.length ? tot / L.length : 0, promP = P.length ? totP / P.length : 0;
+  const gente = l => l.reduce((s, p) => s + (p.personas || 0), 0);
+
+  let datos;
+  const punto = (l, tip, ini, fin, pini, pfin) => { const c = L.filter(p => ini(p.t) && fin(p.t)), q = todoPrev.filter(p => pini(p.t) && pfin(p.t));
+    return {l, v:suma(c), p:suma(q), tip:`${tip}\n${money(suma(c))} · ${c.length} ventas\nAntes: ${money(suma(q))}`}; };
+  if (per === 'dia') datos = Array.from({length:13}, (_, i) => { const h = i + 11, en = t => { const x = new Date(t).getHours(); return i === 0 ? x <= h : i === 12 ? x >= h : x === h; };
+    return punto(h + 'h', `${h}:00`, en, () => true, en, () => true); });
+  else {
+    const n = per === 'semana' ? 7 : new Date(b - 1).getDate();
+    datos = Array.from({length:n}, (_, i) => { const d = new Date(a); d.setDate(d.getDate() + i); const q = new Date(pa); q.setDate(q.getDate() + i);
+      const mismo = x => t => new Date(t).toDateString() === x.toDateString();
+      return punto(per === 'semana' ? ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i] : i + 1, f(+d, {weekday:'long', day:'numeric', month:'short'}), mismo(d), () => true, mismo(q), () => true); });
+  }
+
+  const porTipo = Object.entries(TIPOS).map(([k, n]) => { const c = L.filter(p => tipoDe(p) === k), q = P.filter(p => tipoDe(p) === k); return {n, c:c.length, t:suma(c), q:suma(q)}; }).filter(x => x.c || x.q);
+  const bebidas = ranking(L, true), platos = ranking(L, false);
+  const mesasL = L.filter(p => p.personas);
+  const grupos = [['Solo 1', x => x === 1], ['En pareja', x => x === 2], ['3 o 4', x => x === 3 || x === 4], ['5 o más', x => x >= 5]].map(([l, en]) => { const n = mesasL.filter(p => en(p.personas)).length; return {l, v:n, txt:Math.round(n / (mesasL.length || 1) * 100) + '%', tip:`${l}\n${n} mesas`}; });
+  const grupoTop = [...grupos].sort((x, y) => y.v - x.v)[0];
+  const horas = {}; L.forEach(p => { const h = new Date(p.t).getHours(); horas[h] = (horas[h] || 0) + 1; });
+  const hh = Object.keys(horas).map(Number).sort((x, y) => x - y);
+  const pico = [...hh].sort((x, y) => horas[y] - horas[x])[0];
+  const porHora = hh.map(h => ({l:h + 'h', v:horas[h], txt:horas[h], tip:`${h}:00 a ${h}:59\n${horas[h]} ventas`}));
+  const ocho = entre(Date.now() - 56 * 864e5, hoy0());
+  const semana = [1, 2, 3, 4, 5, 6, 0].map((d, i) => { const c = ocho.filter(p => new Date(p.t).getDay() === d), v = Math.round(suma(c) / 8); return {l:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i], v, txt:'S/ ' + v, tip:`Promedio: ${money(v)}`}; });
+  const metodos = Object.keys(MET).map(k => { const c = L.filter(p => p.metodo === k); return [MET[k], suma(c), `${money(suma(c))} · ${c.length}`]; }).sort((x, y) => y[1] - x[1]);
+  const kpi = (l, v, d, cls = '') => `<div class="card kpi ${cls}"><span>${l}</span><b class="money">${v}</b>${d}</div>`;
+  const lista = [...L].sort((x, y) => y.t - x.t), ver = ui.vmas || 15;
+
+  return hdr('Registro de ventas', `${titulo.charAt(0).toUpperCase() + titulo.slice(1)} · comparado con ${NOMBRE[0]}${off === 0 ? ' a esta misma altura' : ''}`)
+    + `<div class="filtros"><div class="seg" role="group">${[['dia','Día'],['semana','Semana'],['mes','Mes']].map(([k, l]) => `<button class="${per === k ? 'on' : ''}" data-a="per" data-p="${k}">${l}</button>`).join('')}</div>
+      <div style="display:flex;gap:8px"><button class="btn icon" data-a="perMover" data-d="-1" aria-label="Periodo anterior">${ic('back')}</button><button class="btn" data-a="perHoy" ${off ? '' : 'disabled'}>${NOMBRE[1]}</button><button class="btn icon" data-a="perMover" data-d="1" aria-label="Periodo siguiente" ${off ? '' : 'disabled'}>${ic('next')}</button></div></div>
+    <div class="kpis">${kpi('Total vendido', money(tot), delta(tot, totP), 'main-k')}${kpi('Ventas', L.length, delta(L.length, P.length))}${kpi('Promedio por venta', money(prom), delta(prom, promP))}${kpi('Personas en mesa', gente(L), delta(gente(L), gente(P)))}</div>
+    <div class="card tabla-x" style="margin-bottom:16px"><table class="ledger"><thead><tr><th>Tipo de venta</th><th class="r">Cantidad</th><th class="r">Generó</th><th class="r">Cambio</th></tr></thead>
+      <tbody>${porTipo.map(x => `<tr><td>${x.n}</td><td class="r">${x.c}</td><td class="r money">${money(x.t)}</td><td class="r">${delta(x.t, x.q)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No hubo ventas en este periodo.</td></tr>'}</tbody>
+      <tfoot><tr><td>Total</td><td class="r">${L.length}</td><td class="r money">${money(tot)}</td><td class="r">${delta(tot, totP)}</td></tr></tfoot></table></div>
+    <section class="card chart"><h2>${per === 'dia' ? 'Ventas por hora' : 'Ventas por día'}</h2><div class="legend"><span><i></i>Este periodo</span><span><i class="prev"></i>Anterior</span></div>${columnas(datos, true)}</section>
+    <h2 style="margin:26px 0 12px">A fondo</h2>
+    ${L.length ? `<div class="ideas"><div class="idea"><span>El plato estrella</span><b>${platos[0] ? esc(platos[0][0]) + ' · ' + platos[0][1].q + ' vendidos' : '—'}</b></div><div class="idea"><span>Hora más movida: ten todo listo antes</span><b>${pico != null ? `De ${pico}:00 a ${pico + 1}:00` : '—'}</b></div><div class="idea"><span>Lo más común en mesa</span><b>${mesasL.length ? `${grupoTop.l} (${grupoTop.txt})` : '—'}</b></div></div>` : ''}
+    <div class="duo"><section class="card chart"><h2>Bebidas más vendidas</h2>${hbars(bebidas.slice(0, 6).map(([n, v]) => [n, v.q, `${v.q} · ${money(v.t)}`]))}</section>
+      <section class="card chart"><h2>Platos más vendidos</h2>${hbars(platos.slice(0, 6).map(([n, v]) => [n, v.q, `${v.q} · ${money(v.t)}`]))}</section></div>
+    <div class="duo"><section class="card chart"><h2>¿Cómo viene la gente?</h2><p class="hint">${mesasL.length ? `En promedio ${(gente(mesasL) / mesasL.length).toFixed(1)} personas por mesa.` : 'Aún no hay mesas en este periodo.'}</p>${columnas(grupos, false)}</section>
+      <section class="card chart"><h2>Horas con más gente</h2><p class="hint">Cantidad de ventas según la hora.</p>${porHora.length ? columnas(porHora, false) : ''}</section></div>
+    <div class="duo"><section class="card chart"><h2>Días más fuertes</h2><p class="hint">Venta promedio de las últimas 8 semanas.</p>${columnas(semana, false)}</section>
+      <section class="card chart"><h2>Cómo te pagan</h2>${hbars(L.length ? metodos : [])}</section></div>
+    <section class="sec"><h2>Todas las ventas <small class="muted">(${lista.length})</small></h2><div class="card tabla-x"><table class="ledger"><thead><tr><th>Fecha</th><th>Cuenta</th><th>Qué se vendió</th><th>Pago</th><th>Cobró</th><th class="r">Monto</th></tr></thead>
+      <tbody>${lista.slice(0, ver).map(p => `<tr><td style="white-space:nowrap">${f(p.t, {day:'2-digit', month:'2-digit'})} ${hora(p.t)}</td><td>${esc(p.dest)}</td><td>${(p.items || []).map(i => `${i.q}× ${esc(i.n)}`).join(', ') || '—'}</td><td>${MET[p.metodo]}</td><td>${esc(p.cajero || '—')}</td><td class="r money">${money(p.total)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No hubo ventas.</td></tr>'}</tbody></table></div>
+      ${lista.length > ver ? `<div class="actions"><button class="btn" data-a="vMas">Ver más ventas</button></div>` : ''}</section>`;
+};
+
+/* ----- Acciones nuevas ----- */
+Object.assign(A, {
+  entrar: () => {
+    const n = $('#l-user').value.trim().toLowerCase(), c = $('#l-pass').value;
+    const u = S.users.find(x => x.usuario === n && x.clave === hash(c));
+    if (!u) return toast('Usuario o contraseña incorrectos.', 'err');
+    if (!u.activo) return toast('Esa cuenta está desactivada.', 'err');
+    entrar(u);
+  },
+  demo: d => { const u = S.users.find(x => x.id === d.u); if (u?.activo) entrar(u); },
+  logout: () => { logMov('sesion', 'Cerró sesión'); save(); ui.role = ui.user = null; ui.draft = null; ui.anim = true; sessionStorage.removeItem('uid2'); closeDlg(); render(); scrollTo(0, 0); },
+  perfil: () => openDlg({kind:'perfil'}),
+  grupo: (d, b) => { const open = b.getAttribute('aria-expanded') !== 'true'; ui.open[d.g] = open; b.setAttribute('aria-expanded', open); b.nextElementSibling.classList.toggle('open', open); },
+  personas: d => { ui.draft.personas = +d.n; render(); },
+  cambiarClave: () => {
+    const u = yo(), a = $('#p-old').value, n = $('#p-new').value;
+    if (u.clave !== hash(a)) return toast('La contraseña actual no es esa.', 'err');
+    if (n.length < 4) return toast('La nueva debe tener al menos 4 caracteres.', 'err');
+    u.clave = hash(n); logMov('ajuste', 'Cambió su contraseña'); save(); renderDlg(); toast('Contraseña cambiada');
+  },
+  crearCuenta: () => {
+    if (ui.role !== 'gerente') return;
+    const nombre = $('#n-nombre').value.trim(), usuario = $('#n-user').value.trim().toLowerCase(), c = $('#n-pass').value, rol = $('#n-rol').value;
+    if (!nombre || !usuario) return toast('Falta el nombre o el usuario.', 'err');
+    if (S.users.some(u => u.usuario === usuario)) return toast('Ese usuario ya existe.', 'err');
+    if (c.length < 4) return toast('La contraseña debe tener al menos 4 caracteres.', 'err');
+    S.users.push({id:uid(), nombre, usuario, rol, clave:hash(c), activo:true});
+    logMov('ajuste', `Creó la cuenta de ${nombre} (${ROLES[rol].l})`); save(); render(); toast(`Cuenta de ${nombre} creada`);
+  },
+  claveDe: d => {
+    if (ui.role !== 'gerente') return;
+    const u = S.users.find(x => x.id === d.u), n = prompt(`Nueva contraseña para ${u.nombre}:`); if (n == null) return;
+    if (n.length < 4) return toast('Debe tener al menos 4 caracteres.', 'err');
+    u.clave = hash(n); logMov('ajuste', `Cambió la contraseña de ${u.nombre}`); save(); toast('Contraseña cambiada');
+  },
+  activar: d => { if (ui.role !== 'gerente' || d.u === ui.user) return; const u = S.users.find(x => x.id === d.u); u.activo = !u.activo; logMov('ajuste', `${u.activo ? 'Activó' : 'Desactivó'} la cuenta de ${u.nombre}`); save(); render(); },
+  verMovs: d => { ui.movU = d.u; ui.movDia = null; ui.anim = true; go('movimientos'); },
+  movU: d => { ui.movU = d.u; render(); },
+  per: d => { ui.per = d.p; ui.off = 0; ui.vmas = 0; ui.anim = true; render(); },
+  perMover: d => { ui.off = Math.min(0, (ui.off || 0) + +d.d); ui.vmas = 0; ui.anim = true; render(); },
+  perHoy: () => { ui.off = 0; ui.anim = true; render(); },
+  vMas: () => { ui.vmas = (ui.vmas || 15) + 30; render(); },
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.tema) A.theme();
+  if (t.dataset.movDia && t.value) { ui.movDia = t.value; render(); }
+  if (t.dataset.fotoPerfil && t.files[0]) resizeImg(t.files[0], 240, url => { yo().foto = url; logMov('ajuste', 'Cambió su foto de perfil'); save(); render(); renderDlg(); toast('Foto actualizada'); });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && ['l-user', 'l-pass'].includes(e.target.id)) A.entrar(); });
+// Globo con el detalle al pasar (o tocar) un gráfico
+const tip = document.body.appendChild(Object.assign(document.createElement('div'), {id:'tip'}));
+function verTip(e) {
+  const el = e.target.closest?.('[data-tip]');
+  if (!el) { tip.style.display = 'none'; return; }
+  tip.textContent = el.dataset.tip; tip.style.display = 'block';
+  tip.style.left = Math.max(8, Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8)) + 'px';
+  tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 12) + 'px';
+}
+document.addEventListener('pointermove', verTip);
+document.addEventListener('pointerdown', verTip);
+addEventListener('scroll', () => tip.style.display = 'none', {passive:true});
 
 render();
 </script>
