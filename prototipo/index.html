@@ -794,8 +794,9 @@ details.p-det summary{cursor:pointer;font-weight:650}
 /* El croquis entra completo en la pantalla del ordenador */
 @media (min-width:901px){.floor-wrap .floor .plano{max-height:max(380px,calc(100dvh - 245px))}}
 .acc-foot .plano{width:78px;border-radius:8px}
-.nav{background:linear-gradient(180deg,#127F8C 0%,#0C6072 30%,#09465A 65%,#073547 100%);color:#D7EEEC;isolation:isolate}
-[data-theme=dark] .nav{background:linear-gradient(180deg,#10365A 0%,#0A2442 35%,#06162D 70%,#050F22 100%)}
+.nav{background:var(--marino);color:#D7EEEC;isolation:isolate}
+:root{--marino:linear-gradient(180deg,#17696B 0%,#12545A 32%,#0F3A41 70%,#0C3036 100%)}
+[data-theme=dark]{--marino:linear-gradient(180deg,#1B3A3C 0%,#142C2F 34%,#0E2023 70%,#0A1719 100%)}
 .nav-mar{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .nav-mar .rayos{position:absolute;inset:-5% -30% 30%;background:repeating-linear-gradient(104deg,transparent 0 34px,rgba(190,255,245,.11) 44px 58px,transparent 70px 96px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);animation:rayos 9s ease-in-out infinite alternate}
 [data-theme=dark] .nav-mar .rayos{opacity:.45}
@@ -804,11 +805,11 @@ details.p-det summary{cursor:pointer;font-weight:650}
 @keyframes burbuja{0%{translate:0 0;opacity:0}10%{opacity:.9}50%{translate:9px -50vh}90%{opacity:.6}100%{translate:-4px -103vh;opacity:0}}
 .pez{position:absolute;left:0;opacity:.62;animation:pez linear infinite}
 .pez svg,.medusa svg{display:block;width:100%}
-@keyframes pez{0%{translate:270px 0}25%{translate:190px -9px}50%{translate:110px 5px}75%{translate:35px -7px}100%{translate:-60px 0}}
+@keyframes pez{0%{translate:var(--ancho,270px) 0}25%{translate:calc(var(--ancho,270px)*.7) -9px}50%{translate:calc(var(--ancho,270px)*.4) 5px}75%{translate:calc(var(--ancho,270px)*.13) -7px}100%{translate:-60px 0}}
 .pez.vuelve{animation-name:pez-vuelve}
 .pez.vuelve svg{scale:-1 1}
-@keyframes pez-vuelve{0%{translate:-60px 0}50%{translate:105px -10px}100%{translate:270px 0}}
-.medusa{position:absolute;opacity:.7;filter:drop-shadow(0 0 7px rgba(160,230,255,.75));animation:medusa ease-in-out infinite}
+@keyframes pez-vuelve{0%{translate:-60px 0}50%{translate:calc(var(--ancho,270px)*.4) -10px}100%{translate:var(--ancho,270px) 0}}
+.medusa{position:absolute;opacity:.7;filter:drop-shadow(0 0 7px rgba(255,214,170,.55));animation:medusa ease-in-out infinite}
 @keyframes medusa{50%{translate:6px -22px;scale:.94 1.06}}
 .nav-scene{height:150px}
 .alga{transform-box:fill-box;transform-origin:50% 100%;animation:alga 4s ease-in-out infinite alternate}
@@ -817,6 +818,16 @@ details.p-det summary{cursor:pointer;font-weight:650}
 .nav .grp-btn:hover{background:rgba(255,255,255,.16)}
 .nav .biz small{color:#BDEBE4}
 @media (max-height:620px){.nav-scene{height:90px}}
+.dlg.mar{position:relative;isolation:isolate;overflow:hidden;background:var(--marino);color:#EAF7F5;--ancho:110vw}
+.dlg.mar .dlg-h{border-color:rgba(255,255,255,.14)}
+.dlg.mar .dlg-h p{color:#BDEBE4}
+.dlg.mar .dlg-h .btn{color:#fff}
+.dlg.mar .more-list .tab{color:#EAF7F5}
+.dlg.mar .more-list .tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.dlg.mar .more-list .tab.on{background:rgba(255,209,102,.2);color:#fff}
+.dlg.mar .more-list .tab.on .ic{color:var(--sun)}
+.dlg.mar .more-list .grp-btn{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dlg.mar .nav-scene{display:block;width:100%;height:86px;margin:0;flex:none}
 .ojo{position:relative;display:block}
 .ojo .in{width:100%;padding-right:52px}
 .ojo button{position:absolute;right:4px;top:50%;translate:0 -50%;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:10px;background:none;color:var(--muted)}
@@ -1132,13 +1143,13 @@ function navScene() {
   const alga = (x, h, c, d) => `<path class="alga" style="animation-delay:-${d}s" d="M${x} 150c-12-${h * .3} 12-${h * .5} 0-${h * .75}s4-${h * .2} 2-${h * .25}c10 ${h * .2}-2 ${h * .3} 6 ${h * .5}s-4 ${h * .35} 0 ${h * .5}z" fill="${c}"/>`;
   const coral = (x, y, e, c) => `<g transform="translate(${x} ${y}) scale(${e})" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"><path d="M0 0V-34M0-12q-16-2-16-20M0-20q15-2 15-18M-16-24q-8 0-9-9"/></g>`;
   return `<svg class="nav-scene" viewBox="0 0 248 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    ${alga(18, 104, n ? '#17675F' : '#2FB39A', 0)}${alga(34, 70, n ? '#1D7C6B' : '#57CDA8', 1.4)}${alga(218, 118, n ? '#17675F' : '#2FB39A', .7)}${alga(234, 78, n ? '#1D7C6B' : '#57CDA8', 2.1)}
-    ${coral(62, 134, 1.05, n ? '#B4567F' : '#FF7A59')}${coral(180, 138, .8, n ? '#7A64C0' : '#FFB347')}
-    <path d="M0 128q34-13 76-5t92-4 80 3V150H0z" fill="${n ? '#4A4636' : '#EFD29B'}"/>
-    <path d="M0 141q50-8 112-2t136-5V150H0z" fill="${n ? '#37342A' : '#DDBB7F'}"/>
-    <path d="M122 126l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="${n ? '#D9708F' : '#F26B3A'}"/>
-    <path d="M88 138a11 11 0 0 1 22 0z" fill="${n ? '#8E86A8' : '#FFE3EA'}"/><path d="M99 128v10M92 131l4 7M106 131l-4 7" stroke="${n ? '#5F587A' : '#E79AAE'}" stroke-width="1.2"/>
-    <ellipse cx="158" cy="136" rx="14" ry="8" fill="${n ? '#26333A' : '#8FA6A5'}"/>
+    ${alga(18, 104, n ? '#1F5648' : '#2FA88F', 0)}${alga(34, 70, n ? '#2C6E5A' : '#5CC4A6', 1.4)}${alga(218, 118, n ? '#1F5648' : '#2FA88F', .7)}${alga(234, 78, n ? '#2C6E5A' : '#5CC4A6', 2.1)}
+    ${coral(62, 134, 1.05, n ? '#B45B3F' : '#F26B3A')}${coral(180, 138, .8, n ? '#B58A3F' : '#FFB347')}
+    <path d="M0 128q34-13 76-5t92-4 80 3V150H0z" fill="${n ? '#3D3A29' : '#EFD29B'}"/>
+    <path d="M0 141q50-8 112-2t136-5V150H0z" fill="${n ? '#2E2C1F' : '#DDBB7F'}"/>
+    <path d="M122 126l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="${n ? '#D9774F' : '#F26B3A'}"/>
+    <path d="M88 138a11 11 0 0 1 22 0z" fill="${n ? '#A99C80' : '#FFE9D6'}"/><path d="M99 128v10M92 131l4 7M106 131l-4 7" stroke="${n ? '#6E6450' : '#E8A583'}" stroke-width="1.2"/>
+    <ellipse cx="158" cy="136" rx="14" ry="8" fill="${n ? '#27393A' : '#8FA6A5'}"/>
   </svg>`;
 }
 // Peces, burbujas y medusas. El retraso sale del reloj para que no «salten» al repintar.
@@ -1150,8 +1161,8 @@ function navMar() {
   const burbujas = [[14,9,11,0],[30,5,14,5],[52,7,9,2],[68,4,13,8],[83,10,16,3],[91,5,10,6],[42,4,17,11],[8,6,12,7]]
     .map(([x, d, dur, des]) => `<i class="burbuja" style="left:${x}%;width:${d}px;height:${d}px;${va(dur, des)}"></i>`).join('');
   return `<div class="nav-mar" aria-hidden="true"><b class="rayos"></b>${burbujas}
-    ${n ? medusa('#FF9EC4', 68, 52, 34, 7, 0) + medusa('#7FE7F0', 12, 67, 24, 9, 3) + pez('#5D8BD6', 44, 26, 26, 4) + pez('#9B7FE0', 74, 20, 32, 17, true)
-        : pez('#FF8A5B', 48, 34, 19, 2) + pez('#FFD166', 62, 25, 25, 13, true) + pez('#7FE0D0', 71, 19, 16, 7) + pez('#FF9EB5', 39, 17, 29, 21, true)}
+    ${n ? medusa('#F2A07B', 68, 52, 34, 7, 0) + medusa('#8FCFC8', 12, 67, 24, 9, 3) + pez('#4FA79B', 44, 26, 26, 4) + pez('#D9A55F', 74, 20, 32, 17, true)
+        : pez('#FF8A5B', 48, 34, 19, 2) + pez('#FFD166', 62, 25, 25, 13, true) + pez('#7FE0D0', 71, 19, 16, 7) + pez('#F7B08A', 39, 17, 29, 21, true)}
   </div>`;
 }
 function loginScene() {
@@ -2460,8 +2471,8 @@ function vNav() {
   </nav>`;
 }
 function vMore() {
-  return `<div class="dlg"><div class="dlg-h"><div class="grow"><h2 id="dlg-title">Todas las secciones</h2><p>${ROLES[ui.role].l} · ${esc(yo().nombre)}</p></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
-    <div class="dlg-b more-list">${navGroups()}</div></div>`;
+  return `<div class="dlg mar">${navMar()}<div class="dlg-h"><div class="grow"><h2 id="dlg-title">Todas las secciones</h2><p>${ROLES[ui.role].l} · ${esc(yo().nombre)}</p></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
+    <div class="dlg-b more-list">${navGroups()}</div>${navScene()}</div>`;
 }
 const topbar = () => { const u = yo(); return `<div class="topbar"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil"><span class="me-txt"><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span><span class="me-av">${avatar(u)}<i>${ic('next')}</i></span></button></div>`; };
 
