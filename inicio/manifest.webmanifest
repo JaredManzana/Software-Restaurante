@@ -1,0 +1,17 @@
+{
+  "name": "Oh La La",
+  "short_name": "Oh La La",
+  "description": "Degusta como te gusta. Pedidos, mesas y caja.",
+  "lang": "es-PE",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#21130c",
+  "theme_color": "#21130c",
+  "icons": [
+    {"src": "logo/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "logo/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "logo/app-recortable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

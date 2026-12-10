@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#202215">
+<meta name="theme-color" content="#21130c">
 <title>Inicio · Oh La La</title>
 <link rel="icon" href="logo/favicon-32.png?v=5" sizes="32x32" type="image/png">
 <link rel="icon" href="logo/icono.svg?v=5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo/apple-touch-icon.png?v=5">
+<link rel="apple-touch-icon" href="logo/app-iphone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oh La La">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
@@ -1281,6 +1285,11 @@ h1,h2.pz-h,.dlg-h h2,.roles-side h1{font-family:var(--titulo);font-weight:700;le
 [data-theme=dark] :is(.mesa,.num).st-limpiar{--lim-bg:#2F7280; --lim:#8ADAE5; --lim-tx:#F0FDFF}
 /* La olla de la esquina en el celular: grande y sin recuadro */
 .topbar .oh-top{width:68px;height:68px;border-radius:0;object-fit:contain;background:none;box-shadow:none}
+/* Botón para instalar la app: solo en la pantalla de entrada */
+#instalar{display:none;position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom));align-items:center;gap:10px;white-space:nowrap;padding:8px 20px 8px 8px;border:0;border-radius:999px;background:#ff7831;color:#2b1600;font:800 15px var(--font);box-shadow:0 12px 28px -8px rgba(0,0,0,.65)}
+#instalar img{width:36px;height:36px;border-radius:50%}
+body:has(.login) #instalar{display:flex}
+body:has(.login):has(#instalar) .login{padding-bottom:76px}
 </style>
 </head>
 <body>
@@ -1428,7 +1437,7 @@ const isDark = () => document.documentElement.dataset.theme === 'dark';
 function applyTheme() {
   const t = localStorage.getItem(THEME_KEY) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#081315' : '#0F3A41';
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#17110E' : '#F8EDCF';
 }
 applyTheme();
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (!localStorage.getItem(THEME_KEY)) { applyTheme(); render(); } });
@@ -2982,6 +2991,18 @@ if (!new URLSearchParams(location.search).has('demo')) cargando('Abriendo el sis
   const limite = setTimeout(sigue, 7000);
   ponScript(fuentes[0], sigue, sigue);
 })(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'https://unpkg.com/@supabase/supabase-js@2']);
+</script>
+<script>
+// App móvil: registra la app y ofrece instalarla desde la pantalla de entrada
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  document.getElementById('instalar')?.remove();
+  const b = Object.assign(document.createElement('button'), {id:'instalar', type:'button', innerHTML:'<img src="logo/app-192.png" alt="">Instalar la app'});
+  b.onclick = async () => { b.remove(); e.prompt(); };
+  document.body.appendChild(b);
+});
+addEventListener('appinstalled', () => document.getElementById('instalar')?.remove());
 </script>
 </body>
 </html>
