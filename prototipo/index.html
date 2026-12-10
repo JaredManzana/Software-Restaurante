@@ -583,7 +583,7 @@ table.ledger{width:100%;border-collapse:collapse;font-size:14.5px}
 .ctab.on em{background:var(--sun);color:#163238}
 .pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-items:start}
 .pcard{overflow:hidden;display:flex;flex-direction:column}
-.pcard .thumb{aspect-ratio:16/10;width:100%}
+.pcard .thumb{aspect-ratio:5/2;width:100%}
 .ph-act{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;justify-content:flex-end}
 .ph-act .b{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;border:0;background:rgba(8,19,21,.62);color:#fff;font-weight:650;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ph-act .b:hover{background:rgba(8,19,21,.8)}
@@ -717,10 +717,14 @@ table.ledger{width:100%;border-collapse:collapse;font-size:14.5px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 14px}
 .topbar .hoy{color:var(--muted);font-size:13.5px;font-weight:600}
 .topbar .hoy::first-letter{text-transform:uppercase}
-.me-btn{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:30px;border:1.5px solid var(--line);background:var(--paper);box-shadow:var(--sh);transition:transform .25s var(--ease),border-color .15s}
-.me-btn:hover{transform:translateY(-2px);border-color:var(--coral-l)}
-.me-btn b{display:block;font-size:14px;line-height:1.1;text-align:left}
-.me-btn small{display:block;color:var(--muted);font-size:12px;text-align:left}
+.me-btn{display:flex;align-items:center;gap:12px;padding:2px;border:0;background:none;border-radius:14px;text-align:right}
+.me-btn .me-txt b{display:block;font-size:14.5px;line-height:1.15}
+.me-btn .me-txt small{display:block;color:var(--ink2);font-size:12px}
+.me-av{position:relative;display:block;padding:3px;border-radius:50%;background:conic-gradient(from 210deg,#FFD166,#F26B3A,#2A9D8F,#FFD166);box-shadow:var(--sh);transition:transform .3s var(--ease)}
+.me-av .av{display:grid;width:42px;height:42px;border:2.5px solid var(--paper);box-sizing:border-box}
+.me-av i{position:absolute;right:-3px;bottom:-2px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(15,58,65,.35)}
+.me-av i .ic{width:12px;height:12px;transform:rotate(90deg)}
+.me-btn:hover .me-av{transform:rotate(-8deg) scale(1.06)}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;overflow:hidden;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--coral-l),var(--mango));box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--sun)}
 .av img{width:100%;height:100%;object-fit:cover}
 .av.xl{width:92px;height:92px;font-size:34px}
@@ -785,6 +789,11 @@ details.p-det summary{cursor:pointer;font-weight:650}
 .kpi.main-k{background:var(--sea);border-color:var(--sea);color:#fff}
 .kpi.main-k span{color:var(--foam)}
 .kpi.main-k b{color:var(--sun)}
+.kpi small{display:block;font-size:12.5px;color:var(--muted)}
+.kpi.main-k small{color:var(--foam)}
+/* El croquis entra completo en la pantalla del ordenador */
+@media (min-width:901px){.floor-wrap .floor .plano{max-height:max(380px,calc(100dvh - 245px))}}
+.acc-foot .plano{width:78px;border-radius:8px}
 .delta{display:inline-block;font-size:12.5px;font-style:normal;font-weight:750;padding:2px 8px;border-radius:10px;background:var(--sand2);color:var(--muted)}
 .delta.up{background:var(--libre-bg);color:var(--libre-tx)}
 .delta.down{background:var(--lim-bg);color:var(--lim-tx)}
@@ -1754,8 +1763,11 @@ V.resumen = () => {
   const hoy = S.pagos.filter(p => p.t >= +d0).sort((a, b) => b.t - a.t);
   const by = {}; hoy.forEach(p => { by[p.metodo] = by[p.metodo] || {n:0, t:0}; by[p.metodo].n++; by[p.metodo].t += p.total; });
   const tot = hoy.reduce((a, p) => a + p.total, 0), c = countStates(), pend = accounts().reduce((a, x) => a + x.total, 0);
-  return hdr('Resumen del día', hoyTxt())
-    + `<div class="two"><div>
+  const ocupadas = c.esperando + c.comiendo;
+  const cifra = (l, v, nota, cls = '') => `<div class="card kpi ${cls}"><span>${l}</span><b>${v}</b><small>${nota}</small></div>`;
+  return hdr('Resumen del día', 'Cómo va el restaurante en este momento.')
+    + `<div class="kpis">${cifra('Vendido hoy', money(tot), `${hoy.length} ${hoy.length === 1 ? 'cobro' : 'cobros'}`, 'main-k')}${cifra('Por cobrar', money(pend), `${accounts().length} cuentas abiertas`)}${cifra('Mesas ocupadas', `${ocupadas} de ${mesas().length}`, `${c.libre} libres`)}${cifra('En cocina', S.orders.filter(o => o.status === 'en_cocina').length, `${S.orders.filter(o => o.status === 'por_aprobar').length} esperando a caja`)}</div>
+    <div class="two"><div>
       <div class="card" style="overflow:hidden"><table class="ledger"><thead><tr><th>Forma de pago</th><th class="r">Ventas</th><th class="r">Monto</th></tr></thead>
         <tbody>${Object.keys(MET).map(k => `<tr><td>${MET[k]}</td><td class="r">${by[k]?.n || 0}</td><td class="r money">${money(by[k]?.t || 0)}</td></tr>`).join('')}</tbody>
         <tfoot><tr><td>Total cobrado hoy</td><td class="r">${hoy.length}</td><td class="r money">${money(tot)}</td></tr></tfoot></table></div>
@@ -1764,9 +1776,6 @@ V.resumen = () => {
     </div><aside>
       <div class="card"><h2 style="padding:16px 16px 8px">Ahora mismo</h2><div class="list">
         ${Object.keys(ST).map(k => `<div class="row"><span class="num st-${k}">${c[k]}</span><span class="grow"><b>Mesas · ${ST[k].l.toLowerCase()}</b></span></div>`).join('')}
-        <div class="row"><span class="num neutral">${S.orders.filter(o => o.status === 'por_aprobar').length}</span><span class="grow"><b>Pedidos esperando a caja</b></span></div>
-        <div class="row"><span class="num neutral">${S.orders.filter(o => o.status === 'en_cocina').length}</span><span class="grow"><b>Pedidos en cocina</b></span></div>
-        <div class="row"><span class="num neutral">${ic('cash')}</span><span class="grow"><b>Por cobrar</b><small>${accounts().length} cuentas abiertas</small></span><b class="money">${money(pend)}</b></div>
       </div></div>
       <div class="card floor" style="margin-top:20px">${plano({click:true})}</div>
     </aside></div>`;
@@ -1828,7 +1837,7 @@ function difCierre() {
 V.turno = () => {
   const t = S.caja.actual, hist = [...S.caja.historial].reverse();
   const past = hist.length ? `<section class="sec"><h2>Cierres anteriores</h2><div class="card"><div class="list">${hist.slice(0, 30).map(h => `<div class="row"><span class="grow"><b>${fechaHora(h.cierra)}</b><small>Vendido ${money(h.total)} · ${difTxt(h.contado - h.esperado)}</small></span><button class="btn sm" data-a="reporte" data-id="${h.id}">${ic('printer')}Reporte</button></div>`).join('')}</div></div></section>` : '';
-  const h = hdr('Apertura y cierre de caja', hoyTxt());
+  const h = hdr('Apertura y cierre de caja', 'Ábrela al empezar el día y ciérrala al terminar.');
   if (!t) return h + `<div class="card turno-hero">${ic('moon')}<div><h2>La caja está cerrada</h2><p>Ábrela para empezar a vender. Hasta entonces no se aceptan pedidos ni cobros.</p></div></div>
     <div class="card turno-form"><label class="fld"><span>¿Con cuánto efectivo empieza la caja? (S/)</span><input class="in" id="fondo" data-i="fondo" inputmode="decimal" placeholder="0.00" value="${esc(ui.fondo || '')}" autocomplete="off"></label>
     <div class="actions"><button class="btn pri lg block" data-a="abrirCaja">${ic('sun')}Abrir caja</button></div></div>${past}`;
@@ -2335,7 +2344,7 @@ function entrar(u) {
 
 function navGroups() {
   return ROLES[ui.role].groups.map(([g, ts], i) => {
-    if (!g || !i) return (g ? `<div class="grp">${g}</div>` : '') + ts.map(tabBtn).join('');
+    if (!g) return ts.map(tabBtn).join('');
     const open = ui.open[g] ?? ts.includes(curTab()), n = ts.reduce((a, t) => a + badge(t), 0);
     return `<button class="grp-btn" data-a="grupo" data-g="${g}" aria-expanded="${open}">${ic('next')}<span>${g}</span>${n ? `<b class="bdg" aria-label="${n} pendientes">${n}</b>` : ''}</button><div class="grp-body${open ? ' open' : ''}"><div>${ts.map(tabBtn).join('')}</div></div>`;
   }).join('');
@@ -2354,7 +2363,7 @@ function vMore() {
   return `<div class="dlg"><div class="dlg-h"><div class="grow"><h2 id="dlg-title">Todas las secciones</h2><p>${ROLES[ui.role].l} · ${esc(yo().nombre)}</p></div><button class="btn icon ghost" data-a="close" aria-label="Cerrar">${ic('x')}</button></div>
     <div class="dlg-b more-list">${navGroups()}</div></div>`;
 }
-const topbar = () => { const u = yo(); return `<div class="topbar"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil">${avatar(u)}<span><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span></button></div>`; };
+const topbar = () => { const u = yo(); return `<div class="topbar"><span class="hoy">${hoyTxt()}</span><button class="me-btn" data-a="perfil" aria-label="Mi perfil"><span class="me-txt"><b>${esc(u.nombre)}</b><small>${ROLES[u.rol].l}</small></span><span class="me-av">${avatar(u)}<i>${ic('next')}</i></span></button></div>`; };
 
 function vPerfil() {
   const u = yo(), d0 = hoy0();
